@@ -1,0 +1,1176 @@
+{
+  "tables": [
+    {
+      "book": "arm5-de",
+      "anchor": "stress-die",
+      "index": 0,
+      "name": "Stress Die",
+      "kind": "reference",
+      "roll": null,
+      "columns": ["Initial Roll", "Result"],
+      "rolls": "0 ; 1 ; 2–9",
+      "line": 664,
+      "context": "…n addition to any other consequences. If you roll a zero but do not botch, the total is calculated as normal, adding zero from the die roll. If your modifier for the die roll is negative, the total is equal to your modifier (and therefore less than zero), and something particularly bad still happens. For example, consider a character with a Characteristic + Ability total of 9 making a stress roll.",
+      "notes": ""
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "botch-dice",
+      "index": 0,
+      "name": "Botch Dice",
+      "kind": "reference",
+      "roll": null,
+      "columns": [
+        "Number of Botch Dice",
+        "Chance Of Botch",
+        "Example Situation"
+      ],
+      "rolls": "1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10",
+      "line": 692,
+      "context": "…d. If he botches, he falls, as that is the obvious disaster. A single botch indicates that he falls fairly early in the climb, and takes only a little damage. A double botch indicates that he falls a bit over half way up, while a triple botch indicates that he gets almost to the top, and then falls. The damage in each case will depend on the height of the cliff and what is to be found at the base.",
+      "notes": "3 columns: extra columns go in the result text"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "certamen",
+      "index": 0,
+      "name": "Certamen",
+      "kind": "reference",
+      "roll": null,
+      "columns": ["Weakening Total – Resistance Total", "Fatigue Levels Lost"],
+      "rolls": "0 ; 1–5 ; 6–10 ; 11–15 ; 16–20 ; 21–25 ; 26–30 ; etc.",
+      "line": 10446,
+      "context": "…t Arts from each other for Attack or Defense, and may change which Art they apply to which total from round to round. Subtract the defender's Resistance Total from the Weakening Total. For every five points or fraction left over, the defender loses a Fatigue level. Note that the magus's Parma Magica score is added to the Resistance Total; it is not multiplied by five as it is for Magic Resistance.",
+      "notes": "some roll cells not understood"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "extraordinary-results-chart",
+      "index": 0,
+      "name": "Extraordinary Results Chart",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.hbSxoarXQV7VbgMt",
+      "columns": ["ROLL", "RESULT"],
+      "rolls": "Botch ; 0–4 ; 5–6 ; 7 ; 8 ; 9 ; 10 ; 11 ; 12+",
+      "line": 11787,
+      "context": "",
+      "notes": "same ranges as \"Extraordinary Results\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "extraordinary-results-chart",
+      "index": 1,
+      "name": "Extraordinary Results Chart (2)",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.twzHIUrhruYbUSPB",
+      "columns": ["ROLL", "RESULT"],
+      "rolls": "1 ; 2–3 ; 4–5 ; 6 ; 7 ; 8 ; 9 ; 10",
+      "line": 11815,
+      "context": "No Extraordinary Effects: Your experiment works without producing any unintended effects. Side Effect: Your magical creation acquires a side effect. Roll a simple die, and work out the specifics with the storyguide.",
+      "notes": "same ranges as \"Side Effect\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "extraordinary-results-chart",
+      "index": 2,
+      "name": "Extraordinary Results Chart (3)",
+      "kind": "modifier",
+      "roll": {
+        "die": "simple",
+        "modifier": "Modifier"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.WQAGYNyE7q73D9XU",
+      "columns": ["Roll", "Result"],
+      "rolls": "1–4 ; 5–6 ; 7–8 ; 9 ; 10+",
+      "line": 11842,
+      "context": "… event may be basically positive — the magus might attract the attention of a potential familiar, for example. Unless the story event requires otherwise, treat this as No Extraordinary Effects for the project itself. Discovery: Roll a simple die and add your risk modifier. If you are engaged in Arcane Discovery (see page 277), you make a discovery that advances your project, and ignore this table.",
+      "notes": "same ranges as \"Discovery\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "extraordinary-results-chart",
+      "index": 3,
+      "name": "Extraordinary Results Chart (4)",
+      "kind": "modifier",
+      "roll": {
+        "die": "simple",
+        "modifier": "Modifier"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.ucnhXS4WqqscQllG",
+      "columns": ["Roll", "Result"],
+      "rolls": "1–3 ; 4–6 ; 7–8 ; 9–10 ; 11+",
+      "line": 11854,
+      "context": "Modified Effect: Roll a simple die and add your risk modifier. If you were investigating a magic item, you have changed one or more of its powers.",
+      "notes": "same ranges as \"Modified Effect\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "the-shadow-of-life-renewed",
+      "index": 0,
+      "name": "The Shadow of Life Renewed",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "columns": ["Roll", "Result"],
+      "rolls": "1 ; 2 ; 3 ; 4–5 ; 6–7 ; 8 ; 9–10",
+      "line": 14302,
+      "context": "… D: Mom, T: Ind, RitualReq: MentemBrings the semblance of life to a corpse. During the ritual, healing spells work on the corpse, which is important because the body must be physically whole or else it simply dies again once it is brought back to life. For each day that the person has been dead, roll for aging. When the ritual is complete, roll a simple die to determine the success of the attempt:",
+      "notes": ""
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "mists-of-change",
+      "index": 0,
+      "name": "Mists of Change",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "columns": ["Roll", "Animal"],
+      "rolls": "1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 0",
+      "line": 14499,
+      "context": "…n & Year, T: Bound, RitualReq: AnimalAs this spell is cast, a whipping wind arises and patches of mist begin to roll across the landscape. Sometimes, a patch of mist suddenly envelops a person for a few seconds, during which time the victim cannot move. When the mist blows away, continuing its course, the person is left transformed into a random creature. Roll a simple die to determine the result:",
+      "notes": ""
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "visions-of-the-infernal-terrors",
+      "index": 0,
+      "name": "Visions of the Infernal Terrors",
+      "kind": "modifier",
+      "roll": {
+        "die": "stress",
+        "modifier": "Modifier"
+      },
+      "columns": ["Roll", "Result"],
+      "rolls": "0 or less ; 1–5 ; 6–9 ; 10–15 ; 16+",
+      "line": 16104,
+      "context": "…lly the same, save that everything is hideously transformed somehow. The target must roll a stress die, adding his Stamina and adding or subtracting an appropriate Personality Trait to see what the effects are. The nature of the Personality Trait used determines how it affects the Stamina roll. A Trait like Brave makes you resistant to fear, while one like Cowardly reduces the result of your roll.",
+      "notes": ""
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "aging",
+      "index": 0,
+      "name": "Aging",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "columns": ["Aging Roll", "Result"],
+      "rolls": "2 or less ; 3 or more ; 10–12 ; 13 ; 14 ; 15 ; 16 ; 17 ; 18 ; 19 ; 20 ; 21 ; 22+",
+      "line": 17603,
+      "context": "* Modifiers marked with an asterisk are cumulative with each other.",
+      "notes": "ranges overlap (check the book); die not stated nearby"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "aging",
+      "index": 1,
+      "name": "Aging (2)",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "columns": ["Crisis Roll", "Result"],
+      "rolls": "8 or less ; 9–14 ; 15 ; 16 ; 17 ; 18 ; 19+",
+      "line": 17629,
+      "context": "Crisis: Increase the character's Decrepitude first, and then roll on the Crisis Table. CRISIS TOTAL: Simple die + age/10 (round up) + Decrepitude Score",
+      "notes": ""
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "encumbrance",
+      "index": 0,
+      "name": "Encumbrance",
+      "kind": "reference",
+      "roll": null,
+      "gaps": true,
+      "columns": ["Total Load", "Burden"],
+      "rolls": "0 ; 1 ; 3 ; 6 ; 10 ; 15 ; 21 ; 28 ; 36 ; 45 ; 55",
+      "line": 18136,
+      "context": "…ce is largely due to weapons and armor. Encumbrance is calculated in two stages. Heavy or bulky items have a Load value (listed in the Armor and Weapons tables on pages 400 and 401). Add up the total Load that a character is carrying, and use it to calculate the character's Burden. Burden increases when Load reaches the level for that Burden, so that a character with a Load of 9 has a Burden of 3.",
+      "notes": ""
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "general-botch-dice",
+      "index": 0,
+      "name": "General Botch Dice",
+      "kind": "reference",
+      "roll": null,
+      "columns": ["Botch Dice", "Chance of Botch", "Example Situation"],
+      "rolls": "1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10",
+      "line": 23919,
+      "context": "p7, p8",
+      "notes": "3 columns: extra columns go in the result text"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "encumbrance-1",
+      "index": 0,
+      "name": "Encumbrance",
+      "kind": "reference",
+      "roll": null,
+      "duplicateOf": {
+        "book": "arm5-de",
+        "anchor": "encumbrance",
+        "index": 0
+      },
+      "gaps": true,
+      "columns": ["Total Load", "Burden"],
+      "rolls": "0 ; 1 ; 3 ; 6 ; 10 ; 15 ; 21 ; 28 ; 36 ; 45 ; 55",
+      "line": 23958,
+      "context": "*Subtract from athletic activities and spell casting. *Do not subtract from combat totals if mostly due to weapons and armor.",
+      "notes": ""
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "certamen-1",
+      "index": 0,
+      "name": "Certamen",
+      "kind": "reference",
+      "roll": null,
+      "duplicateOf": {
+        "book": "arm5-de",
+        "anchor": "certamen",
+        "index": 0
+      },
+      "columns": ["Weakening Total – Resistance Total", "Fatigue Levels Lost"],
+      "rolls": "0 ; 1–5 ; 6–10 ; 11–15 ; 16–20 ; 21–25 ; 26–30 ; etc.",
+      "line": 24697,
+      "context": "WEAKENING TOTAL: Intelligence + Penetration + Attack Advantage RESISTANCE TOTAL: Stamina + Parma Magica",
+      "notes": "some roll cells not understood"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "extraordinary-results-chart-1",
+      "index": 0,
+      "name": "Extraordinary Results Chart",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.hbSxoarXQV7VbgMt",
+      "columns": ["Roll", "Result"],
+      "rolls": "Botch ; 0–4 ; 5–6 ; 7 ; 8 ; 9 ; 10 ; 11 ; 12+",
+      "line": 24906,
+      "context": "p109, p275",
+      "notes": "same ranges as \"Extraordinary Results\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "extraordinary-results-chart-1",
+      "index": 1,
+      "name": "Extraordinary Results Chart (2)",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.twzHIUrhruYbUSPB",
+      "columns": ["Roll", "Result"],
+      "rolls": "1 ; 2–3 ; 4–5 ; 6 ; 7 ; 8 ; 9 ; 10",
+      "line": 24934,
+      "context": "No Extraordinary Effects: Your experiment works without producing any unintended effects. Side Effect: Your magical creation acquires a side effect. Roll a simple die, and work out the specifics with the storyguide.",
+      "notes": "same ranges as \"Side Effect\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "extraordinary-results-chart-1",
+      "index": 2,
+      "name": "Extraordinary Results Chart (3)",
+      "kind": "modifier",
+      "roll": {
+        "die": "simple",
+        "modifier": "Modifier"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.WQAGYNyE7q73D9XU",
+      "columns": ["Roll", "Result"],
+      "rolls": "1–4 ; 5–6 ; 7–8 ; 9 ; 10+",
+      "line": 24958,
+      "context": "…event may be basically positive — the magus might attract the attention of a potential familiar, for example. Unless the story event requires otherwise, treat this as No Extraordinary Effects for the project itself. Discovery: Roll a simple die and add your risk modifier. If you are engaged in Arcane Discovery (See ArMD p277), you make a discovery that advances your project, and ignore this table.",
+      "notes": "same ranges as \"Discovery\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "extraordinary-results-chart-1",
+      "index": 3,
+      "name": "Extraordinary Results Chart (4)",
+      "kind": "modifier",
+      "roll": {
+        "die": "simple",
+        "modifier": "Modifier"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.ucnhXS4WqqscQllG",
+      "columns": ["Roll", "Result"],
+      "rolls": "1–3 ; 4–6 ; 7–8 ; 9–10 ; 11+",
+      "line": 24968,
+      "context": "Modified Effect: Roll a simple die and add your risk modifier. If you were investigating a magic item, you have changed one or more of its powers.",
+      "notes": "same ranges as \"Modified Effect\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-de",
+      "anchor": "aging-2",
+      "index": 0,
+      "name": "Aging",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "duplicateOf": {
+        "book": "arm5-de",
+        "anchor": "aging",
+        "index": 0
+      },
+      "columns": ["Aging Roll", "Result"],
+      "rolls": "2 or less ; 3 or more ; 10–12 ; 13 ; 14 ; 15 ; 16 ; 17 ; 18 ; 19 ; 20 ; 21 ; 22+",
+      "line": 25047,
+      "context": "* Modifiers marked with an asterisk are cumulative with each other.",
+      "notes": "ranges overlap (check the book); die not stated nearby"
+    },
+    {
+      "book": "lion-of-the-north-the-loch-leglean-tribunal",
+      "anchor": "iain-mac-gabhan-house-merinita",
+      "index": 0,
+      "name": "Iain Mac Gabhan, House Merinita",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "columns": ["Roll", "Result", "Magical Effect"],
+      "rolls": "1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10",
+      "line": 2384,
+      "context": "Iain's Curse The faerie prince cursed Iain such that for every spell Iain casts that includes faerie magic, he will partially transform into a pig. Every time Iain casts a faerie-based spell, roll on the table, loving chart once for each 5 levels in the spell. Re-roll any duplicates. If Iain ever cast a level 50 faerie spell, he would automatically become a pig.",
+      "notes": "die not stated nearby; 3 columns: extra columns go in the result text"
+    },
+    {
+      "book": "the-dragon-and-the-bear-the-novgorod-tribunal",
+      "anchor": "sensitivity-side-effects",
+      "index": 0,
+      "name": "Sensitivity Side Effects",
+      "kind": "reference",
+      "roll": null,
+      "columns": ["Roll Succeeds by", "Information discerned"],
+      "rolls": "0-5 ; 6-10 ; 11-15 ; 16-20 ; 21+",
+      "line": 1909,
+      "context": "… through Communion sensitivity. Check the difference between the required detection level and the actual Communion Total and consult the following table. For example, a Volkhv enters Communion while a powerful faerie (Faerie Might 35) conceals itself nearby. The Communion roll is 38. The faerie would be detected on any roll of 20 or above, so the Volkhv has exceeded the required roll by 18 points.",
+      "notes": ""
+    },
+    {
+      "book": "the-dragon-and-the-bear-the-novgorod-tribunal",
+      "anchor": "travel-in-the-near-lands",
+      "index": 0,
+      "name": "Travel in the Near Lands",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "columns": ["Roll", "Time Taken"],
+      "rolls": "12-13 ; 14-15 ; 16-17 ; 18-19 ; 20-21 ; 22+",
+      "line": 5666,
+      "context": "…es lost in the Near Lands (see below). If the destination is one the Shaman has not visited before (such as the nearest magic regio, the Shaman of a village heard of but never visited, or a ghost never met), the Shaman must roll 12+. On a success, the chart below is consulted to determine the length of the journey. The consequences of failures and botches are the same as for familiar destinations.",
+      "notes": "die not stated nearby"
+    },
+    {
+      "book": "the-dragon-and-the-bear-the-novgorod-tribunal",
+      "anchor": "travel-in-the-far-lands",
+      "index": 0,
+      "name": "Travel in the Far Lands",
+      "kind": "modifier",
+      "roll": {
+        "die": "stress",
+        "modifier": "Com + Storytelling of"
+      },
+      "columns": ["Roll", "Time Taken"],
+      "rolls": "15-16 ; 17-18 ; 19-20 ; 21-22 ; 23-24 ; 25+",
+      "line": 5691,
+      "context": "…er who succeeds in a stress roll + Com + Storytelling of 12+. To visit an unfamiliar destination in the Far Lands, a Shaman must beat an ease factor of 15+. On a success, the following table is consulted for travel time. On a failure, the Shaman wanders for six hours before rolling again or returning. On a botch (three botch dice are associated with this roll), the Shaman becomes lost (see below).",
+      "notes": ""
+    },
+    {
+      "book": "antagonists",
+      "anchor": "searching-for-previous-victims",
+      "index": 0,
+      "name": "Searching for Previous Victims",
+      "kind": "reference",
+      "roll": null,
+      "columns": ["Result", "Information"],
+      "rolls": "12+ ; 15+ ; 18+ ; 21+",
+      "line": 5169,
+      "context": "…in our Arts, who would be her courtier.” If the storyguide wishes, this roll also gives a reference to a rare book describing the Queen’s powers and weaknesses. Gaining access to this book, which through bad luck is far away at a reclusive covenant, allows a connected but thematically unrelated story. An Intelligence + Faerie Lore roll about faeries associated with mirrors also grants information:",
+      "notes": "ranges overlap (check the book)"
+    },
+    {
+      "book": "art-and-academe",
+      "anchor": "artist-experimentation-results",
+      "index": 0,
+      "name": "Artist Experimentation Results",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "columns": ["Roll", "Result"],
+      "rolls": "Botch ; 0–4 ; 5–6 ; 7–8 ; 9–10 ; 11+",
+      "line": 4519,
+      "context": "",
+      "notes": ""
+    },
+    {
+      "book": "city-and-guild",
+      "anchor": "story-seed-no-work-no-pay",
+      "index": 0,
+      "name": "Story Seed: “No Work, No Pay”",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "gaps": true,
+      "columns": ["Roll Result", "Journeyman’s Labor Points"],
+      "rolls": "Botch ; 3 ; 6 ; 9 ; 12 ; 15",
+      "line": 1342,
+      "context": "…+ (Age / 10, rounded up) stress roll against a variable Ease Factor. The guild sets the maximum wage allowed a journeyman, and better rolls receive a better proportion of this amount, represented by the number of Labor Points gained. A journeyman’s contract also affects the number of Labor Points he earns in a season. Making a Contract: Communication + Bargain + (Age/10, rounded up) + a stress die",
+      "notes": ""
+    },
+    {
+      "book": "city-and-guild",
+      "anchor": "workshop-exertion-results",
+      "index": 0,
+      "name": "Workshop Exertion Results",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "gaps": true,
+      "columns": ["Roll", "Result"],
+      "rolls": "Botch ; 0–3 ; 4–5 ; 6–7 ; 8 ; 9 ; 10 ; 12+",
+      "line": 2166,
+      "context": "",
+      "notes": ""
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "stress-die",
+      "index": 0,
+      "name": "Stress Die",
+      "kind": "reference",
+      "roll": null,
+      "columns": ["Initial Roll", "Result"],
+      "rolls": "0 ; 1 ; 2–9",
+      "line": 576,
+      "context": "",
+      "notes": ""
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "botch-chance",
+      "index": 0,
+      "name": "Botch Chance",
+      "kind": "reference",
+      "roll": null,
+      "columns": [
+        "Number of Botch Dice",
+        "Chance of Botch",
+        "Example Situation"
+      ],
+      "rolls": "1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10",
+      "line": 634,
+      "context": "",
+      "notes": "3 columns: extra columns go in the result text"
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "certamen",
+      "index": 0,
+      "name": "Certamen",
+      "kind": "reference",
+      "roll": null,
+      "columns": ["Weakening Total – Resistance Total", "Fatigue Levels Lost"],
+      "rolls": "0 ; 1–5 ; 6–10 ; 11–15 ; 16–20 ; 21–25 ; 26–30 ; etc.",
+      "line": 6756,
+      "context": "…may use different Arts for Attack or Defense, and may change which Art they apply to which total from round to round. Subtract the defender’s Resistance Total from the Weakening Total. For every five points or fraction left over, the defender loses a Fatigue level. Note that the magus’s Parma Magica score is added to the Resistance Total; it is not multiplied by five as it is for magic resistance.",
+      "notes": "some roll cells not understood"
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "extraordinary-results-chart",
+      "index": 0,
+      "name": "Extraordinary Results Chart",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.hbSxoarXQV7VbgMt",
+      "columns": ["Roll", "Result"],
+      "rolls": "Botch ; 0–4 ; 5–6 ; 7 ; 8 ; 9 ; 10 ; 11 ; 12+",
+      "line": 7624,
+      "context": "",
+      "notes": "same ranges as \"Extraordinary Results\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "extraordinary-results-chart",
+      "index": 1,
+      "name": "Extraordinary Results Chart (2)",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.twzHIUrhruYbUSPB",
+      "columns": ["Roll", "Result"],
+      "rolls": "1 ; 2–3 ; 4–5 ; 6 ; 7 ; 8 ; 9 ; 10",
+      "line": 7650,
+      "context": "No Extraordinary Effects: Your experiment works without producing any unintended effects. Side Effect: Your magical creation acquires a side effect. Roll a simple die, and work out the specifics with the storyguide.",
+      "notes": "same ranges as \"Side Effect\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "extraordinary-results-chart",
+      "index": 2,
+      "name": "Extraordinary Results Chart (3)",
+      "kind": "modifier",
+      "roll": {
+        "die": "simple",
+        "modifier": "Modifier"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.WQAGYNyE7q73D9XU",
+      "columns": ["Roll", "Result"],
+      "rolls": "1–4 ; 5–6 ; 7–8 ; 9 ; 10+",
+      "line": 7674,
+      "context": "…ight set something in motion, or it might be a result of using the creation in a particular context, some time later. The story event may be basically positive — the magus might attract the attention of a potential familiar, for example. Unless the story event requires otherwise, treat this as No Extraordinary Effects for the project itself. Discovery: Roll a simple die and add your risk modifier.",
+      "notes": "same ranges as \"Discovery\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "extraordinary-results-chart",
+      "index": 3,
+      "name": "Extraordinary Results Chart (4)",
+      "kind": "modifier",
+      "roll": {
+        "die": "simple",
+        "modifier": "Modifier"
+      },
+      "existing": "Compendium.arm5e-compendia.rolltables.RollTable.ucnhXS4WqqscQllG",
+      "columns": ["Roll", "Result"],
+      "rolls": "1–3 ; 4–6 ; 7–8 ; 9–10 ; 11+",
+      "line": 7684,
+      "context": "Modified Effect: Roll a simple die and add your risk modifier. If you were investigating a magic item, you have changed one or more of its powers.",
+      "notes": "same ranges as \"Modified Effect\" in the rolltables pack"
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "the-shadow-of-life-renewed",
+      "index": 0,
+      "name": "The Shadow of Life Renewed",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "columns": ["Roll", "Result"],
+      "rolls": "1 ; 2 ; 3 ; 4–5 ; 6–7 ; 8 ; 9–10",
+      "line": 9729,
+      "context": "CrCo 75R: Touch, D: Mom, T: Ind, RitualReq: MentemBrings a semblance of life to a corpse. During the ritual, healing spells work on the corpse, since the body must be physically whole or it dies again once brought to life. For each day the person has been dead, roll for aging. When the ritual is complete, roll to determine the success of the attempt:",
+      "notes": "die not stated nearby"
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "mists-of-change",
+      "index": 0,
+      "name": "Mists of Change",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "layout": "paired",
+      "columns": ["Roll", "Result", "Roll", "Result"],
+      "rolls": "1 ; 6 ; 2 ; 7 ; 3 ; 8 ; 4 ; 9 ; 5 ; 10",
+      "line": 9978,
+      "context": "…n & Year, T: Bound, RitualReq: AnimalAs this spell is cast, a whipping wind arises and patches of mist begin to roll across the landscape. Sometimes, a patch of mist suddenly envelops a person for a few seconds, during which time the victim cannot move. When the mist blows away, continuing its course, the person is left transformed into a random creature. Roll a simple die to determine the result:",
+      "notes": ""
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "visions-of-the-infernal-terrors",
+      "index": 0,
+      "name": "Visions of the Infernal Terrors",
+      "kind": "modifier",
+      "roll": {
+        "die": "stress",
+        "modifier": "Modifier"
+      },
+      "duplicateOf": {
+        "book": "arm5-de",
+        "anchor": "visions-of-the-infernal-terrors",
+        "index": 0
+      },
+      "columns": ["Roll", "Result"],
+      "rolls": "0 or less ; 1–5 ; 6–9 ; 10–15 ; 16+",
+      "line": 12032,
+      "context": "…lly the same, save that everything is hideously transformed somehow. The target must roll a stress die, adding his Stamina and adding or subtracting an appropriate Personality Trait to see what the effects are. The nature of the Personality Trait used determines how it affects the Stamina roll. A Trait like Brave makes you resistant to fear, while one like Cowardly reduces the result of your roll.",
+      "notes": ""
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "aging-rolls",
+      "index": 0,
+      "name": "Aging Rolls",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "duplicateOf": {
+        "book": "arm5-de",
+        "anchor": "aging",
+        "index": 0
+      },
+      "columns": ["Aging Roll", "Result"],
+      "rolls": "2 or less ; 3 or more ; 10–12 ; 13 ; 14 ; 15 ; 16 ; 17 ; 18 ; 19 ; 20 ; 21 ; 22+",
+      "line": 13360,
+      "context": "",
+      "notes": "ranges overlap (check the book); die not stated nearby"
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "crisis",
+      "index": 0,
+      "name": "Crisis",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "columns": ["Crisis Roll", "Result"],
+      "rolls": "8 or less ; 9–14 ; 15 ; 16 ; 17 ; 18 ; 19+",
+      "line": 13378,
+      "context": "",
+      "notes": "die not stated nearby"
+    },
+    {
+      "book": "arm5-core",
+      "anchor": "encumbrance",
+      "index": 0,
+      "name": "Encumbrance",
+      "kind": "reference",
+      "roll": null,
+      "duplicateOf": {
+        "book": "arm5-de",
+        "anchor": "encumbrance",
+        "index": 0
+      },
+      "gaps": true,
+      "columns": ["Total Load", "Burden"],
+      "rolls": "0 ; 1 ; 3 ; 6 ; 10 ; 15 ; 21 ; 28 ; 36 ; 45 ; 55",
+      "line": 13913,
+      "context": "… are penalized, as is spellcasting (see page 81), but, in combat, Attack and Defense are not, as long as the Encumbrance is largely due to weapons and armor. Encumbrance is calculated in two stages. Heavy or bulky items have a Load value (listed in the Armor and Weapons tables on pages 176 and 177). Add up the total Load that a character is carrying, and use it to calculate the character’s Burden:",
+      "notes": ""
+    },
+    {
+      "book": "dies-irae-a-book-of-wrathful-days",
+      "anchor": "handling-multiple-miasmas",
+      "index": 0,
+      "name": "Handling Multiple Miasmas",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "columns": ["Simple Die", "Wind Direction"],
+      "rolls": "1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10",
+      "line": 4104,
+      "context": "…f the miasma the same as the Form the Great Pestilence is putrefying. Several types of Form miasmas soon circulate throughout Mythic Europe. While the covenant is protected by its Aegis of the Hearth, the magi’s neighbors have no protection. Winds play the largest factor when determining if a miasma enters a locale. Roll on the accompany table to determine if the wind is blowing and its direction.",
+      "notes": ""
+    },
+    {
+      "book": "forgotten-magic-of-hermes",
+      "anchor": "fulgurous-orb",
+      "index": 0,
+      "name": "Fulgurous Orb",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "columns": ["Die Roll", "Result"],
+      "rolls": "12+ ; 9–11 ; 6–8 ; 3–5 ; 0–2 ; botch",
+      "line": 1199,
+      "context": "… at any target within range. On contact, it unfolds into a web of lightning bolts. The target hit by the orb itself takes +25 damage. All those within two paces are struck by the lesser bolts and take +15 damage. Anyone within four paces of the web, including those caught within it, must make a Stamina stress roll to resist the ensuing thunderclap. See the following chart to determine the results:",
+      "notes": ""
+    },
+    {
+      "book": "hooks",
+      "anchor": "sir-erwans-greater-malediction",
+      "index": 0,
+      "name": "Sir Erwan’s Greater Malediction",
+      "kind": "modifier",
+      "roll": {
+        "die": "simple",
+        "modifier": "Decrepitude Score"
+      },
+      "columns": ["Roll", "Effect"],
+      "rolls": "1-3 ; 4-6 ; 7-9 ; 10-12 ; 12+",
+      "line": 2948,
+      "context": "…ses he gains a Minor Personality Flaw, in addition to any other aging effects (see ArM5, page 17 / Definitive Edition, page 117). To determine the Personality Flaw roll a simple die + Decrepitude Score and compare to the list that follows. If he already has that Minor Flaw then the Flaw becomes Major instead. There is no additional effect if he already has the corresponding Major Personality Flaw.",
+      "notes": "ranges overlap (check the book)"
+    },
+    {
+      "book": "hoh-true-lineages",
+      "anchor": "certamen-reputations",
+      "index": 0,
+      "name": "Certamen Reputations",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "gaps": true,
+      "columns": ["die + Reputation", ""],
+      "rolls": "3 ; 6 ; 9 ; 12 ; 15",
+      "line": 4781,
+      "context": "A character encountering another duelist may roll on the following table to determine information about their potential foe:",
+      "notes": "die not stated nearby"
+    },
+    {
+      "book": "lords-of-men",
+      "anchor": "hawking",
+      "index": 0,
+      "name": "Hawking",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "columns": ["Roll", "Result"],
+      "rolls": "0 or less ; 1–3 ; 4–6 ; 7–9 ; 10–12 ; 13–15 ; 16–20 ; 21+",
+      "line": 2332,
+      "context": "…on the ground to birds in flight, with experienced hawkers able to get two birds to work together to bring down such large birds as ducks and cranes, though pigeons are more normal prey. The mechanics of hunting require a Presence + Animal Handling roll from the hawker, as he releases the hawk and issues commands. The result is determined on the table below. Penalties for The Gift apply as normal.",
+      "notes": "die not stated nearby"
+    },
+    {
+      "book": "lords-of-men",
+      "anchor": "melee-events-table",
+      "index": 0,
+      "name": "Melee Events Table",
+      "kind": "modifier",
+      "roll": {
+        "die": null,
+        "modifier": "Modifier"
+      },
+      "columns": ["Roll", "Result"],
+      "rolls": "0–2 ; 3–4 ; 5–6 ; 7–8 ; 9–10 ; 11–12 ; 13–14 ; 15–16 ; 17+",
+      "line": 2754,
+      "context": "Rolls on this table have a modifier equal to the character’s Prudhomme Reputation. The character may also spend Confidence Points on the roll, which can be used to modify the roll in either direction. Botch dice on the roll are equal to 1 + (1 per melee event rolled so far). Botches generally cause accidents, such as falling from a mount, breaking equipment, or seriously injuring an opponent.",
+      "notes": "die not stated nearby"
+    },
+    {
+      "book": "lords-of-men",
+      "anchor": "allied-troops-table",
+      "index": 0,
+      "name": "Allied Troops Table",
+      "kind": "reference",
+      "roll": null,
+      "gaps": true,
+      "columns": ["Total", "Proportion"],
+      "rolls": "6 ; 12 ; 18 ; 24",
+      "line": 4046,
+      "context": "The proportion in the table below is applied as a modifier to the size of the noble’s own vassal army. To be clear, a character must roll better than 12 to raise additional allied forces past his own core force.",
+      "notes": ""
+    },
+    {
+      "book": "hedge-magic-revised",
+      "anchor": "summoning",
+      "index": 0,
+      "name": "Summoning",
+      "kind": "reference",
+      "roll": null,
+      "gaps": true,
+      "columns": ["Total", "Might", "Size", "Note"],
+      "rolls": "0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 10 ; 15 ; 20 ; 25 ; 30 ; 35 ; 40 ; 45 ; 50",
+      "line": 1001,
+      "context": "…ugh to affect both the Size and Might of the target. For example, a target of Size –6 and Might 20 would need a Summoning Total of 20 because of its Might, while another the size of a warhorse (+3) with only Might 5 would still require a Summoning Total of 20 because of its Size. A Summoning Total of 10 can only affect a target as large as a cat (–3) with a Might Score of 10 or less, for instance.",
+      "notes": "4 columns: extra columns go in the result text"
+    },
+    {
+      "book": "hedge-magic-revised",
+      "anchor": "travel-through-straying",
+      "index": 0,
+      "name": "Travel Through Straying",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "gaps": true,
+      "columns": ["Result", "Location"],
+      "rolls": "3 ; 6 ; 9 ; 12 ; 15",
+      "line": 5618,
+      "context": "…ter may carry the usual accouterments of a member of the character’s tradition of nightwalker without penalty. Carrying any other object increases the difficulty of the roll by +3 per object. The character may not carry objects heavier than the character could carry in physical form. Objects carried away become phantastic, like the character’s equipment, and become invisible if the character does.",
+      "notes": "die not stated nearby"
+    },
+    {
+      "book": "hedge-magic-revised",
+      "anchor": "nátt-thel",
+      "index": 0,
+      "name": "Nátt-thel",
+      "kind": "modifier",
+      "roll": {
+        "die": "simple",
+        "modifier": "Warping Score"
+      },
+      "gaps": true,
+      "columns": ["Duration Roll", "Base Duration"],
+      "rolls": "0 ; 3 ; 6 ; 9 ; 12 ; 15",
+      "line": 6399,
+      "context": "…h not the social penalties that go with it) and the use of all of his vitkar Virtues and Flaws until his Nátt-thel is over. To determine the length of time that must pass before the vitki can work magic again, the storyguide should roll a simple die and add it the character’s Warping Score, consulting the following chart to get the base duration. Nátt-thel Duration roll: simple die + Warping Score",
+      "notes": ""
+    },
+    {
+      "book": "hermetic-projects",
+      "anchor": "option-one-random-chance",
+      "index": 0,
+      "name": "Option One: Random Chance",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "columns": ["Roll", "Result"],
+      "rolls": "1 ; 2 ; 3 ; 4-5 ; 6-7 ; 8 ; 9-10",
+      "line": 4810,
+      "context": "Being affiliated to the Magic realm — possessing the Gift — has absolutely no bearing on what type of ghost a magus’ spirit becomes. The instant a magus dies, roll on the following chart to see if an immaterial ghost manifests from the spirit.",
+      "notes": "die not stated nearby"
+    },
+    {
+      "book": "hermetic-projects",
+      "anchor": "inherited-traits-of-offspring",
+      "index": 0,
+      "name": "Inherited Traits of Offspring",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "columns": ["Roll", "Breeding for Best Result"],
+      "rolls": "Botch ; 0 ; 1-3 ; 4-12 ; 13-15 ; 16-17 ; 18+",
+      "line": 6116,
+      "context": "…e menagerie owner used. If breeding within the same breed, breeding for the best will usually result in an offspring identical to the parents. However, there is a chance that the inherited trait of the parent will become more dominant in the offspring. Roll a stress die and consult the following chart. Ignore the addition of Supernatural Virtues and Flaws if the beasts in question are not magical.",
+      "notes": ""
+    },
+    {
+      "book": "hermetic-projects",
+      "anchor": "the-lens-of-avian-inspection",
+      "index": 0,
+      "name": "The Lens of Avian Inspection",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "columns": ["Roll", "Breeding for Beast Result"],
+      "rolls": "Botch ; 0 ; 1-12 ; 13 ; 14 ; 15+",
+      "line": 6163,
+      "context": "…ng for the beast, in hopes of creating a new line, roll a stress die on the following chart, applying the same conditional modifiers to the die as when breeding for the best. The possibility of two different kinds of animals breeding is up to the troupe and, ultimately, the storyguide. No die roll will force the storyguide to decide that one kind of animal can successfully breed with another kind.",
+      "notes": ""
+    },
+    {
+      "book": "the-cradle-and-the-crescent",
+      "anchor": "warping-and-corruption",
+      "index": 0,
+      "name": "Warping and Corruption",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "columns": ["Die Roll", "Duration", "Effects"],
+      "rolls": "1 or less ; 2–4 ; 5–7 ; 8–9 ; 10+",
+      "line": 1439,
+      "context": "…e over the results, even though he does not see the roll; he may add or subtract 3 by spending a Confidence Point, and if the sahir possesses Solomonic Travel, the player may also add or subtract his Magical Defense Bonus. (Players should add to the roll if they want a better chance of positive effects, or subtract from it for fewer Warping Points and less time spent away from the physical world.)",
+      "notes": "die not stated nearby; 3 columns: extra columns go in the result text"
+    },
+    {
+      "book": "mythic-locations",
+      "anchor": "trek-progress",
+      "index": 0,
+      "name": "Trek Progress",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "gaps": true,
+      "columns": ["Roll", "Result"],
+      "rolls": "0 or Botch ; 3 ; 6 ; 9 ; 12 ; 18 or higher",
+      "line": 1714,
+      "context": "Add one extra hazard for each person exceeding the maximum group size, defined as the combined Leadership scores of the leader and guide.",
+      "notes": ""
+    },
+    {
+      "book": "rop-faerie",
+      "anchor": "descriptors",
+      "index": 0,
+      "name": "Descriptors",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "columns": [
+        "Second Die",
+        "1 on First Die",
+        "2 on First Die",
+        "3 on First Die",
+        "4 on First Die",
+        "5 on First Die",
+        "6 on First Die",
+        "7 on First Die",
+        "8 on First Die",
+        "9 on First Die",
+        "10 on First Die"
+      ],
+      "rolls": "1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10",
+      "line": 1708,
+      "context": "",
+      "notes": "die not stated nearby; two-dice grid (row = second die, column = first die): needs its own handling"
+    },
+    {
+      "book": "rop-faerie",
+      "anchor": "objects",
+      "index": 0,
+      "name": "Objects",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "columns": [
+        "Second Die",
+        "1 on First Die",
+        "2 on First Die",
+        "3 on First Die",
+        "4 on First Die",
+        "5 on First Die",
+        "6 on First Die",
+        "7 on First Die",
+        "8 on First Die",
+        "9 on First Die",
+        "10 on First Die"
+      ],
+      "rolls": "1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10",
+      "line": 1723,
+      "context": "",
+      "notes": "die not stated nearby; two-dice grid (row = second die, column = first die): needs its own handling"
+    },
+    {
+      "book": "rop-faerie",
+      "anchor": "example-of-curse-throwing",
+      "index": 0,
+      "name": "Example of Curse-Throwing",
+      "kind": "reference",
+      "roll": null,
+      "gaps": true,
+      "columns": ["Casting Total Modifier", "Example Situation"],
+      "rolls": "0 ; –1 ; –3 ; –6 ; –3",
+      "line": 6276,
+      "context": "… Minor disease inflicts a Light wound, a Serious disease inflicts a Medium wound, a Major disease inflicts a Heavy wound, and a Critical disease inflicts an Incapacitating wound. See Art & Academe, Chapter 4: Medicine for more details. Minor Afflictions include boils and warts. Serious Afflictions are equivalent to a Minor Flaw in magnitude, whereas Major Afflictions are as severe as a Major Flaw.",
+      "notes": "ranges overlap (check the book)"
+    },
+    {
+      "book": "rop-magic",
+      "anchor": "vis-consumption",
+      "index": 0,
+      "name": "Vis Consumption",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "gaps": true,
+      "columns": ["Roll", "Result"],
+      "rolls": "0 ; 2–4 ; 5–6 ; 7–8 ; 9 ; 10+",
+      "line": 2757,
+      "context": "Whenever a magic character avoids Acclimation by consuming vis, roll a stress die and consult the following chart. The number of botch dice is equal to the number of pawns of vis consumed.",
+      "notes": ""
+    },
+    {
+      "book": "rop-the-divine-revised",
+      "anchor": "the-sixth-ring-of-solomon",
+      "index": 0,
+      "name": "The Sixth Ring of Solomon",
+      "kind": "reference",
+      "roll": null,
+      "columns": ["Roll", "Nature of Question"],
+      "rolls": "9+ ; 9+ ; 12+ ; 12+ ; 12+ ; 15+ ; 18+",
+      "line": 5385,
+      "context": "DIVINATION: Perception + Ars Notoria vs. variable Ease Factor Examples of sample inquiries with their levels of difficulty are listed below.",
+      "notes": "ranges overlap (check the book)"
+    },
+    {
+      "book": "rop-the-divine-revised",
+      "anchor": "madness",
+      "index": 0,
+      "name": "Madness",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "columns": ["Roll", "Effect"],
+      "rolls": "Botch ; 0-4 ; 5-9 ; 10-14 ; 15+",
+      "line": 7893,
+      "context": "Golems are vulnerable creatures and, if the kabbalist is not careful, are subject to falling into madness. Each time any kabbalist involved in awakening the golem suffers a tragedy of hubris, the golem is commanded to do something that would transgress a mitzvah, or is taken outside its community, the storyguide should roll a stress die, comparing the result to the table below.",
+      "notes": ""
+    },
+    {
+      "book": "grogs",
+      "anchor": "expanded-encumbrance-table",
+      "index": 0,
+      "name": "Expanded Encumbrance Table",
+      "kind": "reference",
+      "roll": null,
+      "gaps": true,
+      "columns": ["Total Load", "Weight (lb)", "Burden"],
+      "rolls": "0 ; 1 ; 3 ; 6 ; 10 ; 15 ; 21 ; 28 ; 36 ; 45 ; 55 ; 66 ; 78 ; 91 ; 105 ; 120 ; 136 ; 153 ; 171 ; 190 ; 210 ; 231 ; 253 ; 276 ; 300 ; 325",
+      "line": 1405,
+      "context": "",
+      "notes": "3 columns: extra columns go in the result text"
+    },
+    {
+      "book": "tales-of-mythic-europe",
+      "anchor": "into-ulster",
+      "index": 0,
+      "name": "Into Ulster",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "columns": ["Simple Die", "Encounter"],
+      "rolls": "1 ; 2–3 ; 4 ; 5–6 ; 7 ; 8–9 ; 10",
+      "line": 939,
+      "context": "…ir campsite. He also offers to assist them if they search for the two NPC magi, by granting them a small entourage of fénneda. He’s willing to give them up to half of his forty-man-strong band. If the storyguide would like a more-random pattern to who the PCs meet, she can roll a simple die and consult the following table. She should roll twice a day, once in the morning and once in the afternoon.",
+      "notes": ""
+    },
+    {
+      "book": "tales-of-mythic-europe",
+      "anchor": "rumors",
+      "index": 0,
+      "name": "Rumors",
+      "kind": "reference",
+      "roll": null,
+      "columns": ["Result", "Information"],
+      "rolls": "6+ ; 6+ ; 9+ ; 12+ ; 15+ ; 15+ ; 18+",
+      "line": 6486,
+      "context": "Before they commit to any action, the covenant members may first want to unearth any rumors about the abbey, the new arrival, the marsh work, and the death of Prior Michael. Depending on where the rumors are sought, Communication + Carouse or Intrigue are appropriate.",
+      "notes": "ranges overlap (check the book)"
+    },
+    {
+      "book": "tales-of-power",
+      "anchor": "influencing-the-election",
+      "index": 0,
+      "name": "Influencing the Election",
+      "kind": "random",
+      "roll": {
+        "die": "stress"
+      },
+      "columns": ["Roll", "Assessment"],
+      "rolls": "Botch ; 0–2 ; 3–5 ; 6–8 ; 9–10 ; 11+",
+      "line": 5666,
+      "context": "Unless the magi have already met the electors and discussed their positions, they do not know how many votes are actually controlled by each faction. Known supporters of Federico may be identified as follows, which starts to reveal the weight of support he has gained. Communication + Intrigue + stress die",
+      "notes": ""
+    },
+    {
+      "book": "tales-of-power",
+      "anchor": "what-the-order-knows",
+      "index": 0,
+      "name": "What the Order Knows",
+      "kind": "reference",
+      "roll": null,
+      "columns": ["Roll", "Result"],
+      "rolls": "3+ ; 6+ ; 9+ ; 12+",
+      "line": 5792,
+      "context": "Characters may already know a little about the magi of the Trattato. They may make Intelligence + Order of Hermes Lore simple rolls to gain the following information. Any character who studies Order of of Hermes Lore for a season to learn what she can gains all of the information here in addition to the usual experience points.",
+      "notes": "ranges overlap (check the book)"
+    },
+    {
+      "book": "the-grand-grimoire-of-hermetic-spells",
+      "anchor": "the-shadow-of-life-renewed",
+      "index": 0,
+      "name": "The Shadow of Life Renewed",
+      "kind": "random",
+      "roll": {
+        "die": null
+      },
+      "duplicateOf": {
+        "book": "arm5-core",
+        "anchor": "the-shadow-of-life-renewed",
+        "index": 0
+      },
+      "columns": ["Roll", "Result"],
+      "rolls": "1 ; 2 ; 3 ; 4–5 ; 6–7 ; 8 ; 9–10",
+      "line": 3189,
+      "context": "CrCo(Me) 75R: Touch, D: Mom, T: Ind, RitualReq: MentemBrings a semblance of life to a corpse. During the ritual, healing spells work on the corpse, since the body must be physically whole or it dies again once brought to life. For each day the person has been dead, roll for aging. When the ritual is complete, roll to determine the success of the attempt:",
+      "notes": "die not stated nearby"
+    },
+    {
+      "book": "the-grand-grimoire-of-hermetic-spells",
+      "anchor": "mists-of-change",
+      "index": 0,
+      "name": "Mists of Change",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "duplicateOf": {
+        "book": "arm5-core",
+        "anchor": "mists-of-change",
+        "index": 0
+      },
+      "layout": "paired",
+      "columns": ["Roll", "Result", "Roll", "Result"],
+      "rolls": "1 ; 6 ; 2 ; 7 ; 3 ; 8 ; 4 ; 9 ; 5 ; 10",
+      "line": 4052,
+      "context": "…n & Year, T: Bound, RitualReq: AnimalAs this spell is cast, a whipping wind arises and patches of mist begin to roll across the landscape. Sometimes, a patch of mist suddenly envelops a person for a few seconds, during which time the victim cannot move. When the mist blows away, continuing its course, the person is left transformed into a random creature. Roll a simple die to determine the result:",
+      "notes": ""
+    },
+    {
+      "book": "the-grand-grimoire-of-hermetic-spells",
+      "anchor": "visions-of-the-infernal-terrors",
+      "index": 0,
+      "name": "Visions of the Infernal Terrors",
+      "kind": "modifier",
+      "roll": {
+        "die": "stress",
+        "modifier": "Modifier"
+      },
+      "duplicateOf": {
+        "book": "arm5-de",
+        "anchor": "visions-of-the-infernal-terrors",
+        "index": 0
+      },
+      "columns": ["Roll", "Result"],
+      "rolls": "0 or less ; 1–5 ; 6–9 ; 10–15 ; 16+",
+      "line": 10001,
+      "context": "…lly the same, save that everything is hideously transformed somehow. The target must roll a stress die, adding his Stamina and adding or subtracting an appropriate Personality Trait to see what the effects are. The nature of the Personality Trait used determines how it affects the Stamina roll. A Trait like Brave makes you resistant to fear, while one like Cowardly reduces the result of your roll.",
+      "notes": ""
+    },
+    {
+      "book": "the-sundered-eagle-the-theban-tribunal",
+      "anchor": "porphyrogenitos",
+      "index": 0,
+      "name": "Porphyrogenitos",
+      "kind": "random",
+      "roll": {
+        "die": "simple"
+      },
+      "columns": ["Roll", "Virtue"],
+      "rolls": "1 ; 2 ; 3 – 4 ; 5 – 9 ; 10",
+      "line": 3241,
+      "context": "…in the Porphyry Chamber is granted a supernatural power at birth, reflected in a Minor Supernatural Virtue that does not count against her normal allotment of Virtues and Flaws. Because of the mercurial realm auras of Constantinople, the gained Virtue is not always Divine, as one would assume. If a character is born in the chamber, the storyguide should roll a simple die and consult the following:",
+      "notes": ""
+    },
+    {
+      "book": "transforming-mythic-europe",
+      "anchor": "quality-remaining-after-copying",
+      "index": 0,
+      "name": "Quality Remaining After Copying",
+      "kind": "reference",
+      "roll": null,
+      "gaps": true,
+      "columns": ["Finesse Total", "Effect", "Quality of Copy"],
+      "rolls": "3 ; 5 ; 7 ; 9 ; 11 or more",
+      "line": 3958,
+      "context": "This table assumes an Ease Factor of 12 (i.e. Quality 7 to 9), a simple die roll, and no proofreading. For books requiring Finesse rolls of Ease Factor 9, add 3 to the Finesse Total; and subtract 3 for books requiring Finesse rolls of Ease Factor 15.",
+      "notes": "3 columns: extra columns go in the result text"
+    }
+  ]
+}

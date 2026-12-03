@@ -1,0 +1,21 @@
+{
+  "name": "arm5e-books",
+  "description": "The Ars Magica Open License books as Foundry VTT modules for the arm5e system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.js",
+    "convert": "node tools/convert.js",
+    "extract": "node tools/extract.js",
+    "draft-tables": "node tools/draft-tables.js",
+    "test": "node --test tools/test/"
+  },
+  "dependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.3",
+    "markdown-it": "^14.3.3"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

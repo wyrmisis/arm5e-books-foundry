@@ -1,0 +1,313 @@
+{
+  "version": "0.1.0",
+  "packFolder": "Ars Magica Books",
+  "modules": [
+    {
+      "id": "arm5e-books-core",
+      "title": "Ars Magica: Fifth Edition",
+      "folder": "Core Rules",
+      "books": ["arm5-core"]
+    },
+    {
+      "id": "arm5e-books-de",
+      "title": "Ars Magica: Definitive Edition",
+      "folder": "Core Rules",
+      "books": ["arm5-de"]
+    },
+    {
+      "id": "arm5e-books-rop",
+      "title": "Ars Magica: Realms of Power",
+      "folder": "5th Edition",
+      "books": [
+        "rop-magic",
+        "rop-faerie",
+        "rop-the-divine-revised",
+        "rop-the-infernal"
+      ]
+    },
+    {
+      "id": "arm5e-books-hoh",
+      "title": "Ars Magica: Houses of Hermes",
+      "folder": "5th Edition",
+      "books": ["hoh-true-lineages", "hoh-mystery-cults", "hoh-societates"]
+    },
+    {
+      "id": "arm5e-books-magic",
+      "title": "Ars Magica: Magic Supplements",
+      "folder": "5th Edition",
+      "books": [
+        "ancient-magic",
+        "hedge-magic-revised",
+        "hermetic-projects",
+        "rival-magic"
+      ]
+    },
+    {
+      "id": "arm5e-books-apprentices",
+      "title": "Ars Magica: Apprentices",
+      "folder": "5th Edition",
+      "books": ["apprentices"]
+    },
+    {
+      "id": "arm5e-books-cradle-and-crescent",
+      "title": "Ars Magica: The Cradle & the Crescent",
+      "folder": "5th Edition",
+      "books": ["the-cradle-and-the-crescent"]
+    },
+    {
+      "id": "arm5e-books-against-the-dark",
+      "title": "Ars Magica: Against the Dark: The Transylvanian Tribunal",
+      "folder": "5th Edition",
+      "books": ["against-the-dark-the-transylvanian-tribunal"]
+    },
+    {
+      "id": "arm5e-books-faith-and-flame",
+      "title": "Ars Magica: Faith & Flame: The Provençal Tribunal",
+      "folder": "5th Edition",
+      "books": ["faith-and-flame-the-provencal-tribunal"]
+    },
+    {
+      "id": "arm5e-books-guardians-of-the-forests",
+      "title": "Ars Magica: Guardians of the Forests: The Rhine Tribunal",
+      "folder": "5th Edition",
+      "books": ["guardians-of-the-forests-the-rhine-tribunal"]
+    },
+    {
+      "id": "arm5e-books-the-contested-isle",
+      "title": "Ars Magica: The Contested Isle: The Hibernian Tribunal",
+      "folder": "5th Edition",
+      "books": ["the-contested-isle-the-hibernian-tribunal"]
+    },
+    {
+      "id": "arm5e-books-the-lion-and-the-lily",
+      "title": "Ars Magica: The Lion and the Lily: The Normandy Tribunal",
+      "folder": "5th Edition",
+      "books": ["the-lion-and-the-lily-the-normandy-tribunal"]
+    },
+    {
+      "id": "arm5e-books-the-sundered-eagle",
+      "title": "Ars Magica: The Sundered Eagle: The Theban Tribunal",
+      "folder": "5th Edition",
+      "books": ["the-sundered-eagle-the-theban-tribunal"]
+    },
+    {
+      "id": "arm5e-books-blood-and-sand",
+      "title": "Ars Magica: Blood and Sand: The Levant Tribunal",
+      "folder": "4th Edition",
+      "books": ["blood-and-sand-the-levant-tribunal"]
+    },
+    {
+      "id": "arm5e-books-heirs-to-merlin",
+      "title": "Ars Magica: Heirs to Merlin: The Stonehenge Tribunal",
+      "folder": "4th Edition",
+      "books": ["heirs-to-merlin-stonehenge-tribunal"]
+    },
+    {
+      "id": "arm5e-books-sanctuary-of-ice",
+      "title": "Ars Magica: Sanctuary of Ice: The Greater Alps Tribunal",
+      "folder": "4th Edition",
+      "books": ["sanctuary-of-ice-the-greater-alps-tribunal"]
+    },
+    {
+      "id": "arm5e-books-the-dragon-and-the-bear",
+      "title": "Ars Magica: The Dragon and the Bear: The Novgorod Tribunal",
+      "folder": "4th Edition",
+      "books": ["the-dragon-and-the-bear-the-novgorod-tribunal"]
+    },
+    {
+      "id": "arm5e-books-lion-of-the-north",
+      "title": "Ars Magica: Lion of the North: The Loch Leglean Tribunal",
+      "folder": "3rd Edition",
+      "books": ["lion-of-the-north-the-loch-leglean-tribunal"]
+    },
+    {
+      "id": "arm5e-books-iberia",
+      "title": "Ars Magica: Tribunals of Hermes: Iberia",
+      "folder": "3rd Edition",
+      "books": ["tribunals-of-hermes-iberia"]
+    },
+    {
+      "id": "arm5e-books-rome",
+      "title": "Ars Magica: Tribunals of Hermes: Rome",
+      "folder": "3rd Edition",
+      "books": ["tribunals-of-hermes-rome"]
+    },
+    {
+      "id": "arm5e-books-iceland",
+      "title": "Ars Magica: Mythic Iceland (4th Edition)",
+      "folder": "4th Edition",
+      "books": [
+        "land-of-fire-and-ice-mythic-iceland",
+        "icelandic-wars-land-of-fire-and-ice"
+      ]
+    },
+    {
+      "id": "arm5e-books-nigrasaxa",
+      "title": "Ars Magica: Nigrasaxa: An Ars Magica Mini-Saga",
+      "folder": "4th Edition",
+      "books": ["nigrasaxa"]
+    },
+    {
+      "id": "arm5e-books-secrets-in-sand",
+      "title": "Ars Magica: Secrets in Sand",
+      "folder": "4th Edition",
+      "books": ["secrets-in-sand"]
+    },
+    {
+      "id": "arm5e-books-ultima-thule",
+      "title": "Ars Magica: Ultima Thule: Mythic Scandinavia",
+      "folder": "4th Edition",
+      "books": ["ultima-thule-mythic-scandinavia"]
+    },
+    {
+      "id": "arm5e-books-calebais",
+      "title": "Ars Magica: The Broken Covenant of Calebais",
+      "folder": "5th Edition",
+      "books": ["broken-covenant-of-calebais"]
+    },
+    {
+      "id": "arm5e-books-antagonists",
+      "title": "Ars Magica: Antagonists",
+      "folder": "5th Edition",
+      "books": ["antagonists"]
+    },
+    {
+      "id": "arm5e-books-art-and-academe",
+      "title": "Ars Magica: Art & Academe",
+      "folder": "5th Edition",
+      "books": ["art-and-academe"]
+    },
+    {
+      "id": "arm5e-books-between-sand-and-sea",
+      "title": "Ars Magica: Between Sand & Sea: Mythic Africa",
+      "folder": "5th Edition",
+      "books": ["between-sand-and-sea-mythic-africa"]
+    },
+    {
+      "id": "arm5e-books-city-and-guild",
+      "title": "Ars Magica: City & Guild",
+      "folder": "5th Edition",
+      "books": ["city-and-guild"]
+    },
+    {
+      "id": "arm5e-books-covenants",
+      "title": "Ars Magica: Covenants",
+      "folder": "5th Edition",
+      "books": ["covenants"]
+    },
+    {
+      "id": "arm5e-books-dies-irae",
+      "title": "Ars Magica: Dies Irae: A Book of Wrathful Days",
+      "folder": "5th Edition",
+      "books": ["dies-irae-a-book-of-wrathful-days"]
+    },
+    {
+      "id": "arm5e-books-forgotten-magic-of-hermes",
+      "title": "Ars Magica: Forgotten Magic of Hermes",
+      "folder": "5th Edition",
+      "books": ["forgotten-magic-of-hermes"]
+    },
+    {
+      "id": "arm5e-books-hooks",
+      "title": "Ars Magica: Hooks",
+      "folder": "5th Edition",
+      "books": ["hooks"]
+    },
+    {
+      "id": "arm5e-books-lands-of-the-nile",
+      "title": "Ars Magica: Lands of the Nile: Egypt, Ethiopia & Nubia",
+      "folder": "5th Edition",
+      "books": ["lands-of-the-nile-egypt-ethiopia-and-nubia"]
+    },
+    {
+      "id": "arm5e-books-legends-of-hermes",
+      "title": "Ars Magica: Legends of Hermes",
+      "folder": "5th Edition",
+      "books": ["legends-of-hermes"]
+    },
+    {
+      "id": "arm5e-books-living-covenant",
+      "title": "Ars Magica: Living Covenant",
+      "folder": "5th Edition",
+      "books": ["living-covenant"]
+    },
+    {
+      "id": "arm5e-books-lords-of-men",
+      "title": "Ars Magica: Lords of Men",
+      "folder": "5th Edition",
+      "books": ["lords-of-men"]
+    },
+    {
+      "id": "arm5e-books-magi-of-hermes",
+      "title": "Ars Magica: Magi of Hermes",
+      "folder": "5th Edition",
+      "books": ["magi-of-hermes"]
+    },
+    {
+      "id": "arm5e-books-mundane-beasts",
+      "title": "Ars Magica: Mundane Beasts",
+      "folder": "5th Edition",
+      "books": ["mundane-beasts"]
+    },
+    {
+      "id": "arm5e-books-mythic-locations",
+      "title": "Ars Magica: Mythic Locations",
+      "folder": "5th Edition",
+      "books": ["mythic-locations"]
+    },
+    {
+      "id": "arm5e-books-grogs",
+      "title": "Ars Magica: Grogs",
+      "folder": "5th Edition",
+      "books": ["grogs"]
+    },
+    {
+      "id": "arm5e-books-tales-of-mythic-europe",
+      "title": "Ars Magica: Tales of Mythic Europe",
+      "folder": "5th Edition",
+      "books": ["tales-of-mythic-europe"]
+    },
+    {
+      "id": "arm5e-books-tales-of-power",
+      "title": "Ars Magica: Tales of Power",
+      "folder": "5th Edition",
+      "books": ["tales-of-power"]
+    },
+    {
+      "id": "arm5e-books-the-church",
+      "title": "Ars Magica: The Church",
+      "folder": "5th Edition",
+      "books": ["the-church"]
+    },
+    {
+      "id": "arm5e-books-grand-grimoire",
+      "title": "Ars Magica: The Grand Grimoire of Hermetic Spells",
+      "folder": "5th Edition",
+      "books": ["the-grand-grimoire-of-hermetic-spells"]
+    },
+    {
+      "id": "arm5e-books-the-mysteries-revised",
+      "title": "Ars Magica: The Mysteries (Revised Edition)",
+      "folder": "5th Edition",
+      "books": ["the-mysteries-revised"]
+    },
+    {
+      "id": "arm5e-books-thrice-told-tales",
+      "title": "Ars Magica: Thrice-Told Tales",
+      "folder": "5th Edition",
+      "books": ["thrice-told-tales"]
+    },
+    {
+      "id": "arm5e-books-through-the-aegis",
+      "title": "Ars Magica: Through the Aegis: Developed Covenants",
+      "folder": "5th Edition",
+      "books": ["through-the-aegis-developed-covenants"]
+    },
+    {
+      "id": "arm5e-books-transforming-mythic-europe",
+      "title": "Ars Magica: Transforming Mythic Europe",
+      "folder": "5th Edition",
+      "books": ["transforming-mythic-europe"]
+    }
+  ]
+}

@@ -1,0 +1,4072 @@
+{
+  "effects": {
+    "ablating": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Xp Bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "ablating",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "academic-concentration-subject": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Artes Liberales, chosen subject +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Artes Liberales, other subjects -1",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -1
+            }
+          ]
+        }
+      ],
+      "review": "Per-subject bonus has no direct entry; modelled as two optional Ability-roll bonuses the player ticks when rolling Artes Liberales. They also show on every other Ability roll, and do not apply to non-roll totals such as book writing."
+    },
+    "accomplished-flyer": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Athletics 5",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "athletics",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "adept-laboratory-student": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Lab bonus",
+          "changes": [
+            {
+              "type": "labActivity",
+              "subtype": "learnSpell",
+              "value": 6
+            }
+          ]
+        }
+      ]
+    },
+    "adjuration": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Adjuration",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'Adjuration' guessed (PascalCase like the compendia's ability items); must match the Ability item's option."
+    },
+    "affinity-with-ability": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Affinity with Ability",
+          "changes": [
+            {
+              "type": "affinityGeneralAbility",
+              "subtype": "awareness",
+              "value": 1.5
+            }
+          ]
+        }
+      ],
+      "choice": "Change the Ability to the one you chose. If it is not a General Ability, also change the effect type (Academic, Arcane, Martial, Supernatural, Mystery).",
+      "review": "Stand-in Ability is Awareness. Covers Advancement Totals (x1.5); the +2 creation age cap is not modelled."
+    },
+    "affinity-with-art": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Affinity with Art",
+          "changes": [
+            {
+              "type": "affinity",
+              "subtype": "cr",
+              "value": 1.5
+            }
+          ]
+        }
+      ],
+      "choice": "Change the Art (Creo here) to the one you chose."
+    },
+    "afflicted-tongue": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Afflicted tongue (casting with words)",
+          "changes": [
+            {
+              "type": "spellcasting",
+              "subtype": "voiceLoud",
+              "value": -1
+            },
+            {
+              "type": "spellcasting",
+              "subtype": "voiceFirm",
+              "value": -2
+            },
+            {
+              "type": "spellcasting",
+              "subtype": "voiceQuiet",
+              "value": -7
+            }
+          ]
+        }
+      ],
+      "review": "Casting Score -2 when using words modelled by overriding the voice stances (loud 1-2, firm 0-2, quiet -5-2); silent casting unchanged. The -2 on other voice rolls and the extra botch die are not modelled. Overrides clash with Quiet/Silent Magic."
+    },
+    "aggressive": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Brawl 5",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "brawl",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "name": "Cun +1",
+          "changes": [
+            {
+              "type": "characteristics",
+              "subtype": "cun",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "ambush-predator": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Stealth 4 and Hunt 4",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "hunt",
+              "value": 4
+            },
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "stealth",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "name": "Attack +3 on ambush",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "amphibious": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Swim",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "swim",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    "animal-ken": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "animalKen",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "apt-student": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Apt student",
+          "changes": [
+            {
+              "type": "activities",
+              "subtype": "training",
+              "value": 5
+            },
+            {
+              "type": "activities",
+              "subtype": "teaching",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "aquatic": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Swim",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "swim",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "aristotelian-training": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Artes Liberales (grammar, logic, rhetoric) +1",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "Situational; modelled as an optional Ability-roll bonus. The +1 to Disputatio Totals and to Lab Totals for New Aristotle synthesis are not modelled."
+    },
+    "automata": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Craft Automata XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "CraftAutomata",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Grants the Craft Automata Virtue (Ability score 1); carries the same effect drafted for craft-automata (option 'CraftAutomata' guessed; Supernatural vs Arcane unsettled). Do not also add a separate Craft Automata Virtue item, or the XP doubles. Long text (14k chars) read only in part: the rest is automaton-construction rules."
+    },
+    "banishing": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Banishing",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "Text grants Banishing at score 1. It is an Accelerated Ability (Art advancement table), so score 1 = 1 XP, not 5; check the Ability item is flagged accelerated. Option 'Banishing' guessed; must match the Ability item's option."
+    },
+    "beguile": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Beguile",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'Beguile' guessed (PascalCase like the compendia's ability items); must match the Ability item's option. Beguile is a Faerie Power ability (RoP: Faerie); check how the system represents it."
+    },
+    "berserk": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Attack +2 while berserk",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "name": "Defence -2 while berserk",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "defense",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "review": "Situational (only while berserk), modelled as optional roll bonuses the player ticks. The +2 Soak while berserk and the Angry +2 Personality Trait are not modelled. Check a negative optional bonus is acceptable."
+    },
+    "binding": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "binding",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "blood-of-the-nephilim": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Size +1",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "size",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Aging rolls -5",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "aging",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Aging: the system subtracts vitals.aging from the aging roll, so the text's '-5 to Aging Rolls' (a benefit) is +5 here. The system also treats any non-zero aging bonus like a Longevity Ritual and adds Warping points on natural aging; check that is acceptable. Size growth per century, aging only every ten years after 150, and the Advancement penalty are not modelled."
+    },
+    "book-learner": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Book learner",
+          "changes": [
+            {
+              "type": "activities",
+              "subtype": "reading",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "ceremony": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "ceremony",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "chthonic-magic": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusArcaneAbility",
+              "subtype": "arcaneAbility",
+              "option": "chthonic-magic",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "chthonic-sorginak-magic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusArcaneAbility",
+              "subtype": "arcaneAbility",
+              "option": "chthonic-magic",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "name": "Magic and Infernal aligned",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "magic",
+              "value": true
+            },
+            {
+              "type": "realm",
+              "subtype": "infernal",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'ChthonicMagic' guessed; the compendia's Chthonic Magic Virtue uses xpBonusArcaneAbility/arcaneAbility 'chthonic-magic' instead, so pick one. Realm alignment from 'attuned to both the Magic and Infernal realms'; check it is meant as realm alignment. The +6 for blasphemous actions is not modelled."
+    },
+    "clumsy-magic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Finesse -3",
+          "changes": [
+            {
+              "type": "bonusArcaneAbility",
+              "subtype": "finesse",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "'-3 to any rolls involving Finesse' modelled as a -3 bonus to the Finesse Ability. The aiming-roll botch rule is not modelled."
+    },
+    "commanding": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "commanding",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "commanding-aura": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Commanding Aura (Archbishop)",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "soak",
+              "value": 2
+            },
+            {
+              "type": "formMagicResistance",
+              "subtype": "magicResistance",
+              "value": 10
+            }
+          ]
+        }
+      ],
+      "choice": "Set Soak and Magic Resistance for the character's rank: Pope +5 / 25, Cardinal or legatus a latere +4 / 20, Legatus missus +3 / 15, Archbishop +2 / 10.",
+      "review": "Stand-in is Archbishop. Magic Resistance via formMagicResistance.magicResistance (global, not cumulative with Parma in the system). The Aura of Rightful Authority power is not modelled."
+    },
+    "conjure": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Conjure",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'Conjure' guessed (PascalCase like the compendia's ability items); must match the Ability item's option. Conjure is a Faerie Power ability (RoP: Faerie); check how the system represents it."
+    },
+    "convoluted-mind": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Infernal Lore, predicting demons +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Situational; modelled as an optional Ability-roll bonus the player ticks. The Common Sense-like warning is not modelled."
+    },
+    "corpse-magic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "CorpseMagic",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'CorpseMagic' is the compendia Ability item's option."
+    },
+    "corrupted-abilities": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Corrupted Ability, sinful use +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Corrupted Ability, neutral or selfless use -3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational; modelled as optional Ability-roll bonuses the player ticks when using a corrupted Ability. XP gain/loss is not modelled."
+    },
+    "corrupted-arts": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Corrupted Art, sinful use +3 (spontaneous)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "spontMagic",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Corrupted Art, neutral or selfless use -3 (spontaneous)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "spontMagic",
+              "value": -3
+            }
+          ]
+        },
+        {
+          "name": "Corrupted Art, sinful use +3 (formulaic)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Corrupted Art, neutral or selfless use -3 (formulaic)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational; modelled as optional Casting Total bonuses for spontaneous and formulaic casting, ticked when a corrupted Art is used. Lab use and XP gain/loss are not modelled."
+    },
+    "corrupted-spells": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Corrupted spell, sinful use +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Corrupted spell, neutral or selfless use -3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational; optional formulaic Casting Total bonuses ticked when casting a corrupted spell. The same +3/-3 to Penetration and mastery XP gain/loss are not modelled."
+    },
+    "corruption": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Corruption",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'Corruption' guessed (PascalCase like the compendia's ability items); must match the Ability item's option."
+    },
+    "craft-automata": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "CraftAutomata",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Craft Automata is a Hermetic Virtue's Ability ('can learn this as a Supernatural Ability'); no catalogue subtype, so Supernatural with guessed option 'CraftAutomata'. Arcane (arcaneAbility) may fit better."
+    },
+    "crafters-healing": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "CraftersHealing",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'CraftersHealing' is the compendia Ability item's option."
+    },
+    "crafty": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Crafty",
+          "changes": [
+            {
+              "type": "characteristicBoost",
+              "subtype": "cun",
+              "value": 0
+            },
+            {
+              "type": "characteristics",
+              "subtype": "cun",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "creative-block": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Creative block",
+          "changes": [
+            {
+              "type": "labActivity",
+              "subtype": "inventSpell",
+              "value": -3
+            }
+          ]
+        }
+      ]
+    },
+    "curse-throwing": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "curseThrowing",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'curseThrowing' is the compendia Ability item's option."
+    },
+    "cyclic-magic-negative": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Cyclic magic, off-cycle -3 (spontaneous)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "spontMagic",
+              "value": -3
+            }
+          ]
+        },
+        {
+          "name": "Cyclic magic, off-cycle -3 (formulaic)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational (only during the negative part of the cycle); modelled as optional Casting bonuses the player ticks. The -3 to Lab Totals is not modelled."
+    },
+    "cyclic-magic-positive": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Cyclic magic, in cycle +3 (spontaneous)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "spontMagic",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Cyclic magic, in cycle +3 (formulaic)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Situational (only during the positive part of the cycle); modelled as optional Casting bonuses the player ticks. The Lab Total bonus (when the whole season is in cycle) is not modelled."
+    },
+    "defensive-fighter": {
+      "from": "arm5e-compendia, corrected",
+      "effects": [
+        {
+          "name": "Brawl 4 + Fatigue level",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "brawl",
+              "value": 4
+            },
+            {
+              "type": "fatigue",
+              "subtype": "windedLevel",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "arm5e-compendia uses fatigue.winded (the Winded penalty); an extra Fatigue level is fatigue.windedLevel, as Hardy uses."
+    },
+    "deficient-form": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Deficient Form",
+          "changes": [
+            {
+              "type": "deficiency",
+              "subtype": "an",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "choice": "Change the Form (Animal here) to the deficient one."
+    },
+    "deficient-technique": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Deficient Technique",
+          "changes": [
+            {
+              "type": "deficiency",
+              "subtype": "cr",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "choice": "Change the Technique (Creo here) to the deficient one."
+    },
+    "demonic-blood": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Infernal aligned",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "infernal",
+              "value": true
+            }
+          ]
+        },
+        {
+          "name": "Infernal Might 5",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "might",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Infernal Might (Corpus) 5 via vitals.might; check the system uses Might on a non-creature character, and that its Form (Corpus) is set. Double aging, Warping immunity and Infernal Powers are not modelled."
+    },
+    "dhampir": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Fae aligned",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "faeric",
+              "value": true
+            }
+          ]
+        },
+        {
+          "name": "Second sight",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "secondSight",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "name": "Aging late",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "agingStart",
+              "value": 15
+            }
+          ]
+        },
+        {
+          "name": "Aging rolls -3",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "aging",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Faerie Lore +1",
+          "changes": [
+            {
+              "type": "bonusArcaneAbility",
+              "subtype": "faerieLore",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "Follows the compendia's Strong Faerie Blood (aging start +15 i.e. 50, aging bonus +3). Text says the -3 is 'cumulative with any other bonuses'; if Dhampir is taken with Strong Faerie Blood this would double up, check. Second Sight 'at no extra cost' modelled as +5 XP as the compendia does; do not also add a separate Second Sight Virtue item, or the XP doubles. Non-zero aging bonus makes the system add Warping on natural aging. Darkvision not modelled."
+    },
+    "dowsing": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "XP Bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "dowsing",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "dream": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Dream",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'Dream' guessed (PascalCase like the compendia's ability items); must match the Ability item's option. Dream is a Faerie Power ability (RoP: Faerie); check how the system represents it."
+    },
+    "dream-interpretation": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "DreamInterpretation",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'DreamInterpretation' guessed (PascalCase like the compendia's ability items); must match the Ability item's option."
+    },
+    "dwarf": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Dwarf",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "size",
+              "value": -2
+            },
+            {
+              "type": "characteristics",
+              "subtype": "str",
+              "value": -1
+            },
+            {
+              "type": "characteristics",
+              "subtype": "sta",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    "embitterment": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Embitterment",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'Embitterment' is the compendia Ability item's option."
+    },
+    "empathy": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Empathy",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'Empathy' guessed (PascalCase like the compendia's ability items); must match the Ability item's option. Empathy is a Faerie Method (RoP: Faerie); check how the system represents it."
+    },
+    "enchanting-ability": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "XP Bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "enchantingMusic",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "enchanting-music": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "enchantingMusic",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Matches the compendia's Enchanting (ability) effect."
+    },
+    "enchantment": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Enchantment",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'Enchantment' guessed (PascalCase like the compendia's ability items); must match the Ability item's option. Enchantment is a Faerie Method (RoP: Faerie); check how the system represents it."
+    },
+    "enduring-constitution": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Enduring constitution",
+          "changes": [
+            {
+              "type": "fatigue",
+              "subtype": "weary",
+              "value": 1
+            },
+            {
+              "type": "fatigue",
+              "subtype": "tired",
+              "value": 1
+            },
+            {
+              "type": "fatigue",
+              "subtype": "dazed",
+              "value": 1
+            },
+            {
+              "type": "wounds",
+              "subtype": "light",
+              "value": 1
+            },
+            {
+              "type": "wounds",
+              "subtype": "medium",
+              "value": 1
+            },
+            {
+              "type": "wounds",
+              "subtype": "heavy",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "entrancement": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "XP Bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "entrancement",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "evocation": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Evocation",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'Evocation' guessed (PascalCase like the compendia's ability items); must match the Ability item's option. Evocation is a Faerie Method (RoP: Faerie); check how the system represents it."
+    },
+    "faerie-blood": {
+      "from": "arm5e-compendia, corrected",
+      "effects": [
+        {
+          "name": "Faerie blood (to configure)",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "faeric",
+              "value": true
+            },
+            {
+              "type": "vitals",
+              "subtype": "aging",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "arm5e-compendia has aging -1; the system subtracts bonuses.traits.aging from the roll (rollInfo.js:455), so the Virtue's benefit is +1, as Strong Faerie Blood's +3."
+    },
+    "faerie-doctor": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Dowsing XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "dowsing",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Grants the Dowsing Virtue free; carries the compendia Dowsing effect (+5 XP), as the compendia's Strong Faerie Blood carries Second Sight. Do not also add a separate Dowsing Virtue item, or the XP doubles."
+    },
+    "faerie-magic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusMysteryAbility",
+              "subtype": "faerieMagic",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Text grants Faerie Magic 1, modelled as +5 XP (xpBonusMysteryAbility.faerieMagic), same convention as supernatural Ability Virtues."
+    },
+    "fast-caster": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Fast Caster: spell Initiative +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "init",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "'+3 to Initiative to cast spells in combat' modelled as an optional Initiative bonus to tick when casting. The +3 to fast-casting speed rolls has no entry."
+    },
+    "finding-hidden-loot": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Awareness, searching a confined space +9",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 9
+            }
+          ]
+        }
+      ],
+      "review": "Situational; modelled as an optional Ability-roll bonus to tick on Awareness rolls when searching."
+    },
+    "flawless-magic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Flawless Magic",
+          "changes": [
+            {
+              "type": "spellmastery",
+              "subtype": "xpMod",
+              "value": 5
+            },
+            {
+              "type": "spellmastery",
+              "subtype": "xpCoeff",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "review": "Mastery score 1 in every spell = +5 mastery XP; Advancement Totals doubled = XP multiplier 2. The free choice of mastery ability per spell is left to the player."
+    },
+    "font-of-knowledge": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "FontofKnowledge",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Convention: text grants the Ability at score 1, modelled as +5 XP (xpBonusSupernaturalAbility), as the compendia does for supernatural Ability Virtues. Option 'FontofKnowledge' is the compendia Ability item's option."
+    },
+    "fragile-constitution": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "-3 to wound recovery rolls",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "recovery",
+              "value": -3
+            }
+          ]
+        }
+      ]
+    },
+    "frail": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Soak -3",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "soak",
+              "value": -3
+            }
+          ]
+        }
+      ]
+    },
+    "free-expression": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+3 creating a new work of art",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Situational: optional bonus offered on Ability rolls; only applies when composing/creating new art."
+    },
+    "free-study": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Vis Study",
+          "changes": [
+            {
+              "type": "activities",
+              "subtype": "visStudy",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "geomancy": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Geomancy",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Follows the compendia convention for Virtues that grant a Supernatural Ability (+5 XP). Option \"Geomancy\" must match the Ability item's option."
+    },
+    "giant-blood": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Giant",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "size",
+              "value": 2
+            },
+            {
+              "type": "characteristics",
+              "subtype": "str",
+              "value": 1
+            },
+            {
+              "type": "characteristics",
+              "subtype": "sta",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "good-teacher": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Good teacher",
+          "changes": [
+            {
+              "type": "activities",
+              "subtype": "writing",
+              "value": 3
+            },
+            {
+              "type": "activities",
+              "subtype": "teacher",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "great-characteristic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Great Characteristic +1",
+          "changes": [
+            {
+              "type": "characteristics",
+              "subtype": "int",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "choice": "Change Intelligence to the Characteristic you raised (it must already be at least +3; maximum +5).",
+      "review": "Stand-in Intelligence; the +3 minimum / +5 cap is not enforced by the effect."
+    },
+    "guild-apprentice": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Apt student",
+          "changes": [
+            {
+              "type": "activities",
+              "subtype": "training",
+              "value": 5
+            },
+            {
+              "type": "activities",
+              "subtype": "teaching",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "hardy": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Survival 5 + Fatigue level",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "survival",
+              "value": 5
+            },
+            {
+              "type": "fatigue",
+              "subtype": "windedLevel",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "heartbeast": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusMysteryAbility",
+              "subtype": "heartbeast",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Follows the compendia convention for a Virtue granting an Ability at score 1 (+5 XP). Bjornaer get this free; check it doesn't double-count with the House's own setup."
+    },
+    "hex": {
+      "from": "arm5e-compendia, corrected",
+      "effects": [
+        {
+          "name": "Xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Hex",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "arm5e-compendia's option is lower-case/camelCase, but its own Hex Ability item has option \"Hex\"; the system matches <key>_<option> exactly (actor.js:164)."
+    },
+    "hobbled": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Attack -6 (Hobbled)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": -6
+            }
+          ]
+        },
+        {
+          "name": "Defence/Dodge -6 (Hobbled)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "defense",
+              "value": -6
+            }
+          ]
+        },
+        {
+          "name": "Initiative -6 (Hobbled)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "init",
+              "value": -6
+            }
+          ]
+        }
+      ],
+      "review": "Text: Dodge and other combat rolls -6; -9 to rolls that need moving quickly and double botch dice are not represented. These are opt-in roll modifiers the player ticks in the roll dialog; is an opt-in penalty acceptable? Initiative counted as a 'combat roll' - confirm."
+    },
+    "hunchback": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-3 to agility/balance rolls",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty as an opt-in Ability-roll modifier; -3 to Communication rolls involving looks not represented."
+    },
+    "hyperborean-descent": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Aging rolls -2",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "aging",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "review": "Text: -2 to all Aging rolls (beneficial). The system subtracts vitals.aging from the aging roll, so +2 here; check sign. +1 vs illness and Magic Lore at creation not represented. Caveat: in arm5e 3.0.1 any non-zero vitals.aging adds 1 Warping Point per winter aging roll (the system treats it as a Longevity Ritual), so this effect also causes yearly Warping."
+    },
+    "hyperborean-hymnist": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Hymn",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "choice": "Change the option \"Hymn\" to the option of the hymn's Supernatural Ability.",
+      "review": "Follows the compendia convention for a granted Ability at score 1 (+5 XP). The 15 levels of Powers are not represented."
+    },
+    "imposing-appearance": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Presence upgrade",
+          "changes": [
+            {
+              "type": "characteristicBoost",
+              "subtype": "pre",
+              "value": 0
+            },
+            {
+              "type": "characteristics",
+              "subtype": "pre",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "inconstant-magic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Finesse -3",
+          "changes": [
+            {
+              "type": "bonusArcaneAbility",
+              "subtype": "finesse",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Text: -3 to all Finesse rolls; applied as a flat Finesse modifier."
+    },
+    "increased-faerie-might-major": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Might +15",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "might",
+              "value": 15
+            }
+          ]
+        }
+      ]
+    },
+    "increased-faerie-might-minor": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Might +5",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "might",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "independent-study": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "XP bonus on Adventuring and Practice",
+          "changes": [
+            {
+              "type": "activities",
+              "subtype": "adventuring",
+              "value": 3
+            },
+            {
+              "type": "activities",
+              "subtype": "practice",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    "induction": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "induction",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Follows the compendia convention for a granted Ability at score 1 (+5 XP); option \"induction\" taken from the compendia Induction Ability item."
+    },
+    "intervention-prone": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Botch threshold 1",
+          "changes": [
+            {
+              "type": "spellcasting",
+              "subtype": "warpingThreshold",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "By analogy with the compendia Twilight Prone effect (single botch instead of double). The system uses this threshold for Warping/Twilight on botched Hermetic casting and lab rolls; whether learned-magician casting goes through those rolls is uncertain."
+    },
+    "inventive-genius": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+3 Lab Total without a Lab Text",
+          "changes": [
+            {
+              "type": "labActivity",
+              "subtype": "inventSpell",
+              "value": 3
+            },
+            {
+              "type": "labActivity",
+              "subtype": "enchanting",
+              "value": 3
+            },
+            {
+              "type": "labActivity",
+              "subtype": "longevityRitual",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Text: +3 Lab Total when not using a Lab Text or being taught; +6 when experimenting (not represented). Enchanting from a Lab Text should not get the bonus but this effect always applies it. Which lab activities to cover is a judgment call."
+    },
+    "invocation": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "Invocation",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Follows the compendia convention for a granted Ability at score 1 (+5 XP). Option \"Invocation\" must match the Ability item's option."
+    },
+    "keen-eyesight": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Perception +1",
+          "changes": [
+            {
+              "type": "characteristics",
+              "subtype": "per",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "keen-sense-of-smell": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Perception +1 Hunt +2",
+          "changes": [
+            {
+              "type": "characteristics",
+              "subtype": "per",
+              "value": 1
+            },
+            {
+              "type": "bonusGeneralAbility",
+              "subtype": "hunt",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    "keen-vision": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+3 to sight rolls",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Situational: +3 to rolls involving sight (not missile attacks), as an opt-in bonus on Ability rolls."
+    },
+    "lame": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Combat scores -1 (Lame)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "name": "Dodge -3 (Lame)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "defense",
+              "value": -3
+            }
+          ]
+        },
+        {
+          "name": "Initiative -1 (Lame)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "init",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "name": "-6 moving quickly or with agility",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -6
+            }
+          ]
+        }
+      ],
+      "review": "Text: -6 on rolls moving quickly/with agility, -3 on Dodge, -1 on other combat scores. Non-Dodge Defence -1 is not separately represented (the Dodge -3 effect covers Defence rolls; player picks). Opt-in penalties; confirm this is wanted. Speed not represented."
+    },
+    "large": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Size + 1",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "size",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "light-touch": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+1 subtle manipulation",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "Situational: +1 to rolls involving subtle manipulation (incl. musical instruments, not archery), as an opt-in Ability-roll bonus. One fewer botch die not represented."
+    },
+    "lightning-reflexes": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+9 Initiative reacting when surprised",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "init",
+              "value": 9
+            }
+          ]
+        }
+      ],
+      "review": "Situational: only when surprised, a stress die + Qik of 3+ succeeds, and the chosen reaction is an attack. Opt-in Initiative bonus."
+    },
+    "lingering-injury": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-1 physical activity rolls",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -1
+            }
+          ]
+        }
+      ],
+      "review": "Text: -1 to all rolls involving physical activity (-3 when aggravated; multiplied by 1 + Decrepitude). Opt-in Ability-roll penalty only; combat rolls arguably also count but are not included."
+    },
+    "linguist": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Language advancement +1/4",
+          "changes": [
+            {
+              "type": "affinityGeneralAbility",
+              "subtype": "livingLanguage",
+              "option": "language-name",
+              "value": 1.25
+            },
+            {
+              "type": "affinityAcademicAbility",
+              "subtype": "deadLanguage",
+              "option": "language-name",
+              "value": 1.25
+            }
+          ]
+        }
+      ],
+      "choice": "Set the option to each language the character studies (add a change per language); the stand-in \"language-name\" matches the generic Language items.",
+      "review": "Linguist adds a quarter to all Language Advancement Totals; modelled as an XP multiplier of 1.25 using the affinity keys, which are per-language. Check that the multiplier stacks sensibly with a real Affinity."
+    },
+    "long-winded": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Fatigue roll modifier",
+          "changes": [
+            {
+              "type": "fatigue",
+              "subtype": "fatigueRolls",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "loose-magic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Mastery advancement halved",
+          "changes": [
+            {
+              "type": "spellmastery",
+              "subtype": "xpCoeff",
+              "value": 0.5
+            }
+          ]
+        }
+      ],
+      "review": "Text: Advancement Total halved when Mastering spells; modelled as spell-mastery XP multiplier 0.5. Confirm it multiplies with Mastery-boosting Virtues correctly."
+    },
+    "low-tolerance": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Fatigue and wound penalties +1",
+          "changes": [
+            {
+              "type": "fatigue",
+              "subtype": "weary",
+              "value": -1
+            },
+            {
+              "type": "fatigue",
+              "subtype": "tired",
+              "value": -1
+            },
+            {
+              "type": "fatigue",
+              "subtype": "dazed",
+              "value": -1
+            },
+            {
+              "type": "wounds",
+              "subtype": "light",
+              "value": -1
+            },
+            {
+              "type": "wounds",
+              "subtype": "medium",
+              "value": -1
+            },
+            {
+              "type": "wounds",
+              "subtype": "heavy",
+              "value": -1
+            }
+          ]
+        }
+      ],
+      "review": "Mirror of the compendia Enduring Constitution effect. Text says the TOTAL wound penalty rises by 1, but wounds.total would apply -1 even when unwounded, so per-level penalties are used instead (overcounts with several wounds). Winded (0 penalty) left alone. -3 to resist pain not represented."
+    },
+    "magian-lineage-major": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Aging rolls -1",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "aging",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "Text: -1 bonus to Aging rolls (beneficial); vitals.aging is subtracted from the aging roll, so +1. +3 vs disease and the three connected Abilities not represented. Caveat: in arm5e 3.0.1 any non-zero vitals.aging adds 1 Warping Point per winter aging roll (the system treats it as a Longevity Ritual), so this effect also causes yearly Warping."
+    },
+    "magian-lineage-minor": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Aging rolls -1",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "aging",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "Text: -1 bonus to Aging rolls (beneficial); vitals.aging is subtracted from the aging roll, so +1. +3 vs disease not represented. Caveat: in arm5e 3.0.1 any non-zero vitals.aging adds 1 Warping Point per winter aging roll (the system treats it as a Longevity Ritual), so this effect also causes yearly Warping."
+    },
+    "magic-sensitivity": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "XP Bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "magicSensitivity",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "magical-blood": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Aging rolls -1",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "aging",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "Text: -1 bonus to all Aging rolls, entered as +1 because vitals.aging is subtracted from the roll (the compendia Faerie Blood uses -1 for the same wording; one is wrong). No realm alignment added: the text doesn't give one, though the compendia Faerie Blood sets Faerie alignment by analogy. The chosen minor physical advantage is not represented. Caveat: in arm5e 3.0.1 any non-zero vitals.aging adds 1 Warping Point per winter aging roll (the system treats it as a Longevity Ritual), so this effect also causes yearly Warping."
+    },
+    "manifest-sin": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-1 social interaction rolls",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -1
+            }
+          ]
+        }
+      ],
+      "review": "Text: -1 to all social interaction rolls or totals; suspended for a Sun duration by spending a Faith Point. Opt-in Ability-roll penalty."
+    },
+    "method-caster": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+3 Formulaic/Ritual casting",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Text: +3 to Casting Total of Formulaic and Ritual spells, lost if gestures or voice are varied from the standard method. Opt-in so the player can leave it off when changing stance; check Ritual casting also offers formulaicMagic bonuses."
+    },
+    "mimicry": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Com upgrade or +1",
+          "changes": [
+            {
+              "type": "characteristicBoost",
+              "subtype": "com",
+              "value": 0
+            },
+            {
+              "type": "characteristics",
+              "subtype": "com",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "missing-ear": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-3 hearing rolls",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational: -3 to hearing rolls, as an opt-in Ability-roll penalty."
+    },
+    "missing-eye": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Missile attack -3 (Missing Eye)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": -3
+            }
+          ]
+        },
+        {
+          "name": "Melee attack -1 (Missing Eye)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": -1
+            }
+          ]
+        }
+      ],
+      "review": "Text: -3 on missile Attack rolls and spell targeting rolls, -1 on melee Attack rolls. Two opt-in attack penalties (player picks the one that applies); the spell targeting penalty has no matching entry."
+    },
+    "missing-hand": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-3 two-handed activities",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        },
+        {
+          "name": "-3 combat (Missing Hand)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Text: climbing, combat and other activities normally needing both hands are at -3 'or greater', so the value is a floor and situational. Opt-in penalties."
+    },
+    "monstrous-blood": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Aging rolls -1",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "aging",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "Text: -1 bonus to all Aging rolls, entered as +1 because vitals.aging is subtracted from the roll (compendia Faerie Blood uses -1 for the same wording; one is wrong). No realm alignment added (text gives none). The chosen deformity is not represented. Caveat: in arm5e 3.0.1 any non-zero vitals.aging adds 1 Warping Point per winter aging roll (the system treats it as a Longevity Ritual), so this effect also causes yearly Warping."
+    },
+    "mute": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Mute: -10 to spellcasting",
+          "changes": [
+            {
+              "type": "spellcasting",
+              "subtype": "voiceLoud",
+              "value": -10
+            },
+            {
+              "type": "spellcasting",
+              "subtype": "voiceFirm",
+              "value": -10
+            },
+            {
+              "type": "spellcasting",
+              "subtype": "voiceQuiet",
+              "value": -10
+            }
+          ]
+        }
+      ],
+      "review": "Text: magi get -10 to all spellcasting, offset by Quiet Magic. Modelled by overriding the Loud/Firm/Quiet voice stances to -10 (Silent is already -10 by default and is left alone so it doesn't fight Quiet/Silent Magic). Quiet/Silent Magic also override voice stances, so effect order decides the result; check the combination. Only matters for magi."
+    },
+    "mythic-alchemy": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "MythicAlchemy",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Follows the compendia convention for a granted Ability at score 1 (+5 XP). Option \"MythicAlchemy\" must match the Ability item's option."
+    },
+    "mythic-blood": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "No fatigue when short",
+          "changes": [
+            {
+              "type": "spellcasting",
+              "subtype": "spellFatigueThreshold",
+              "value": 10
+            },
+            {
+              "type": "spellcasting",
+              "subtype": "ritualFatigueCancelled",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "mythic-herbalism": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "MythicHerbalism",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Follows the compendia convention for a granted Ability at score 1 (+5 XP). Option \"MythicHerbalism\" must match the Ability item's option."
+    },
+    "natt-thel-prone": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Botch threshold 1",
+          "changes": [
+            {
+              "type": "spellcasting",
+              "subtype": "warpingThreshold",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "review": "By analogy with the compendia Twilight Prone effect (single botch instead of double). The system uses this threshold for Warping/Twilight on botched Hermetic casting and lab rolls; whether vitki rune casting goes through those rolls is uncertain."
+    },
+    "natural-leader": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+3 social rolls when taking the lead",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Situational: +3 in social situations where he takes the lead; opt-in Ability-roll bonus."
+    },
+    "nature-lore": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "NatureLore",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "choice": "Change the option \"NatureLore\" to the option of the chosen (Nature) Lore Ability, e.g. Forest Lore.",
+      "review": "Follows the compendia convention for a granted Ability at score 1 (+5 XP)."
+    },
+    "nightwalker": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Second Sight XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "secondSight",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Grants Second Sight 1, but usable only in phantastic form (unless the character also has the Second Sight Virtue, in which case it is one shared score and this would double-count). Other powers not represented."
+    },
+    "no-hands": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "No hands: -5 to spellcasting",
+          "changes": [
+            {
+              "type": "spellcasting",
+              "subtype": "gesturesExaggerated",
+              "value": -5
+            },
+            {
+              "type": "spellcasting",
+              "subtype": "gesturesBold",
+              "value": -5
+            },
+            {
+              "type": "spellcasting",
+              "subtype": "gesturesSubtle",
+              "value": -5
+            }
+          ]
+        }
+      ],
+      "review": "Text: magi get -5 to all Casting Scores, offset by Subtle Magic or Still Casting. Modelled by overriding the Exaggerated/Bold/Subtle gesture stances to -5 (Motionless is already -5 by default and is left alone). Subtle Magic also overrides the Subtle stance, so effect order decides the result; check. Only matters for magi."
+    },
+    "nocturnal": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Nocturnal: ability -1",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "name": "Nocturnal: attack -1",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "name": "Nocturnal: defense -1",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "defense",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "name": "Nocturnal: initiative -1",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "init",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "name": "Nocturnal: formulaic -1",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "name": "Nocturnal: spontaneous -1",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "spontMagic",
+              "value": -1
+            }
+          ]
+        }
+      ],
+      "choice": "Tick these penalties on rolls made between dawn and midday.",
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies. -1 to all rolls between dawn and midday, split per roll type as for Ways of the Land. Six effects for a -1 may be more clutter than it is worth; Characteristic rolls aren't covered."
+    },
+    "obese": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Fatigue rolls modifier",
+          "changes": [
+            {
+              "type": "fatigue",
+              "subtype": "fatigueRolls",
+              "value": -3
+            }
+          ]
+        }
+      ]
+    },
+    "offensive-to-beings": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Social rolls -3 vs chosen beings",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "choice": "Note which class of beings reacts badly to you; tick this penalty on social rolls with them.",
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies."
+    },
+    "pack-herd-leader": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Com +1",
+          "changes": [
+            {
+              "type": "characteristics",
+              "subtype": "com",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Leadership 5",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "leadership",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "pack-leader-natural-leader": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+3 social rolls when taking the lead",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Situational +3 to social situations where he takes the lead, modelled as an opt-in ability roll bonus. Text differs between books; check the other printing."
+    },
+    "palsied-hands": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Attack -2 (holding a weapon)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "name": "Defense -2 (holding a weapon)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "defense",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "name": "-2 to rolls holding an object",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies. Applies to every armed attack/defense, but the system has no permanent attack/defense modifier. Extra botch die when casting has no catalogue entry."
+    },
+    "perfect-balance": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+6 to avoid falling or tripping",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 6
+            }
+          ]
+        }
+      ],
+      "review": "Situational, opt-in ability roll bonus; the roll to avoid falling may be a Characteristic roll, which this does not cover."
+    },
+    "persona": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "value": 5,
+              "option": "Persona"
+            }
+          ]
+        }
+      ],
+      "review": "Grants Supernatural Ability Persona 1; modelled as +5 xp like Ablating/Hex. Option 'Persona' matches the compendia Persona ability (system.option)."
+    },
+    "piercing-gaze": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+3 to intimidation",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Situational +3 on intimidation rolls, opt-in ability roll bonus."
+    },
+    "poor-characteristic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Poor Characteristic",
+          "changes": [
+            {
+              "type": "characteristics",
+              "subtype": "int",
+              "value": -1
+            }
+          ]
+        }
+      ],
+      "choice": "Change the Characteristic to the one you chose (it must already be -3 or lower).",
+      "review": "Follows Keen Eyesight's convention (effect adds to the entered score). If the player enters the already-lowered score, this double-counts. The compendia version uses a 'none' placeholder instead."
+    },
+    "poor-concentration": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Concentration -3",
+          "changes": [
+            {
+              "type": "bonusGeneralAbility",
+              "subtype": "concentration",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Text says -3 to Concentration rolls; modelled as -3 to the Concentration Ability."
+    },
+    "poor-eyesight": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Attack -3 (poor eyesight)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": -3
+            }
+          ]
+        },
+        {
+          "name": "Defense -3 (poor eyesight)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "defense",
+              "value": -3
+            }
+          ]
+        },
+        {
+          "name": "-3 to rolls involving sight",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies. The text applies it to all attack and defense rolls, but the system has no permanent attack/defense modifier."
+    },
+    "poor-formulaic-magic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Formulaic casting -5",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": -5
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies. Applies to every non-Ritual Formulaic casting; there is no permanent casting-total modifier in the catalogue."
+    },
+    "poor-hearing": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-3 to rolls involving hearing",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies."
+    },
+    "poor-student": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Poor student",
+          "changes": [
+            {
+              "type": "activities",
+              "subtype": "teaching",
+              "value": -3
+            }
+          ]
+        }
+      ]
+    },
+    "portage": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "value": 5,
+              "option": "Portage"
+            }
+          ]
+        }
+      ],
+      "review": "Grants the Faerie Power Portage at score 1; modelled as +5 xp like Ablating. No Portage ability in the compendia, so option 'portage' is a guess; unsure Faerie Powers should be Supernatural Abilities at all."
+    },
+    "potent-magic-major": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Potent Magic: formulaic +6",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "name": "Potent Magic: spontaneous +6",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "spontMagic",
+              "value": 6
+            }
+          ]
+        }
+      ],
+      "choice": "Note your field of Potent Magic; tick these bonuses when casting within it.",
+      "review": "Only applies within the chosen field, so opt-in roll bonuses. The +6 Lab Total bonus has no field-limited catalogue entry and is not represented."
+    },
+    "potent-magic-minor": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Potent Magic: formulaic +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Potent Magic: spontaneous +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "spontMagic",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "choice": "Note your field of Potent Magic; tick these bonuses when casting within it.",
+      "review": "Only applies within the chosen field, so opt-in roll bonuses. The +3 Lab Total bonus has no field-limited catalogue entry and is not represented."
+    },
+    "premonitions": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "XP Bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "premonitions",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "primitive-equipment": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Attack -1 (non-Inexpensive weapon)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "name": "Defense -1 (non-Inexpensive weapon)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "defense",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "name": "Initiative -1 (non-Inexpensive armor)",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "init",
+              "value": -1
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies. Only applies when forced to use better-than-Inexpensive gear. The -1 Protection and +1 Burden with such armor/weapons are not modelled."
+    },
+    "puissant-ability": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Puissant Ability",
+          "changes": [
+            {
+              "type": "bonusGeneralAbility",
+              "subtype": "awareness",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "choice": "Change the Ability to the one you chose (use the matching Bonus Academic/Arcane/Martial/Supernatural type for non-General Abilities)."
+    },
+    "puissant-art": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Puissant Art",
+          "changes": [
+            {
+              "type": "art",
+              "subtype": "cr",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "choice": "Change the Art to the one you chose."
+    },
+    "pursuit-predator": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Fatigue level",
+          "changes": [
+            {
+              "type": "fatigue",
+              "subtype": "windedLevel",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Hunt 4",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "hunt",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    "quiet-magic": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Quiet Magic",
+          "changes": [
+            {
+              "type": "spellcasting",
+              "subtype": "voiceQuiet",
+              "value": 0
+            },
+            {
+              "type": "spellcasting",
+              "subtype": "voiceSilent",
+              "value": -5
+            }
+          ]
+        }
+      ]
+    },
+    "raised-in-the-gutter": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-3 Charm/Guile with social betters",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies. Also -3 to Etiquette beyond her station."
+    },
+    "rapid-convalescence": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "+3 to wound recovery",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "recovery",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "repellent": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-6 to rolls requiring trust",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -6
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies. The 'minor advantage' (e.g. Soak +3 for scales) varies by character and is not included."
+    },
+    "rolling-stone": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Social rolls -1 within community",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -1
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies."
+    },
+    "saints-aid": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "value": 5,
+              "option": "SaintsAid"
+            }
+          ]
+        }
+      ],
+      "review": "Grants Ability Saint's Aid 1; modelled as +5 xp like Ablating. No Saint's Aid ability in the compendia, so option 'saints-aid' is a guess."
+    },
+    "samovily-blood": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Faerie aligned",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "faeric",
+              "value": true
+            }
+          ]
+        },
+        {
+          "name": "Aging bonus",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "aging",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Samovily bonus",
+          "changes": [
+            {
+              "type": "bonusMartialAbility",
+              "subtype": "bows",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "choice": "The third effect is a stand-in (+1 archery). Change it to the bonus you chose: +1 archery, +2 riding, +1 music/dancing/carousing, +1 Presence (situational), or +2 underwater activities.",
+      "review": "Faerie Blood gives -1 to aging rolls, a benefit; modelled as aging +1 to match Strong Faerie Blood (+3) and Longevity Rituals. The system subtracts bonuses.traits.aging from the aging roll, so +1 is right; NB the compendia Faerie Blood uses -1, which is the wrong sign. Side effect: any non-zero aging bonus makes the system add a Warping point at each winter aging roll (actor.js, meant for Longevity Rituals). Several of the choice bonuses are situational."
+    },
+    "second-sight": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "XP Bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "secondSight",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "sense-holiness-and-unholiness": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "senseHolyAndUnholy",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "sense-passions": {
+      "from": "arm5e-compendia, corrected",
+      "effects": [
+        {
+          "name": "Xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "SensePassions",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "arm5e-compendia's option is lower-case/camelCase, but its own SensePassions Ability item has option \"SensePassions\"; the system matches <key>_<option> exactly (actor.js:164)."
+    },
+    "shapeshifter": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "shapeshifter",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "sharp-ears": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Perception +1",
+          "changes": [
+            {
+              "type": "characteristics",
+              "subtype": "per",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "shell": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "+4 Soak",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "soak",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    "short-of-breath": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Fatigue rolls -3",
+          "changes": [
+            {
+              "type": "fatigue",
+              "subtype": "fatigueRolls",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Text: -3 to Stamina rolls to avoid fatigue, 'including rolls to maintain Concentration'; only the fatigue-roll part is modelled (as for Obese)."
+    },
+    "silent-magic": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Silent Magic",
+          "changes": [
+            {
+              "type": "spellcasting",
+              "subtype": "voiceQuiet",
+              "value": 0
+            },
+            {
+              "type": "spellcasting",
+              "subtype": "voiceSilent",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "slow-reflexes": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Initiative -3 when surprised",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "init",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies."
+    },
+    "small-frame": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Small Frame",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "size",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    },
+    "soban-alchemy": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "value": 5,
+              "option": "SobanAlchemy"
+            }
+          ]
+        }
+      ],
+      "review": "Grants Supernatural Ability Soban Alchemy 1; modelled as +5 xp like Ablating. No such ability in the compendia, so option 'soban-alchemy' is a guess."
+    },
+    "social-handicap": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-3 on social rolls",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies."
+    },
+    "special-circumstances": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Special circumstances: formulaic +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Special circumstances: spontaneous +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "spontMagic",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "choice": "Note your special circumstance; tick these bonuses when casting under it.",
+      "review": "Situational, opt-in roll bonuses. The +3 Magic Resistance in the circumstance has no situational catalogue entry and is not represented."
+    },
+    "spiny": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Soak +1",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "soak",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "strong-angelic-heritage": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Divine aligned",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "divine",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "review": "Divine Might (Corpus) = age/20 grows with age, so it is not set here; enter it on the sheet (vitals.might could hold it but would need updating). Blood of the Nephilim may already set Divine alignment."
+    },
+    "strong-faerie-blood": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Fae aligned",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "faeric",
+              "value": true
+            }
+          ]
+        },
+        {
+          "name": "Second sight",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "secondSight",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "name": "Aging late",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "agingStart",
+              "value": 15
+            }
+          ]
+        },
+        {
+          "name": "Aging bonus",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "aging",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "student-of-realm": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Realm Lore +2",
+          "changes": [
+            {
+              "type": "bonusArcaneAbility",
+              "subtype": "magicLore",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "choice": "Change the Lore to the realm you chose (Dominion Lore, Faerie Lore, Infernal Lore or Magic Lore)."
+    },
+    "subtle-magic": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Subtle magic",
+          "changes": [
+            {
+              "type": "spellcasting",
+              "subtype": "gesturesSubtle",
+              "value": 0
+            },
+            {
+              "type": "spellcasting",
+              "subtype": "gesturesMotionless",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "summon-animals": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "value": 5,
+              "option": "SummonAnimals"
+            }
+          ]
+        }
+      ],
+      "review": "Grants Supernatural Ability Summon Animals 1; modelled as +5 xp like Ablating. Option 'SummonAnimals' matches the compendia Summon Animals ability."
+    },
+    "summoning": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "summoning",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "sure-traveler": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+3 Survival to find the way",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Situational +3 on Survival rolls to find the way through unfamiliar terrain, modelled as an opt-in ability roll bonus."
+    },
+    "susceptibility-to-faerie-power": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Faerie susceptibility",
+          "changes": [
+            {
+              "type": "realmSusceptibility",
+              "subtype": "faeric",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "review": "realmSusceptibility halves Magic Resistance against that realm (actor.js), which matches the text. The Stamina roll in Faerie auras is not modelled."
+    },
+    "susceptibility-to-infernal-power": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Infernal susceptibility",
+          "changes": [
+            {
+              "type": "realmSusceptibility",
+              "subtype": "infernal",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "review": "realmSusceptibility halves Magic Resistance against that realm (actor.js), which matches the text. The Stamina roll / illness in Infernal auras is not modelled."
+    },
+    "susceptibility-to-sunlight": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-2 to sight rolls in bright light",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies. Fatigue loss in strong sunlight is not modelled."
+    },
+    "the-enigma": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusMysteryAbility",
+              "subtype": "enigma",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "Grants Enigmatic Wisdom 1; modelled as +5 xp like the Supernatural Ability Virtues."
+    },
+    "the-gift": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Magic aligned",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "magic",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "the-mystery-of-the-epitome": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Characteristic +1 (human form)",
+          "changes": [
+            {
+              "type": "characteristics",
+              "subtype": "per",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "choice": "Change the Characteristic to the one your heartbeast is known for (not Intelligence).",
+      "review": "Only the permanent +1 in human form is modelled; the inner heartbeast's +3 and Mythic Feat are not."
+    },
+    "thick-fur": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "+1 Protection",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "soak",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "thick-scales": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "+1 Protection",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "soak",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "timid": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Presence -1",
+          "changes": [
+            {
+              "type": "characteristics",
+              "subtype": "pre",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "name": "Stealth 4, Awareness 4",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "stealth",
+              "value": 4
+            },
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "awareness",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    "tireless": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Two fatigue levels",
+          "changes": [
+            {
+              "type": "fatigue",
+              "subtype": "windedLevel",
+              "value": 1
+            },
+            {
+              "type": "fatigue",
+              "subtype": "wearyLevel",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "touched-by-realm": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Realm aligned",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "magic",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "choice": "Change the realm to the one you chose as the source of your power (Divine, Faerie, Infernal or Magic).",
+      "review": "Text: 'considered to be affiliated with the realm you choose'; modelled as realm alignment, as for The Gift/True Faith. Item-crafting ability not modelled."
+    },
+    "tough": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Soak +3",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "soak",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "tough-hide": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "+2 Protection",
+          "changes": [
+            {
+              "type": "vitals",
+              "subtype": "soak",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    "transformed-being": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Magic aligned",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "magic",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "review": "Becomes a Magic being with Might 0 (raised later), so only realm alignment is set. Qualities/Inferiorities and Essential Trait vary per character."
+    },
+    "troupe-upbringing": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Troupe upbringing +2",
+          "changes": [
+            {
+              "type": "bonusGeneralAbility",
+              "subtype": "athletics",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "choice": "Change to the Abilities in your selected area (e.g. Athletics for tumbling, Thrown Weapon for knife throwing); add a +2 change for each.",
+      "review": "The area covers several Abilities chosen with the storyguide; one stand-in Ability only."
+    },
+    "true-faith": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Divine alignment",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "divine",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "twilight-prone": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Twilight prone",
+          "changes": [
+            {
+              "type": "spellcasting",
+              "subtype": "warpingThreshold",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "unbearable-to-beings": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Social rolls -3 vs chosen beings",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "choice": "Note which class of beings (mundane humans, demons or divine beings) you are unbearable to; tick this penalty on social rolls with them.",
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies."
+    },
+    "unimaginative-learner": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Uniaginative learner",
+          "changes": [
+            {
+              "type": "activities",
+              "subtype": "visStudy",
+              "value": -3
+            }
+          ]
+        }
+      ]
+    },
+    "uninspirational": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-3 to stir or impress people",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -3
+            }
+          ]
+        }
+      ],
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies. The cap of 0 on Presence and Communication is a creation rule and is not modelled."
+    },
+    "venus-blessing": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "+3 Com/Pre with attracted characters",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "review": "Situational opt-in bonus. Text gives +3 to Communication and Presence rolls; optionalRollBonus 'ability' only shows on Ability rolls (e.g. Com + Charm), not plain Characteristic rolls."
+    },
+    "vocal": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "Com boost",
+          "changes": [
+            {
+              "type": "characteristicBoost",
+              "subtype": "com",
+              "value": 0
+            },
+            {
+              "type": "characteristics",
+              "subtype": "com",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Music 3",
+          "changes": [
+            {
+              "type": "qualityAbilityBoost",
+              "subtype": "music",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "ware": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "value": 5,
+              "option": "Ware"
+            }
+          ]
+        }
+      ],
+      "review": "Grants the Faerie Power Ware at score 1; modelled as +5 xp like Ablating (same as Portage). No such ability in the compendia, so option 'ware' is a guess; unsure Faerie Powers should be Supernatural Abilities at all."
+    },
+    "warped-senses": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "-2 in relevant circumstances",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": -2
+            }
+          ]
+        }
+      ],
+      "choice": "Note which sense or temperature you are sensitive to; the -2 applies to the Sensitive/Weak (Sense) variants only.",
+      "review": "Situational penalty modelled as an opt-in roll bonus (optionalRollBonus): the player ticks it in the roll dialog when it applies. The Sensitive to Cold/Heat variants (Fatigue loss per hour) are not modelled."
+    },
+    "ways-of-the-land": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Ways of the Land: ability +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "ability",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Ways of the Land: attack +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "attack",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Ways of the Land: defense +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "defense",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Ways of the Land: initiative +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "init",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Ways of the Land: formulaic +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "formulaicMagic",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Ways of the Land: spontaneous +3",
+          "changes": [
+            {
+              "type": "optionalRollBonus",
+              "subtype": "spontMagic",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "choice": "Note your terrain; tick these bonuses on rolls that directly involve it.",
+      "review": "Text: +3 to all rolls, including combat and Casting Scores, that involve the terrain; split into one opt-in bonus per roll type the system supports (an optional effect totals all its changes, so they can't share one effect). Initiative is my reading of 'all rolls'. One fewer botch die is not modelled."
+    },
+    "weak-scholar": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Lab texts -6",
+          "changes": [
+            {
+              "type": "labActivity",
+              "subtype": "learnSpell",
+              "value": -6
+            }
+          ]
+        }
+      ],
+      "review": "Mirror of Adept Laboratory Student (+6 learnSpell). Text also applies to re-inventing spells and any work from others' Lab Texts (e.g. enchanting from a text), which is not covered."
+    },
+    "weal": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "value": 5,
+              "option": "Weal"
+            }
+          ]
+        }
+      ],
+      "review": "Grants the Faerie Power Weal at score 1; modelled as +5 xp like Ablating (same as Portage). No such ability in the compendia, so option 'weal' is a guess; unsure Faerie Powers should be Supernatural Abilities at all."
+    },
+    "whistle-up-the-wind": {
+      "from": "arm5e-compendia, corrected",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "WhistleUpTheWind",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "review": "arm5e-compendia's option is lower-case/camelCase, but its own WhistleUpTheWind Ability item has option \"WhistleUpTheWind\"; the system matches <key>_<option> exactly (actor.js:164)."
+    },
+    "wilderness-sense": {
+      "from": "arm5e-compendia",
+      "effects": [
+        {
+          "name": "XP Bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "wildernessSense",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    "woe": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "value": 5,
+              "option": "Woe"
+            }
+          ]
+        }
+      ],
+      "review": "Grants the Faerie Power Woe at score 1; modelled as +5 xp like Ablating (same as Portage). No such ability in the compendia, so option 'woe' is a guess; unsure Faerie Powers should be Supernatural Abilities at all."
+    },
+    "wonders": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "XP bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "value": 5,
+              "option": "Wonders"
+            }
+          ]
+        }
+      ],
+      "review": "Grants Supernatural Ability Wonders 1; modelled as +5 xp like Ablating. No such ability in the compendia, so option 'wonders' is a guess."
+    },
+    "yatu-magic": {
+      "from": "drafted",
+      "effects": [
+        {
+          "name": "Magic and Faerie aligned",
+          "changes": [
+            {
+              "type": "realm",
+              "subtype": "magic",
+              "value": true
+            },
+            {
+              "type": "realm",
+              "subtype": "faeric",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "review": "With several alignments the system uses the most favourable aura modifier (helpers/aura.js computeMaxAuraModifier), which matches 'whichever gives the most favorable aura bonus'. The character sheet warns about multiple alignments only for 'entity' characters. Immunity to aura Warping is not modelled."
+    },
+    "rop-faerie|summoning": {
+      "from": "drafted",
+      "review": "RoP: Faerie's Summoning grants the faerie bargaining art Summoning at 1; its Ability option is FaerieSummoning (config/corrections.json abilityKey), distinct from the Goetic Art's 'summoning'.",
+      "effects": [
+        {
+          "name": "Xp bonus",
+          "changes": [
+            {
+              "type": "xpBonusSupernaturalAbility",
+              "subtype": "supernatural",
+              "option": "FaerieSummoning",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

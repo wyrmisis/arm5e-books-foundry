@@ -1,0 +1,583 @@
+{
+  "folders": [
+    "Core Rules",
+    "5th Edition",
+    "4th Edition",
+    "3rd Edition",
+    "3rd Party"
+  ],
+  "externalTitles": [
+    "The Mythic Seas",
+    "Pax Dei",
+    "The Medieval Bestiary",
+    "Wizard’s Grimoire",
+    "The Hidden Paths: Shamans",
+    "Kabbalah",
+    "Faeries"
+  ],
+  "fallbacks": {
+    "arm5-core": ["arm5-de"],
+    "arm5-de": ["arm5-core"]
+  },
+  "defaults": {
+    "split": {
+      "chapterLevel": 1,
+      "sectionLevel": 2
+    },
+    "frontMatter": {
+      "sections": [
+        "Markdown Version Specifics",
+        "Issues from Original",
+        "Credits",
+        "Contents",
+        "Table of Contents"
+      ],
+      "drop": ["Contents", "Table of Contents"]
+    }
+  },
+  "books": [
+    {
+      "id": "arm5-de",
+      "file": "reviewed/Ars Magica - Definitive Edition (Core Rules).md",
+      "title": "Ars Magica Definitive Edition",
+      "source": "ArM5Def",
+      "folder": "Core Rules",
+      "enabled": true
+    },
+    {
+      "id": "lion-of-the-north-the-loch-leglean-tribunal",
+      "file": "reviewed/Ars Magica 3e - Lion of the North - The Loch Leglean Tribunal.md",
+      "title": "Lion of the North: The Loch Leglean Tribunal",
+      "source": null,
+      "folder": "3rd Edition",
+      "enabled": true
+    },
+    {
+      "id": "tribunals-of-hermes-iberia",
+      "file": "reviewed/Ars Magica 3e - Tribunals of Hermes - Iberia.md",
+      "title": "Tribunals of Hermes: Iberia",
+      "source": null,
+      "folder": "3rd Edition",
+      "enabled": true
+    },
+    {
+      "id": "tribunals-of-hermes-rome",
+      "file": "reviewed/Ars Magica 3e - Tribunals of Hermes - Rome.md",
+      "title": "Tribunals of Hermes: Rome",
+      "source": null,
+      "folder": "3rd Edition",
+      "enabled": true
+    },
+    {
+      "id": "blood-and-sand-the-levant-tribunal",
+      "file": "reviewed/Ars Magica 4e - Blood and Sand - The Levant Tribunal.md",
+      "title": "Blood and Sand: The Levant Tribunal",
+      "source": null,
+      "folder": "4th Edition",
+      "enabled": true
+    },
+    {
+      "id": "heirs-to-merlin-stonehenge-tribunal",
+      "file": "reviewed/Ars Magica 4e - Heirs to Merlin - Stonehenge Tribunal.md",
+      "title": "Heirs to Merlin: The Stonehenge Tribunal",
+      "source": null,
+      "folder": "4th Edition",
+      "enabled": true
+    },
+    {
+      "id": "icelandic-wars-land-of-fire-and-ice",
+      "file": "reviewed/Ars Magica 4e - Icelandic Wars - Land of Fire and Ice.md",
+      "title": "The Icelandic Wars",
+      "source": null,
+      "folder": "4th Edition",
+      "enabled": true
+    },
+    {
+      "id": "land-of-fire-and-ice-mythic-iceland",
+      "file": "reviewed/Ars Magica 4e - Land of Fire & Ice - Mythic Iceland.md",
+      "title": "Land of Fire & Ice: Mythic Iceland",
+      "source": null,
+      "folder": "4th Edition",
+      "enabled": true
+    },
+    {
+      "id": "nigrasaxa",
+      "file": "reviewed/Ars Magica 4e - Nigrasaxa.md",
+      "title": "Nigrasaxa: An Ars Magica Mini-Saga",
+      "source": null,
+      "folder": "4th Edition",
+      "enabled": true,
+      "split": {
+        "chapterLevel": 2,
+        "sectionLevel": null
+      }
+    },
+    {
+      "id": "sanctuary-of-ice-the-greater-alps-tribunal",
+      "file": "reviewed/Ars Magica 4e - Sanctuary of Ice - The Greater Alps Tribunal.md",
+      "title": "Sanctuary of Ice: The Greater Alps Tribunal",
+      "source": null,
+      "folder": "4th Edition",
+      "enabled": true
+    },
+    {
+      "id": "secrets-in-sand",
+      "file": "reviewed/Ars Magica 4e - Secrets in Sand.md",
+      "title": "Secrets in Sand",
+      "source": null,
+      "folder": "4th Edition",
+      "enabled": true,
+      "split": {
+        "chapterLevel": 2,
+        "sectionLevel": null
+      }
+    },
+    {
+      "id": "the-dragon-and-the-bear-the-novgorod-tribunal",
+      "file": "reviewed/Ars Magica 4e - The Dragon and the Bear - The Novgorod Tribunal.md",
+      "title": "The Dragon and the Bear: The Novgorod Tribunal",
+      "source": null,
+      "folder": "4th Edition",
+      "enabled": true
+    },
+    {
+      "id": "ultima-thule-mythic-scandinavia",
+      "file": "reviewed/Ars Magica 4e - Ultima Thule - Mythic Scandinavia.md",
+      "title": "Ultima Thule: Mythic Scandinavia",
+      "source": null,
+      "folder": "4th Edition",
+      "enabled": true
+    },
+    {
+      "id": "broken-covenant-of-calebais",
+      "file": "reviewed/Ars Magica 5e - Adventure - Broken Covenant of Calebais.md",
+      "title": "The Broken Covenant of Calebais",
+      "source": "BCoC",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "against-the-dark-the-transylvanian-tribunal",
+      "file": "reviewed/Ars Magica 5e - Against the Dark - The Transylvanian Tribunal.md",
+      "title": "Against the Dark: The Transylvanian Tribunal",
+      "source": "AtD",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "antagonists",
+      "file": "reviewed/Ars Magica 5e - Antagonists.md",
+      "title": "Antagonists",
+      "source": "Ant",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "art-and-academe",
+      "file": "reviewed/Ars Magica 5e - Art & Academe.md",
+      "title": "Art & Academe",
+      "source": "A&A",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["A&A"]
+    },
+    {
+      "id": "between-sand-and-sea-mythic-africa",
+      "file": "reviewed/Ars Magica 5e - Between Sand & Sea - Mythic Africa.md",
+      "title": "Between Sand & Sea: Mythic Africa",
+      "source": null,
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "city-and-guild",
+      "file": "reviewed/Ars Magica 5e - City & Guild.md",
+      "title": "City & Guild",
+      "source": "C&G",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "arm5-core",
+      "file": "reviewed/Ars Magica 5e - Core Rules.md",
+      "title": "Ars Magica Fifth Edition",
+      "source": "ArM5",
+      "folder": "Core Rules",
+      "enabled": true
+    },
+    {
+      "id": "covenants",
+      "file": "reviewed/Ars Magica 5e - Covenants.md",
+      "title": "Covenants",
+      "source": "Cov",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "dies-irae-a-book-of-wrathful-days",
+      "file": "reviewed/Ars Magica 5e - Dies Irae - A Book of Wrathful Days.md",
+      "title": "Dies Irae: A Book of Wrathful Days",
+      "source": "Dies",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "faith-and-flame-the-provencal-tribunal",
+      "file": "reviewed/Ars Magica 5e - Faith & Flame - The Provencal Tribunal.md",
+      "title": "Faith & Flame: The Provençal Tribunal",
+      "source": "F&F",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "forgotten-magic-of-hermes",
+      "file": "reviewed/Ars Magica 5e - Forgotten Magic of Hermes.md",
+      "title": "Forgotten Magic of Hermes",
+      "source": null,
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "guardians-of-the-forests-the-rhine-tribunal",
+      "file": "reviewed/Ars Magica 5e - Guardians of the Forests - The Rhine Tribunal.md",
+      "title": "Guardians of the Forests: The Rhine Tribunal",
+      "source": "GotF",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["Guardians of the Forest"]
+    },
+    {
+      "id": "hooks",
+      "file": "reviewed/Ars Magica 5e - Hooks.md",
+      "title": "Hooks",
+      "source": "Hook",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "hoh-mystery-cults",
+      "file": "reviewed/Ars Magica 5e - Houses of Hermes - Mystery Cults.md",
+      "title": "Houses of Hermes: Mystery Cults",
+      "source": "HoH:MC",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["Mystery Cults", "Houses of Hermes: Mysteries"]
+    },
+    {
+      "id": "hoh-societates",
+      "file": "reviewed/Ars Magica 5e - Houses of Hermes - Societates.md",
+      "title": "Houses of Hermes: Societates",
+      "source": "HoH:S",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["Houses of Hermes: Societies", "Societates"]
+    },
+    {
+      "id": "hoh-true-lineages",
+      "file": "reviewed/Ars Magica 5e - Houses of Hermes - True Lineages.md",
+      "title": "Houses of Hermes: True Lineages",
+      "source": "HoH:TL",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["Hermes: True Lineages", "True Lineages"]
+    },
+    {
+      "id": "lands-of-the-nile-egypt-ethiopia-and-nubia",
+      "file": "reviewed/Ars Magica 5e - Lands of the Nile - Egypt, Ethiopia & Nubia.md",
+      "title": "Lands of the Nile: Egypt, Ethiopia & Nubia",
+      "source": "LotN",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "legends-of-hermes",
+      "file": "reviewed/Ars Magica 5e - Legends of Hermes.md",
+      "title": "Legends of Hermes",
+      "source": "LH",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "living-covenant",
+      "file": "reviewed/Ars Magica 5e - Living Covenant.md",
+      "title": "Living Covenant",
+      "source": null,
+      "folder": "5th Edition",
+      "enabled": true,
+      "split": {
+        "chapterLevel": 2,
+        "sectionLevel": null
+      }
+    },
+    {
+      "id": "lords-of-men",
+      "file": "reviewed/Ars Magica 5e - Lords of Men.md",
+      "title": "Lords of Men",
+      "source": "LoM",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "magi-of-hermes",
+      "file": "reviewed/Ars Magica 5e - Magi of Hermes.md",
+      "title": "Magi of Hermes",
+      "source": "MoH",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "ancient-magic",
+      "file": "reviewed/Ars Magica 5e - Magic - Ancient Magic.md",
+      "title": "Ancient Magic",
+      "source": "AnM",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "apprentices",
+      "file": "reviewed/Ars Magica 5e - Magic - Apprentices.md",
+      "title": "Apprentices",
+      "source": "App",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "hedge-magic-revised",
+      "file": "reviewed/Ars Magica 5e - Magic - Hedge Magic (Revised).md",
+      "title": "Hedge Magic",
+      "source": "HMRE",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["HMRE"]
+    },
+    {
+      "id": "hermetic-projects",
+      "file": "reviewed/Ars Magica 5e - Magic - Hermetic Projects.md",
+      "title": "Hermetic Projects",
+      "source": "HP",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "rival-magic",
+      "file": "reviewed/Ars Magica 5e - Magic - Rival Magic.md",
+      "title": "Rival Magic",
+      "source": "RM",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "the-cradle-and-the-crescent",
+      "file": "reviewed/Ars Magica 5e - Magic - The Cradle & the Crescent.md",
+      "title": "The Cradle & the Crescent",
+      "source": "C&C",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "mundane-beasts",
+      "file": "reviewed/Ars Magica 5e - Mundane Beasts.md",
+      "title": "Mundane Beasts",
+      "source": null,
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["The Book of Mundane Beasts"]
+    },
+    {
+      "id": "mythic-locations",
+      "file": "reviewed/Ars Magica 5e - Mythic Locations.md",
+      "title": "Mythic Locations",
+      "source": "ML",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "rop-faerie",
+      "file": "reviewed/Ars Magica 5e - Realms of Power - Faerie.md",
+      "title": "Realms of Power: Faerie",
+      "source": "RoP:F",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["Realms of Power: Faeries"]
+    },
+    {
+      "id": "rop-magic",
+      "file": "reviewed/Ars Magica 5e - Realms of Power - Magic.md",
+      "title": "Realms of Power: Magic",
+      "source": "RoP:M",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": [
+        "Realms of Power: The Magic Realm",
+        "Realms of Power: Magic Realm",
+        "Realms of Magic: The Magic Realm",
+        "Realm of Power: Magic"
+      ]
+    },
+    {
+      "id": "rop-the-divine-revised",
+      "file": "reviewed/Ars Magica 5e - Realms of Power - The Divine (Revised).md",
+      "title": "Realms of Power: The Divine",
+      "source": "RoP:D",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["The Divine", "Divine"]
+    },
+    {
+      "id": "rop-the-infernal",
+      "file": "reviewed/Ars Magica 5e - Realms of Power - The Infernal.md",
+      "title": "Realms of Power: The Infernal",
+      "source": "RoP:I",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["Infernal"]
+    },
+    {
+      "id": "grogs",
+      "file": "reviewed/Ars Magica 5e - Social - Grogs.md",
+      "title": "Grogs",
+      "source": "Gr",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "tales-of-mythic-europe",
+      "file": "reviewed/Ars Magica 5e - Tales of Mythic Europe.md",
+      "title": "Tales of Mythic Europe",
+      "source": "ToME",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "tales-of-power",
+      "file": "reviewed/Ars Magica 5e - Tales of Power.md",
+      "title": "Tales of Power",
+      "source": "ToP",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "the-church",
+      "file": "reviewed/Ars Magica 5e - The Church.md",
+      "title": "The Church",
+      "source": "Ch",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "the-contested-isle-the-hibernian-tribunal",
+      "file": "reviewed/Ars Magica 5e - The Contested Isle - The Hibernian Tribunal.md",
+      "title": "The Contested Isle: The Hibernian Tribunal",
+      "source": "CI",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "the-grand-grimoire-of-hermetic-spells",
+      "file": "reviewed/Ars Magica 5e - The Grand Grimoire of Hermetic Spells.md",
+      "title": "The Grand Grimoire of Hermetic Spells",
+      "source": null,
+      "folder": "5th Edition",
+      "enabled": true,
+      "split": {
+        "chapterLevel": 2,
+        "sectionLevel": null
+      }
+    },
+    {
+      "id": "the-lion-and-the-lily-the-normandy-tribunal",
+      "file": "reviewed/Ars Magica 5e - The Lion and the Lily - The Normandy Tribunal.md",
+      "title": "The Lion and the Lily: The Normandy Tribunal",
+      "source": "L&L",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["The Lily and the Lion", "The Lion and the Lilly"]
+    },
+    {
+      "id": "the-mysteries-revised",
+      "file": "reviewed/Ars Magica 5e - The Mysteries (Revised).md",
+      "title": "The Mysteries (Revised Edition)",
+      "source": "TMRE",
+      "folder": "5th Edition",
+      "enabled": true,
+      "aliases": ["Mysteries", "The Mysteries"]
+    },
+    {
+      "id": "the-sundered-eagle-the-theban-tribunal",
+      "file": "reviewed/Ars Magica 5e - The Sundered Eagle - The Theban Tribunal.md",
+      "title": "The Sundered Eagle: The Theban Tribunal",
+      "source": "TSE",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "thrice-told-tales",
+      "file": "reviewed/Ars Magica 5e - Thrice-Told Tales.md",
+      "title": "Thrice-Told Tales",
+      "source": "TTT",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "through-the-aegis-developed-covenants",
+      "file": "reviewed/Ars Magica 5e - Through the Aegis - Developed Covenants.md",
+      "title": "Through the Aegis: Developed Covenants",
+      "source": "TtA",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "transforming-mythic-europe",
+      "file": "reviewed/Ars Magica 5e - Transforming Mythic Europe.md",
+      "title": "Transforming Mythic Europe",
+      "source": "TME",
+      "folder": "5th Edition",
+      "enabled": true
+    },
+    {
+      "id": "chronology",
+      "file": "3rd-party/Ars Magica Chronology - by OriginalMadman.md",
+      "title": "Ars Magica Chronology",
+      "source": null,
+      "folder": "3rd Party",
+      "enabled": false,
+      "notes": "Different Markdown conventions (Pandoc {#id} headings); untested."
+    },
+    {
+      "id": "solitaria",
+      "file": "3rd-party/Ars Magica Solitaria - Solo Roleplaying Rules by OriginalMadman.md",
+      "title": "Ars Magica Solitaria",
+      "source": null,
+      "folder": "3rd Party",
+      "enabled": false,
+      "notes": "Different Markdown conventions (Pandoc {#id} headings); untested."
+    },
+    {
+      "id": "finis-terrae-es",
+      "file": "3rd-party/Finis Terrae - El Tribunal de Iberia (ES).md",
+      "title": "El Tribunal de Iberia: Finis Terrae",
+      "source": null,
+      "folder": "3rd Party",
+      "enabled": false,
+      "notes": "Different Markdown conventions (Pandoc {#id} headings); untested."
+    },
+    {
+      "id": "finis-terrae-en",
+      "file": "3rd-party/Finis Terrae - The Tribunal of Iberia (EN).md",
+      "title": "The Iberian Tribunal: Finis Terrae",
+      "source": null,
+      "folder": "3rd Party",
+      "enabled": false,
+      "notes": "Different Markdown conventions (Pandoc {#id} headings); untested."
+    },
+    {
+      "id": "praecepta-hermetica",
+      "file": "3rd-party/Praecepta Hermetica - Ars Magica Primer v3.21 - English version.md",
+      "title": "Praecepta Hermetica",
+      "source": null,
+      "folder": "3rd Party",
+      "enabled": false,
+      "notes": "Different Markdown conventions (Pandoc {#id} headings); untested."
+    }
+  ]
+}

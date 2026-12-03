@@ -1,0 +1,168 @@
+{
+  "virtueKind": {
+    "against-the-dark-the-transylvanian-tribunal|ban-art": "virtue",
+    "against-the-dark-the-transylvanian-tribunal|foe-art": "virtue",
+    "against-the-dark-the-transylvanian-tribunal|scry-art": "virtue",
+    "against-the-dark-the-transylvanian-tribunal|slay-art": "virtue",
+    "ancient-magic|araquiels-legacy": "virtue",
+    "ancient-magic|araquiels-secret": "virtue",
+    "between-sand-and-sea-mythic-africa|crafters-eye": "virtue",
+    "between-sand-and-sea-mythic-africa|inenden-crafter": "virtue",
+    "between-sand-and-sea-mythic-africa|mythic-saddle-maker": "virtue",
+    "between-sand-and-sea-mythic-africa|touched-by-realm": "virtue",
+    "faith-and-flame-the-provencal-tribunal|chthonic-sorginak-magic": "virtue",
+    "hedge-magic-revised|entreat-the-realm-powers": "virtue",
+    "hedge-magic-revised|fortunam": "virtue",
+    "hedge-magic-revised|magicam": "virtue",
+    "hedge-magic-revised|minor-magical-deficiency": "flaw",
+    "hedge-magic-revised|mythic-herbalism": "virtue",
+    "hedge-magic-revised|natt-thel-prone": "flaw",
+    "hedge-magic-revised|natural-magician": "virtue",
+    "hedge-magic-revised|short-lived-runes": "flaw",
+    "hedge-magic-revised|skilled-master": "virtue",
+    "hedge-magic-revised|strong-amulet-magic": "virtue",
+    "hedge-magic-revised|strong-verbal-charms": "virtue",
+    "hedge-magic-revised|succurro": "virtue",
+    "hedge-magic-revised|tueor": "virtue",
+    "hedge-magic-revised|type-divining-major": "virtue",
+    "hedge-magic-revised|type-divining-minor": "virtue",
+    "hedge-magic-revised|type-refining-major": "virtue",
+    "hedge-magic-revised|type-refining-minor": "virtue",
+    "hedge-magic-revised|type-summoning-major": "virtue",
+    "hedge-magic-revised|type-summoning-minor": "virtue",
+    "hedge-magic-revised|vulnero": "virtue",
+    "rop-faerie|fast-might-recovery": "virtue",
+    "rop-faerie|feast-of-the-dead": "virtue",
+    "rop-faerie|feast-of-the-fae": "virtue",
+    "rop-faerie|grant": "virtue",
+    "rop-faerie|increased-faerie-might-major": "virtue",
+    "rop-faerie|increased-faerie-might-minor": "virtue",
+    "rop-faerie|might-recovery-requires-vitality": "flaw",
+    "rop-faerie|passes-for-human": "virtue",
+    "rop-faerie|portage": "virtue",
+    "rop-faerie|reduced-power": "flaw",
+    "rop-faerie|slow-might-recovery": "flaw",
+    "rop-faerie|summoning": "virtue",
+    "rop-faerie|time-or-place-of-power": "virtue",
+    "rop-faerie|ware": "virtue",
+    "rop-faerie|weal": "virtue",
+    "rop-faerie|woe": "virtue",
+    "rop-the-infernal|hermetic-sorcery": "virtue",
+    "rop-the-infernal|infernal-blessing-major": "virtue",
+    "rop-the-infernal|infernal-blessing-minor": "virtue"
+  },
+  "abilityCategory": {
+    "rop-the-divine-revised|holy-music": "supernaturalCat",
+    "rop-the-infernal|corruption": "supernaturalCat"
+  },
+  "guidelineTechnique": {
+    "hoh-societates|ward-guidelines": "re"
+  },
+  "abilityKey": {
+    "rop-faerie|summoning": {
+      "key": "supernatural",
+      "option": "FaerieSummoning"
+    }
+  },
+  "librarySubject": {
+    "Divine Lore": {
+      "key": "dominionLore",
+      "option": ""
+    },
+    "Pagan Theology": {
+      "key": "theology",
+      "option": "Pagan"
+    },
+    "Jewish Theology": {
+      "key": "theology",
+      "option": "Jewish"
+    },
+    "Philosophia": {
+      "key": "philosophy",
+      "option": ""
+    },
+    "Area Lore Canaan": {
+      "key": "areaLore",
+      "option": "Canaan"
+    },
+    "Canaan Lore": {
+      "key": "areaLore",
+      "option": "Canaan"
+    },
+    "Mediterranean Lore": {
+      "key": "areaLore",
+      "option": "Mediterranean"
+    },
+    "European Lore": {
+      "key": "areaLore",
+      "option": "European"
+    },
+    "Provençal Lore": {
+      "key": "areaLore",
+      "option": "Provencal"
+    },
+    "Persian Lore": {
+      "key": "areaLore",
+      "option": "Persian"
+    },
+    "Byzantium Lore": {
+      "key": "areaLore",
+      "option": "Byzantium"
+    },
+    "House Tytalus Lore": {
+      "key": "organizationLore",
+      "option": "HouseTytalus"
+    },
+    "Code of Hermes Lore": {
+      "key": "hermeticCode",
+      "option": ""
+    },
+    "Principles Lore": {
+      "key": "cult",
+      "option": "PrinciplesLore"
+    },
+    "Necronomicus Lore": {
+      "key": "cult",
+      "option": "NecronomicusLore"
+    },
+    "Piraeon Lore": {
+      "key": "cult",
+      "option": "PiraeonLore"
+    },
+    "Cult of the Wanderer Lore": {
+      "key": "cult",
+      "option": "CultOfTheWandererLore"
+    },
+    "Latin": {
+      "key": "deadLanguage",
+      "option": "Latin"
+    },
+    "Classical Greek": {
+      "key": "deadLanguage",
+      "option": "ClassicalGreek"
+    },
+    "Occitan": {
+      "key": "livingLanguage",
+      "option": "Occitan"
+    },
+    "Goetic Summoning": {
+      "key": "supernatural",
+      "option": "summoning"
+    },
+    "Goetic Binding": {
+      "key": "supernatural",
+      "option": "binding"
+    },
+    "Sihr": {
+      "key": "supernatural",
+      "option": "Sihr"
+    },
+    "Sortes Virgilianae": {
+      "key": "supernatural",
+      "option": "SortesVirgilianae"
+    }
+  },
+  "itemEffects": {
+    "magi-of-hermes": [[2286, 2357]]
+  }
+}
