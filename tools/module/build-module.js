@@ -32,7 +32,7 @@ export class BuildState {
  *     packs/books                 LevelDB journal pack, one JournalEntry per book
  *     scripts/arm5e-books.js      the shared bundle from src/
  *     styles/arm5e-books.css
- *     assets/banners/             banner of its pack (WebP or PNG)
+ *     assets/banners/             banner of its pack
  *     LICENSE.md                  the books' licence
  *
  * The unpacked JSON behind the pack goes in `build/modules/<id>/books/`, cleared first. Records the
@@ -41,7 +41,7 @@ export class BuildState {
  * @param {import("../types.js").ModuleDef} m The module.
  * @param {import("../types.js").ModulesConfig} modules Modules config.
  * @param {import("../types.js").BooksConfig} cfg Books config.
- * @param {import("../types.js").ConvertContext} ctx Conversion context; needs `state` and `banners`.
+ * @param {import("../types.js").ConvertContext} ctx Conversion context; needs `state`, and takes `repo`.
  * @param {string} bundleDir Output directory of `bundle`.
  * @param {string} outRoot Directory the modules go in.
  * @returns {Promise<Object<string, number>>} Link counts, for the build log.
@@ -87,10 +87,10 @@ export async function buildModule(m, modules, cfg, ctx, bundleDir, outRoot) {
     path.join(BOOKS_DIR, "LICENSE.md"),
     path.join(dir, "LICENSE.md"),
   );
-  const bannerPaths = shipBanners(m, dir, packNames, ctx.banners);
+  const bannerPaths = shipBanners(m, dir, packNames);
   writeJson(
     path.join(dir, "module.json"),
-    manifest(m, modules, cfg, packNames, bannerPaths),
+    manifest(m, modules, cfg, packNames, bannerPaths, ctx.repo),
   );
   return counts;
 }

@@ -215,8 +215,8 @@
  * @property {Function} [vfList] Virtue/Flaw list linker from `kinds/virtues/list-links.js`.
  * @property {import("./kinds/targets.js").ItemTargets} [items] Link targets for Items.
  * @property {Object<string, KindPlan>} [plans] Build only: every kind's plan.
- * @property {Map<string, string>} [banners] Build only: banner colour -> prepared image file.
  * @property {import("./module/build-module.js").BuildState} [state] Build only: what has been linked so far.
+ * @property {string|null} [repo] Build only: GitHub repository ("owner/name") the modules are released from.
  */
 
 export {};

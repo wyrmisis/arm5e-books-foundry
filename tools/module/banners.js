@@ -1,17 +1,16 @@
 /**
  * Compendium banners and folder colours. Each pack type has a 290x70 sidebar banner,
  * `assets/banner-<colour>.png`: colour variants of a slice of Owen Jones' *The Grammar of Ornament* (1856,
- * public domain). They ship as WebP when ImageMagick is available, else as PNG. Folder colours step down from
- * a base colour in HSL, losing 0.1 of saturation and lightness per level: the Compendium sidebar folders
- * start from crimson, the folders inside a pack from its banner's colour.
+ * public domain). They ship as they are. Folder colours step down from a base colour in HSL, losing 0.1 of
+ * saturation and lightness per level: the Compendium sidebar folders start from crimson, the folders inside
+ * a pack from its banner's colour.
  *
  * @module module/banners
  */
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { REPO, BUILD_DIR } from "../lib/paths.js";
-import { PACKS, packNamed } from "./packs.js";
+import { REPO } from "../lib/paths.js";
+import { packNamed } from "./packs.js";
 
 /** Crimson: the top Compendium sidebar folder's colour, from which its subfolders step down. */
 export const SIDEBAR_FOLDER_COLOUR = "#db143c";
@@ -73,63 +72,25 @@ export function folderColour(hex, depth) {
 }
 
 /**
- * Prepares one banner file per colour used by `PACKS` in `build/banners`: a WebP (quality 90) converted with
- * ImageMagick's `magick`, or the PNG from `assets/` as it is. After the first failed conversion (`magick`
- * missing or failing) it warns once and ships that banner and the rest as PNG.
- *
- * @returns {Map<string, string>} Banner colour -> path of the file to ship.
- * @throws {Error} If a banner PNG is missing from `assets/`.
- */
-export function prepareBanners() {
-  const out = path.join(BUILD_DIR, "banners");
-  fs.rmSync(out, { recursive: true, force: true });
-  fs.mkdirSync(out, { recursive: true });
-  const files = new Map();
-  let webp = true;
-  for (const colour of new Set(PACKS.map((p) => p.banner))) {
-    const png = path.join(REPO, "assets", `banner-${colour}.png`);
-    if (!fs.existsSync(png)) throw new Error(`missing ${png}`);
-    if (webp) {
-      try {
-        execFileSync(
-          "magick",
-          [png, "-quality", "90", path.join(out, `${colour}.webp`)],
-          { stdio: "pipe" },
-        );
-        files.set(colour, path.join(out, `${colour}.webp`));
-        continue;
-      } catch {
-        webp = false;
-        console.warn(
-          "! ImageMagick (magick) not found or failed: shipping the banners as PNG",
-        );
-      }
-    }
-    files.set(colour, png);
-  }
-  return files;
-}
-
-/**
- * Copies the banners of a module's packs into its `assets/banners`.
+ * Copies the banners of a module's packs from `assets/` into its `assets/banners`.
  *
  * @param {import("../types.js").ModuleDef} m The module.
  * @param {string} dir The module's output directory.
  * @param {string[]} packNames Names of the packs it ships.
- * @param {Map<string, string>} banners Banner colour -> file, from `prepareBanners`.
  * @returns {Object<string, string>} Pack name -> banner path from Foundry's Data folder
  *   (`modules/<id>/assets/banners/<file>`), for the manifest.
+ * @throws {Error} If a banner PNG is missing from `assets/`.
  */
-export function shipBanners(m, dir, packNames, banners) {
+export function shipBanners(m, dir, packNames) {
   fs.mkdirSync(path.join(dir, "assets/banners"), { recursive: true });
   const paths = {};
   for (const name of packNames) {
-    const file = banners.get(packNamed(name).banner);
+    const file = `banner-${packNamed(name).banner}.png`;
     fs.copyFileSync(
-      file,
-      path.join(dir, "assets/banners", path.basename(file)),
+      path.join(REPO, "assets", file),
+      path.join(dir, "assets/banners", file),
     );
-    paths[name] = `modules/${m.id}/assets/banners/${path.basename(file)}`;
+    paths[name] = `modules/${m.id}/assets/banners/${file}`;
   }
   return paths;
 }

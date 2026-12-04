@@ -2,7 +2,7 @@
 /**
  * Builds the Foundry modules listed in `config/modules.json`.
  *
- *     node tools/build.js [--module <id>]... [--out <dir>] [--compendia <dir>]
+ *     node tools/build.js [--module <id>]... [--out <dir>] [--compendia <dir>] [--repo <owner/name>]
  *
  *     --module     Build only this module (repeatable; default: every module). Links still resolve
  *                  against every enabled book. An unknown id is an error.
@@ -10,6 +10,10 @@
  *     --compendia  arm5e-compendia checkout (default: ../arm5e-compendia). The modules hold journals
  *                  only: every spell, Virtue, Flaw, Ability, library book and enchanted device a book
  *                  writes up is linked to its Item there. Without a checkout no Item is linked.
+ *     --repo       GitHub repository the modules are released from, e.g. "owner/arm5e-books". Adds to
+ *                  each manifest the links Foundry installs and updates from: `url`, `manifest` (the
+ *                  latest release's `<id>.json`) and `download` (`<id>.zip` of the release tagged
+ *                  `v<version>`). Without it the manifests have none, as for a local build.
  *
  * Per module, in <out>/<id>/:
  * - `module.json`: the manifest;
@@ -32,7 +36,6 @@ import { isMain, parseArgs } from "./lib/cli.js";
 import { loadConfig, loadModules } from "./lib/config.js";
 import { createMarkdown } from "./lib/parse.js";
 import { BUILD_DIR, DIST_DIR, DEFAULT_COMPENDIA_DIR } from "./lib/paths.js";
-import { prepareBanners } from "./module/banners.js";
 import { BuildState, buildModule } from "./module/build-module.js";
 import { bundle } from "./module/bundle.js";
 import { checkItemLinks, checkModules } from "./module/checks.js";
@@ -43,12 +46,13 @@ const OPTIONS = {
   out: { type: "path", default: DIST_DIR },
   compendia: { type: "path", default: DEFAULT_COMPENDIA_DIR },
   module: { type: "list", key: "modules" },
+  repo: {},
 };
 
 /**
  * Runs the build: checks `config/modules.json` against the books (every enabled book in exactly one
  * module), indexes every book's anchors for links, bundles src/ once, plans every kind (extract, and find
- * each write-up's Item in arm5e-compendia), prepares the Virtue/Flaw list linker, banners and Item link
+ * each write-up's Item in arm5e-compendia), prepares the Virtue/Flaw list linker and Item link
  * targets, builds each selected module, checks that every journal `@UUID` link names an arm5e-compendia
  * Item, and writes build/item-links.md.
  *
@@ -74,7 +78,6 @@ async function main() {
   const bundleDir = await bundle(modules.version);
   const plans = planKinds({ cfg, md, compendiaDir: args.compendia });
   const vfList = virtueListLinker(plans.virtues);
-  const banners = prepareBanners();
   const items = itemTargets({ cfg, plans });
   const state = new BuildState();
   for (const m of selected) {
@@ -82,7 +85,16 @@ async function main() {
       m,
       modules,
       cfg,
-      { md, index, parsed, plans, vfList, banners, items, state },
+      {
+        md,
+        index,
+        parsed,
+        plans,
+        vfList,
+        items,
+        state,
+        repo: args.repo,
+      },
       bundleDir,
       args.out,
     );

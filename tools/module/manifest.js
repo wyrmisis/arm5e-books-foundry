@@ -37,6 +37,26 @@ function relationships() {
 }
 
 /**
+ * Where Foundry installs and updates a module from, when it is released on GitHub: each release has, per
+ * module, the manifest as `<id>.json` and the module as `<id>.zip`. `manifest` follows the latest release, so
+ * Foundry sees updates; `download` is the zip of the release tagged `v<version>`.
+ *
+ * @param {string} id Module id.
+ * @param {string} version Modules' version.
+ * @param {string|null} repo GitHub repository, "owner/name"; null when the build isn't for a release.
+ * @returns {{url?: string, manifest?: string, download?: string}} The manifest's links; empty without `repo`.
+ */
+function releaseLinks(id, version, repo) {
+  if (!repo) return {};
+  const url = `https://github.com/${repo}`;
+  return {
+    url,
+    manifest: `${url}/releases/latest/download/${id}.json`,
+    download: `${url}/releases/download/v${version}/${id}.zip`,
+  };
+}
+
+/**
  * The module's manifest. Its pack sits in the Compendium sidebar under <packFolder> › <edition folder> ›
  * <module label>, one folder per module so a book is easy to find, each folder a step darker
  * (`folderColour`).
@@ -49,9 +69,17 @@ function relationships() {
  * @param {import("../types.js").BooksConfig} cfg Books config.
  * @param {string[]} packNames Names of the packs it ships, in order.
  * @param {Object<string, string>} [bannerPaths] Pack name -> banner path, from `shipBanners`.
+ * @param {string|null} [repo] GitHub repository the modules are released from, for `releaseLinks`.
  * @returns {object} The `module.json` contents.
  */
-export function manifest(m, modules, cfg, packNames, bannerPaths = {}) {
+export function manifest(
+  m,
+  modules,
+  cfg,
+  packNames,
+  bannerPaths = {},
+  repo = null,
+) {
   const titles = m.books.map((id) => cfg.books.find((b) => b.id === id).title);
   const label = m.title.replace(/^Ars Magica:\s*/, "");
   return {
@@ -59,6 +87,7 @@ export function manifest(m, modules, cfg, packNames, bannerPaths = {}) {
     title: m.title,
     description: `The Ars Magica Open License text of ${titles.join(", ")}, as compendium journals for the arm5e system.`,
     version: modules.version,
+    ...releaseLinks(m.id, modules.version, repo),
     compatibility: { minimum: "14", verified: "14" },
     relationships: relationships(),
     esmodules: ["scripts/arm5e-books.js"],

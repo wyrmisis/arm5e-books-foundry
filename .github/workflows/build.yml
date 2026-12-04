@@ -1,0 +1,107 @@
+name: Build
+
+# Tests and builds every module on each push to main and each pull request, and keeps the packaged
+# modules as a workflow artifact. Pushing a tag `v<version>` also publishes them as a GitHub release.
+#
+# To release: set `version` in config/modules.json, commit, then tag that commit `v<version>` and push
+# the tag. The release holds, per module, `<id>.zip` (the module) and `<id>.json` (its manifest).
+# A module's manifest URL, for Foundry's "Install Module" dialog, is
+#   https://github.com/<owner>/<repo>/releases/latest/download/<id>.json
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  COMPENDIA_REPOSITORY: Xzotl42/arm5e-compendia
+  COMPENDIA_REF: main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code and the books
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - name: Check the tag against the modules' version
+        if: github.ref_type == 'tag'
+        run: |
+          version="$(jq -r .version config/modules.json)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match version $version in config/modules.json (expected tag v$version)"
+            exit 1
+          fi
+
+      - name: Check out arm5e-compendia
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.COMPENDIA_REPOSITORY }}
+          ref: ${{ env.COMPENDIA_REF }}
+          path: arm5e-compendia
+          sparse-checkout: unpacked
+          persist-credentials: false
+
+      # Without unpacked/ the build links no Items and still succeeds.
+      - name: Check the arm5e-compendia checkout
+        run: test -d arm5e-compendia/unpacked/spells
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build the modules
+        run: npm run build -- --compendia arm5e-compendia --repo "$GITHUB_REPOSITORY"
+
+      # Per module: <id>.zip with module.json at its root, and module.json again as <id>.json.
+      - name: Package the modules
+        run: |
+          mkdir release
+          for dir in dist/*/; do
+            id="$(basename "$dir")"
+            (cd "$dir" && zip -qr "$GITHUB_WORKSPACE/release/$id.zip" .)
+            cp "$dir/module.json" "release/$id.json"
+          done
+          ls -l release
+
+      - name: Upload the packaged modules
+        uses: actions/upload-artifact@v7
+        with:
+          name: modules
+          path: release/
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download the packaged modules
+        uses: actions/download-artifact@v8
+        with:
+          name: modules
+          path: release
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
