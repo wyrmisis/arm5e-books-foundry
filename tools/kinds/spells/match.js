@@ -1,5 +1,5 @@
 /**
- * Pairs arm5e-compendia spells with extracted ones, to ship only what it lacks.
+ * Pairs arm5e-compendia spells with extracted ones.
  *
  * @module kinds/spells/match
  */
@@ -23,7 +23,8 @@ const words = (k) =>
  * Pairs arm5e-compendia spells with extracted ones: the same book (from the document's `source`) and
  * index key, or failing that the same book, Technique and Form and most words of the name in common
  * ("Circle of Encompassing Flame" / "…Flames": more than 60% of the longer name's words). Each record
- * matches one document at most; Grand Grimoire reprints never match.
+ * matches one document at most, and every document with its exact key is matched before any near one, so a
+ * near name never takes the record of an exact one. Grand Grimoire reprints never match.
  *
  * @param {import("../../types.js").SpellRecord[]} records Extracted spells.
  * @param {import("../../types.js").CompendiaDoc[]} docs arm5e-compendia spells.
@@ -65,15 +66,23 @@ export function matchSpells(records, docs, cfg) {
     }
     return best;
   };
+  const left = [];
   for (const d of docs) {
     const book = resolve(d.system.source);
     if (!book) {
       unmapped.push(d);
       continue;
     }
-    let r = byBookKey.get(`${book}|${d.system.indexKey || d.name}`);
-    if (r && taken.has(r)) r = null;
-    r ??= near(book, d);
+    const r = byBookKey.get(`${book}|${d.system.indexKey || d.name}`);
+    if (!r || taken.has(r)) {
+      left.push([d, book]);
+      continue;
+    }
+    taken.add(r);
+    matches.set(d, r);
+  }
+  for (const [d, book] of left) {
+    const r = near(book, d);
     if (!r) {
       notFound.push({ ...d, book });
       continue;

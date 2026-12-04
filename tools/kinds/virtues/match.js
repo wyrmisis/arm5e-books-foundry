@@ -8,8 +8,9 @@ import { sourceResolver } from "../compendia.js";
 
 /**
  * Pairs arm5e-compendia Virtue/Flaw documents with extracted records: same book (from the document's `source`),
- * same kind, and same `indexKey` (the document's own, else one made from its name). arm5e-compendia's virtues
- * pack also holds some Flaws, so pass the documents of both packs.
+ * same kind, and same name: by the key of the document's name, else by its `indexKey` ("Reckless - Major" has
+ * "reckless"). The name goes first: some documents carry the `indexKey` of the document they were copied from.
+ * arm5e-compendia's virtues pack also holds some Flaws, so pass the documents of both packs.
  *
  * @param {import("../../types.js").VirtueRecord[]} records Extracted records.
  * @param {import("../../types.js").CompendiaDoc[]} docs arm5e-compendia virtue and flaw documents.
@@ -32,10 +33,9 @@ export function matchVirtues(records, docs, cfg) {
       unmapped.push(d);
       continue;
     }
-    const key = d.system.indexKey || indexKey(d.name);
     const r =
-      byKey.get(`${book}|${d.type}|${key}`) ??
-      byKey.get(`${book}|${d.type}|${indexKey(d.name)}`);
+      byKey.get(`${book}|${d.type}|${indexKey(d.name.replace(/\*+$/, ""))}`) ??
+      byKey.get(`${book}|${d.type}|${d.system.indexKey}`);
     if (r) matches.set(d, r);
     else notFound.push({ ...d, book });
   }

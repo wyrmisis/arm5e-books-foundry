@@ -11,21 +11,24 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createMarkdown, parseBook } from "../lib/parse.js";
 import { renderPage } from "../journal/render.js";
-import { ItemTargets, headingNames, template } from "../kinds/targets.js";
+import {
+  ItemTargets,
+  compendiaName,
+  headingNames,
+  template,
+  writeUpName,
+} from "../kinds/targets.js";
+import { itemResolver } from "../kinds/compendia.js";
 import { linkSpellMentions, linkStatLists } from "../journal/item-links.js";
 import { indexKey } from "../kinds/arm5e.js";
 
 const md = createMarkdown();
 const PILUM = "Compendium.arm5e-compendia.spells.Item.pilumpilumpilum1";
-const OURS = "Compendium.mod-a.spells.Item.oursoursoursours";
+const OURS = "Compendium.arm5e-compendia.spells.Item.oursoursoursours";
 const AEGIS = "Compendium.arm5e-compendia.spells.Item.aegisaegisaegis1";
 
 function targets() {
   const t = new ItemTargets(
-    new Map([
-      ["a", "mod-a"],
-      ["b", "mod-b"],
-    ]),
     new Map([
       ["a", { folder: "5th Edition" }],
       ["b", { folder: "5th Edition" }],
@@ -121,13 +124,12 @@ test("stat-block entries link when the Arts and level agree", () => {
   );
   const t = targets();
   t.spell("aegis-of-the-hearth", {
-    uuid: "Compendium.mod-a.spells.Item.deaegisdeaegisde",
+    uuid: "Compendium.arm5e-compendia.spells.Item.deaegisdeaegisde",
     book: "a",
     technique: "re",
     form: "vi",
     level: null,
     general: true,
-    ours: true,
   });
   assert.equal(
     mentions("Aegis of the Hearth (ReVi 40/+12)", t).text,
@@ -143,7 +145,7 @@ test("text inside links and generated link text is left alone", () => {
   assert.equal(mentions("[*Pilum of Fire*](#pilum-of-fire)").log.length, 0);
 });
 
-test("the book's own Item beats arm5e-compendia's, which beats another module's", () => {
+test("the Item written up from the book beats another printing's", () => {
   const t = targets();
   t.spell("pilum-of-fire", {
     uuid: OURS,
@@ -151,7 +153,6 @@ test("the book's own Item beats arm5e-compendia's, which beats another module's"
     technique: "cr",
     form: "ig",
     level: 20,
-    ours: true,
   });
   assert.equal(t.resolveSpell("a", "Pilum of Fire"), OURS);
   assert.equal(t.resolveSpell("b", "Pilum of Fire"), PILUM);
@@ -195,7 +196,6 @@ test("definitions go under their heading, or on their line; mentions only in rec
       technique: "cr",
       form: "ig",
       level: 20,
-      ours: true,
     });
     t.define(bookId, {
       kind: "spell",
@@ -207,14 +207,14 @@ test("definitions go under their heading, or on their line; mentions only in rec
     t.define(bookId, {
       kind: "book",
       name: "The Blue Book",
-      uuid: "Compendium.mod-a.library.Item.blueblueblueblue",
+      uuid: "Compendium.arm5e-compendia.library.Item.blueblueblueblue",
       anchor: null,
       line: line("The Blue Book"),
     });
     t.define(bookId, {
       kind: "book",
       name: "The Red Book",
-      uuid: "Compendium.mod-a.library.Item.redredredredredr",
+      uuid: "Compendium.arm5e-compendia.library.Item.redredredredredr",
       anchor: null,
       line: line("Summa on Ignem"),
     });
@@ -230,15 +230,15 @@ test("definitions go under their heading, or on their line; mentions only in rec
   const html = render("a");
   assert.match(
     html,
-    /<h2 id="pilum-of-fire">Pilum of Fire<\/h2>\n<p class="ars-item-link">@UUID\[Compendium\.mod-a\.spells\.Item\.oursoursoursours\]\{Pilum of Fire\}<\/p>/,
+    /<h2 id="pilum-of-fire">Pilum of Fire<\/h2>\n<p class="ars-item-link">@UUID\[Compendium\.arm5e-compendia\.spells\.Item\.oursoursoursours\]\{Pilum of Fire\}<\/p>/,
   );
   assert.match(
     html,
-    /<strong>@UUID\[Compendium\.mod-a\.library\.Item\.blueblueblueblue\]\{The Blue Book\}:<\/strong>/,
+    /<strong>@UUID\[Compendium\.arm5e-compendia\.library\.Item\.blueblueblueblue\]\{The Blue Book\}:<\/strong>/,
   );
   assert.match(
     html,
-    /<h3 id="the-red-book">The Red Book<\/h3>\n<p class="ars-item-link">@UUID\[Compendium\.mod-a\.library\.Item\.redredredredredr\]\{The Red Book\}/,
+    /<h3 id="the-red-book">The Red Book<\/h3>\n<p class="ars-item-link">@UUID\[Compendium\.arm5e-compendia\.library\.Item\.redredredredredr\]\{The Red Book\}/,
   );
   assert.match(html, /Mages fear <em>Pilum of Fire<\/em>/);
   assert.doesNotMatch(render("old"), /Mages fear <em>@UUID/);
@@ -248,10 +248,7 @@ const VF = (id) =>
   `Compendium.arm5e-compendia.virtues.Item.${id.padEnd(16, "x")}`;
 
 function vfTargets() {
-  const t = new ItemTargets(
-    new Map([["b", "mod-b"]]),
-    new Map([["b", { folder: "5th Edition" }]]),
-  );
+  const t = new ItemTargets(new Map([["b", { folder: "5th Edition" }]]));
   const add = (kind, name, id, extra = {}) =>
     t.name(
       kind,
@@ -322,6 +319,100 @@ test("placeholder templates: typed, and never over-broad", () => {
 
 test("a name two different Items answer to isn't linked", () => {
   assert.equal(vfTargets().resolveNamed("vf", "b", "Driven"), null);
+});
+
+test("an Item named apart from its write-up answers to the printed name in its own book only", () => {
+  const t = new ItemTargets(
+    new Map(["faerie", "tales"].map((b) => [b, { folder: "5th Edition" }])),
+  );
+  const doc = (name, id, flags = {}) => ({
+    _id: id.padEnd(16, "x"),
+    pack: "virtues",
+    name,
+    flags: { "arm5e-books": flags },
+    system: { indexKey: indexKey(name), source: "X" },
+  });
+  compendiaName(t, "vf", doc("Summoning", "goetic"), null);
+  compendiaName(
+    t,
+    "vf",
+    doc("(Faerie) Summoning", "faerie", { key: "summoning" }),
+    "faerie",
+  );
+  assert.equal(t.resolveNamed("vf", "faerie", "Summoning"), VF("faerie"));
+  assert.equal(t.resolveNamed("vf", "tales", "Summoning"), VF("goetic"));
+  compendiaName(t, "vf", doc("Ceremony", "major"), null);
+  compendiaName(
+    t,
+    "vf",
+    doc("Ceremony - Minor", "minor", { key: "ceremony" }),
+    "faerie",
+  );
+  assert.equal(t.resolveNamed("vf", "faerie", "Ceremony"), VF("minor"));
+  assert.equal(t.resolveNamed("vf", "tales", "Ceremony"), null);
+});
+
+test('"&" and "and" are one name; a write-up names its Item in its own book only', () => {
+  const t = new ItemTargets(
+    new Map(["core", "tales"].map((b) => [b, { folder: "5th Edition" }])),
+  );
+  const law = {
+    _id: "law".padEnd(16, "x"),
+    pack: "virtues",
+    name: "Civil & Canon Law",
+    system: { indexKey: "civil-canon-law", source: "X" },
+  };
+  compendiaName(t, "ability", law, null);
+  assert.equal(
+    t.resolveNamed("ability", "tales", "Civil and Canon Law"),
+    VF("law"),
+  );
+  const minor = {
+    _id: "minor".padEnd(16, "x"),
+    pack: "virtues",
+    name: "Higher Purpose - Minor",
+    system: { indexKey: "higher-purpose-minor", source: "X" },
+  };
+  compendiaName(t, "vf", minor, null);
+  writeUpName(t, "vf", { book: "core", indexKey: "higher-purpose" }, minor);
+  assert.equal(t.resolveNamed("vf", "core", "Higher Purpose"), VF("minor"));
+  assert.equal(t.resolveNamed("vf", "tales", "Higher Purpose"), null);
+});
+
+test("a write-up's Item: by name before a copied index key, and by the rules it states", () => {
+  const doc = (name, key, impact, extra = {}) => ({
+    _id: indexKey(name).slice(0, 16).padEnd(16, "x"),
+    name,
+    type: "flaw",
+    system: { indexKey: key, source: "X", impact: { value: impact } },
+    ...extra,
+  });
+  const docs = [
+    doc("Careless Sorcerer", "careless-sorcerer", "minor"),
+    doc("Reckless - Major", "reckless", "major"),
+    doc("Reckless - Minor", "reckless", "minor"),
+    doc("(Faerie) Summoning", "faerie-summoning", "major", {
+      flags: { "arm5e-books": { book: "faerie", key: "summoning" } },
+    }),
+    doc("Summoning", "summoning", "major"),
+  ];
+  const disagreeing = new Map();
+  const itemOf = itemResolver({
+    docs,
+    matches: new Map(),
+    typeOf: () => "flaw",
+    agrees: (r, d) => r.impact === d.system.impact.value,
+    disagreeing,
+  });
+  const rec = (book, key, impact) => ({ book, indexKey: key, impact });
+  assert.equal(itemOf(rec("b", "reckless", "minor")).name, "Reckless - Minor");
+  assert.equal(
+    itemOf(rec("faerie", "summoning", "major")).name,
+    "(Faerie) Summoning",
+  );
+  const major = rec("b", "careless-sorcerer", "major");
+  assert.equal(itemOf(major), null);
+  assert.equal(disagreeing.get(major).name, "Careless Sorcerer");
 });
 
 test("stat-block Virtue/Flaw and Ability lines link each entry they can", () => {

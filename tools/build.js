@@ -5,22 +5,17 @@
  *     node tools/build.js [--module <id>]... [--out <dir>] [--compendia <dir>]
  *
  *     --module     Build only this module (repeatable; default: every module). Links still resolve
- *                  against every enabled book and every module's Items. An unknown id is an error.
+ *                  against every enabled book. An unknown id is an error.
  *     --out        Output directory (default: dist/). Each module goes in <out>/<id>/.
- *     --compendia  arm5e-compendia checkout (default: ../arm5e-compendia). Items it already has aren't
- *                  shipped, and links go to its copies; without a checkout nothing is held back as
- *                  already in arm5e-compendia.
- *
- * Ability Items get the arm5e system's icon for their key when the system install at
- * `~/.local/share/FoundryVTT/Data/systems/arm5e` has it, and a fallback icon otherwise (no flag).
+ *     --compendia  arm5e-compendia checkout (default: ../arm5e-compendia). The modules hold journals
+ *                  only: every spell, Virtue, Flaw, Ability, library book and enchanted device a book
+ *                  writes up is linked to its Item there. Without a checkout no Item is linked.
  *
  * Per module, in <out>/<id>/:
  * - `module.json`: the manifest;
  * - `packs/books`: LevelDB pack, one JournalEntry per book;
- * - `packs/<name>` for each Item pack (spells, virtues, abilities, library, enchanted) the module has
- *   records for; packs with none are left out;
  * - `scripts/arm5e-books.js` and `styles/arm5e-books.css`: the shared bundle built from src/;
- * - `assets/banners/`: the compendium banners of its packs;
+ * - `assets/banners/`: the compendium banner of its pack;
  * - `LICENSE.md`: the books' licence, copied from the books submodule.
  *
  * The unpacked pack JSON is kept in build/modules/<id>/, and a report of the journals' Item links is
@@ -36,15 +31,10 @@ import { KINDS, planKinds, itemTargets } from "./kinds/registry.js";
 import { isMain, parseArgs } from "./lib/cli.js";
 import { loadConfig, loadModules } from "./lib/config.js";
 import { createMarkdown } from "./lib/parse.js";
-import {
-  BUILD_DIR,
-  DIST_DIR,
-  DEFAULT_COMPENDIA_DIR,
-  DEFAULT_SYSTEM_DIR,
-} from "./lib/paths.js";
+import { BUILD_DIR, DIST_DIR, DEFAULT_COMPENDIA_DIR } from "./lib/paths.js";
 import { prepareBanners } from "./module/banners.js";
 import { BuildState, buildModule } from "./module/build-module.js";
-import { buildCatalog, bundle } from "./module/bundle.js";
+import { bundle } from "./module/bundle.js";
 import { checkItemLinks, checkModules } from "./module/checks.js";
 import { itemLinkReport } from "./module/item-link-report.js";
 
@@ -57,10 +47,10 @@ const OPTIONS = {
 
 /**
  * Runs the build: checks `config/modules.json` against the books (every enabled book in exactly one
- * module), indexes every book's anchors for links, bundles src/ once, plans every kind (extract, match
- * against arm5e-compendia, decide what ships), prepares the Virtue/Flaw list linker, banners and Item link
- * targets, builds each selected module, checks that every journal `@UUID` link has a target, and writes
- * build/item-links.md.
+ * module), indexes every book's anchors for links, bundles src/ once, plans every kind (extract, and find
+ * each write-up's Item in arm5e-compendia), prepares the Virtue/Flaw list linker, banners and Item link
+ * targets, builds each selected module, checks that every journal `@UUID` link names an arm5e-compendia
+ * Item, and writes build/item-links.md.
  *
  * @returns {Promise<void>}
  * @throws {Error} On an unknown `--module` id, an unknown argument, or an inconsistent modules config.
@@ -81,16 +71,11 @@ async function main() {
 
   const md = createMarkdown();
   const { index, parsed } = buildIndex(cfg, md);
-  const bundleDir = await bundle(buildCatalog(cfg), modules.version);
-  const plans = planKinds({
-    cfg,
-    md,
-    compendiaDir: args.compendia,
-    systemDir: DEFAULT_SYSTEM_DIR,
-  });
-  const vfList = virtueListLinker(modules, plans.virtues);
+  const bundleDir = await bundle(modules.version);
+  const plans = planKinds({ cfg, md, compendiaDir: args.compendia });
+  const vfList = virtueListLinker(plans.virtues);
   const banners = prepareBanners();
-  const items = itemTargets({ modules, cfg, plans });
+  const items = itemTargets({ cfg, plans });
   const state = new BuildState();
   for (const m of selected) {
     const counts = await buildModule(
@@ -107,11 +92,10 @@ async function main() {
   }
   checkItemLinks(
     state,
-    selected,
     KINDS.flatMap((k) => plans[k.name].docs),
   );
   const report = path.join(BUILD_DIR, "item-links.md");
-  fs.writeFileSync(report, itemLinkReport(items, cfg, selected));
+  fs.writeFileSync(report, itemLinkReport(items, cfg, selected, plans));
   console.log(`Item links report: ${report}`);
   console.log(
     `Built ${selected.length} module(s) v${modules.version} in ${args.out}`,

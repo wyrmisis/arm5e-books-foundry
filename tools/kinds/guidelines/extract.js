@@ -18,7 +18,7 @@
  * "Intellego (Form)" sections hold guidelines for every Form: one record per Form, with the text as
  * printed. A Form-only heading ("#### Ignem" under "## Ward Guidelines") has no Technique;
  * `config/corrections.json` `guidelineTechnique` gives it, keyed "<book>|<section slug>", else the record
- * is reported and not shipped. Non-Hermetic guidelines (Hedge Magic, Realms powers, runes) aren't
+ * is reported and not linked. Non-Hermetic guidelines (Hedge Magic, Realms powers, runes) aren't
  * extracted: baseEffect Items need a Hermetic Technique and Form.
  *
  * @module kinds/guidelines/extract

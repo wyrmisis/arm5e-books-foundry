@@ -40,8 +40,7 @@ export const entryKey = (bookId) => `book|${bookId}`;
  */
 export const pageKey = (bookId, slug) => `book|${bookId}|page|${slug}`;
 /**
- * Id key of a journal edition folder (e.g. "5th Edition"). Folders inside Item packs use their own
- * scheme (see `PackDocs` in lib/foundry.js).
+ * Id key of a journal edition folder (e.g. "5th Edition").
  *
  * @param {string} name Folder name.
  * @returns {string} `folder|<name>`.

@@ -4,13 +4,14 @@
  * Several of these modules can be active at once, each carrying its own copy of this bundle, possibly from
  * different releases. On load each copy registers itself in `globalThis.arm5eBooks.copies`, and the first
  * copy to load hooks Foundry's `init` (which runs after every module script has loaded). There the newest
- * copy wins: it installs the `@ArsBook` and `@ArsTable` enrichers and its stylesheet, and the others stay
- * idle. On equal versions the copy registered first wins.
+ * copy wins: it installs the `@ArsTable` enricher and its stylesheet, and the others stay idle. On equal
+ * versions the copy registered first wins.
+ *
+ * The `@ArsBook` enricher, which links one book to another and Items to their books, is arm5e-compendia's:
+ * every book module requires it.
  *
  * @module src/index
  */
-import catalog from "virtual:arm5e-books-catalog";
-import { ArsBook } from "./ars-book.js";
 import { TableRoller } from "./ars-table.js";
 
 const VERSION = __ARM5E_BOOKS_VERSION__;
@@ -33,19 +34,18 @@ if (!registry.hooked) {
 }
 
 /**
- * Installs this copy of the bundle: registers both enrichers, adds the stylesheet, and publishes this copy's
- * `version`, `ArsBook`, `TableRoller` and `catalog` on `globalThis.arm5eBooks`.
+ * Installs this copy of the bundle: registers the enricher, adds the stylesheet, and publishes this copy's
+ * `version` and `TableRoller` on `globalThis.arm5eBooks`.
  */
 function install() {
-  ArsBook.register(catalog);
   TableRoller.register();
   const link = document.createElement("link");
   link.rel = "stylesheet";
   link.href = STYLESHEET;
   document.head.append(link);
-  Object.assign(registry, { version: VERSION, ArsBook, TableRoller, catalog });
+  Object.assign(registry, { version: VERSION, TableRoller });
   console.log(
-    `arm5e-books | v${VERSION} active (bundle in use by${registry.copies.length} module(s))`,
+    `arm5e-books | v${VERSION} active (bundle in use by ${registry.copies.length} module(s))`,
   );
 }
 

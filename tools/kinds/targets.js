@@ -1,12 +1,11 @@
 /**
  * Where the journals can link to each Item: spells, base effects, Virtues and Flaws, Abilities, library
- * books and enchanted devices, in our packs or in arm5e-compendia. Each kind registers its Items here
+ * books and enchanted devices, all in arm5e-compendia. Each kind registers its Items here
  * (`registerTargets`); `journal/item-links.js` and `journal/render.js` ask for the target of a write-up or
  * of a mention.
  *
- * A @UUID link names the module that holds the Item, so a link into a module that isn't installed shows as
- * broken (the build recommends the modules a module links into). Targets are ranked to make that rare; see
- * `ItemTargets`.
+ * Every book module requires arm5e-compendia, so a link can't point into a module that isn't installed.
+ * When several Items answer a name, they are ranked; see `ItemTargets`.
  *
  * @module kinds/targets
  */
@@ -17,7 +16,7 @@ import {
   TECHNIQUES,
   FORMS,
 } from "./arm5e.js";
-import { compendiaUuid } from "../lib/foundry.js";
+import { MODULE_SCOPE, compendiaUuid } from "../lib/foundry.js";
 
 /** Editions whose books get mentions linked: older editions' rules differ. */
 const MENTION_EDITIONS = new Set(FIFTH_EDITION);
@@ -85,15 +84,21 @@ export function setFirst(map, k, v) {
 /**
  * Registers an arm5e-compendia Virtue/Flaw or Ability under its name ("Reckless - Major") and, when its
  * `indexKey` begins that name, under the `indexKey` too ("reckless"). Other `indexKey`s are upstream slips
- * (its "Rebellious - Major" has "higher-purpose") and are ignored.
+ * (its "Rebellious - Major" has "higher-purpose") and are ignored. An Item named apart from its write-up
+ * ("(Faerie) Summoning", printed as "Summoning") is also registered under the printed name's key, from
+ * `flags["arm5e-books"].key`: for its own book only, unless its name begins with the printed one ("Ceremony -
+ * Minor", which makes a bare "Ceremony" in another book as unsure as any sized pair).
  *
  * @param {ItemTargets} t The targets.
  * @param {"vf"|"ability"} kind Name space to register in.
  * @param {import("../types.js").CompendiaDoc} d The arm5e-compendia document.
- * @param {string|null|undefined} book Id of the book the document was matched to, if any.
+ * @param {string|null|undefined} book Id of the book the document belongs to, if any.
+ * @param {string|null|undefined} [templateBook] The same for the document's template ("Puissant (Art)"), when
+ *   less is sure of it: a book known only from the document's `source` ranks an exact name, not every name
+ *   its placeholder fits ("(Type) Controlling" would take Hedge Magic's "Affinity with Controlling").
  * @returns {void}
  */
-export function compendiaName(t, kind, d, book) {
+export function compendiaName(t, kind, d, book, templateBook = book) {
   const own = indexKey(d.name.replace(/\*+$/, ""));
   const candidate = {
     uuid: compendiaUuid(d),
@@ -101,9 +106,37 @@ export function compendiaName(t, kind, d, book) {
     de: d.system.source === DE_SOURCE,
     item: d.name,
   };
-  t.name(kind, own, candidate, d.name);
+  t.name(kind, own, candidate, d.name, templateBook ?? null);
   const key = d.system.indexKey;
   if (key && key !== own && own.startsWith(key)) t.name(kind, key, candidate);
+  const printed = d.flags?.[MODULE_SCOPE]?.key;
+  if (printed && printed !== own && printed !== key)
+    t.name(kind, printed, {
+      ...candidate,
+      ownOnly: !own.startsWith(printed),
+    });
+}
+
+/**
+ * Registers the Item of a write-up under the write-up's name, for that book only: a mention of the name in
+ * the book means the thing the book writes up, whichever book the Item is filed under ("Ceremony" in
+ * Realms of Power: Faerie is the Minor Virtue, whose Item has Ancient Magic as its source).
+ *
+ * @param {ItemTargets} t The targets.
+ * @param {"vf"|"ability"} kind Name space to register in.
+ * @param {import("../types.js").KindRecord} r The write-up.
+ * @param {import("../types.js").CompendiaDoc|null} d Its arm5e-compendia Item, if any.
+ * @returns {void}
+ */
+export function writeUpName(t, kind, r, d) {
+  if (!d) return;
+  t.name(kind, r.indexKey, {
+    uuid: compendiaUuid(d),
+    book: r.book,
+    de: d.system.source === DE_SOURCE,
+    item: d.name,
+    ownOnly: true,
+  });
 }
 
 /**
@@ -140,11 +173,11 @@ export function template(name) {
 /**
  * @typedef {object} Candidate
  * @property {string} uuid The Item's UUID.
- * @property {string|null} book Id of the book the Item comes from; for an arm5e-compendia document, the
- *   book it was matched to, if any.
- * @property {boolean} [ours] One of our Items (else arm5e-compendia's).
- * @property {boolean} [de] arm5e-compendia's, from the Definitive Edition.
+ * @property {string|null} book Id of the book the Item was written up from or matched to, if any.
+ * @property {boolean} [de] From the Definitive Edition.
  * @property {string} [item] The Item's name, to tell different Items under one key apart.
+ * @property {boolean} [ownOnly] The Item answers to this name in its own `book` only: elsewhere the name
+ *   means the Item that has it ("Summoning" is "(Faerie) Summoning" in Realms of Power: Faerie alone).
  * @property {string} [technique] Spells: Technique code.
  * @property {string} [form] Spells: Form code.
  * @property {number|null} [level] Spells: level.
@@ -164,18 +197,15 @@ export function template(name) {
  * Link targets for the journals: write-ups (definitions) per book, and the names Items can be mentioned by.
  *
  * When several Items answer a name, the one linked from a book is ranked:
- * 1. the book's own (our Item, or arm5e-compendia's copy matched to the book);
- * 2. ours in the same module as the book;
- * 3. arm5e-compendia's from the Definitive Edition;
- * 4. other arm5e-compendia ones;
- * 5. ours in other modules.
+ * 1. the book's own (the Item written up from it, or matched to it);
+ * 2. the Definitive Edition's;
+ * 3. the others.
  * Equal ranks go to the first registered (`KINDS` order, then each kind's registration order). Names
  * can also match a placeholder template ("Puissant (Art)" answers "Puissant Ignem"). Virtue/Flaw and
  * Ability names whose best candidates are different Items ("Driven": Driven (Major) or Driven (Minor))
  * stay unlinked.
  */
 export class ItemTargets {
-  #moduleOf;
   #books;
   #definitions = new Map();
   #named = { spell: new Map(), vf: new Map(), ability: new Map() };
@@ -189,11 +219,9 @@ export class ItemTargets {
   log = [];
 
   /**
-   * @param {Map<string, string>} moduleOf Book id -> id of the module that ships it.
    * @param {Map<string, import("../types.js").Book>} books Book id -> book.
    */
-  constructor(moduleOf, books) {
-    this.#moduleOf = moduleOf;
+  constructor(books) {
     this.#books = books;
   }
 
@@ -226,15 +254,22 @@ export class ItemTargets {
    * @param {Candidate} candidate The Item.
    * @param {string|null} [name=null] The Item's name as written: a placeholder in it ("Puissant (Art)")
    *   also registers a template ("Puissant Ignem").
+   * @param {string|null} [templateBook] The Item's book for the template, when it differs from the
+   *   candidate's.
    * @returns {void}
    */
-  name(kind, key, candidate, name = null) {
+  name(kind, key, candidate, name = null, templateBook = candidate.book) {
     if (!candidate.uuid || !key) return;
     const map = this.#named[kind];
-    if (!map.has(key)) map.set(key, []);
-    map.get(key).push(candidate);
+    const k = kind === "spell" ? key : andless(key);
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(candidate);
     const tpl = name && template(name);
-    if (tpl) this.#templates[kind].push({ ...tpl, candidate });
+    if (tpl)
+      this.#templates[kind].push({
+        ...tpl,
+        candidate: { ...candidate, book: templateBook },
+      });
   }
 
   /**
@@ -287,8 +322,8 @@ export class ItemTargets {
   }
 
   /**
-   * Rank of a candidate linked from `book`, lower first: 0 the book's own, 1 ours in its module, 2
-   * arm5e-compendia's Definitive Edition, 3 other arm5e-compendia, 4 ours elsewhere.
+   * Rank of a candidate linked from `book`, lower first: 0 the book's own, 1 the Definitive Edition's,
+   * 2 the others.
    *
    * @param {string} book Book id.
    * @param {Candidate} c Candidate.
@@ -296,9 +331,7 @@ export class ItemTargets {
    */
   #rank(book, c) {
     if (c.book === book) return 0;
-    if (c.ours && this.#moduleOf.get(c.book) === this.#moduleOf.get(book))
-      return 1;
-    return c.ours ? 4 : c.de ? 2 : 3;
+    return c.de ? 1 : 2;
   }
 
   /**
@@ -359,8 +392,10 @@ export class ItemTargets {
   resolveNamed(kind, book, name) {
     const key = indexKey(name.replace(/\*+$/, ""));
     if (!key) return null;
-    const exact = this.#named[kind].get(key);
-    if (exact) return this.#unambiguous(book, exact);
+    const exact = this.#named[kind]
+      .get(andless(key))
+      ?.filter((c) => !c.ownOnly || c.book === book);
+    if (exact?.length) return this.#unambiguous(book, exact);
     const fits = this.#templates[kind].filter((x) => {
       const m = key.match(x.re);
       return m && x.fits(m[1]);
@@ -401,6 +436,20 @@ export class ItemTargets {
  * @param {*} s Name.
  * @returns {string} The key.
  */
+/**
+ * An index key without "and": "&" and "and" are the same name ("Civil & Canon Law").
+ *
+ * @param {string} key An index key.
+ * @returns {string} The key without its "and"s; a key without one is returned as it is.
+ */
+const andless = (key) =>
+  /(^|-)and(-|$)/.test(key)
+    ? key
+        .replace(/(^|-)and(?=-|$)/g, "$1")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "")
+    : key;
+
 const looseKey = (s) =>
   indexKey(String(s).replace(/[’']/g, "").replace(/\*+/g, ""));
 

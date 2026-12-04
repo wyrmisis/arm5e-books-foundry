@@ -1,26 +1,82 @@
 /**
- * Markdown report of the links from the books to Items, for checking them by eye: totals, then per book the
- * Item definitions linked and not, and every mention linked. `tools/build.js` writes it to
+ * Markdown report of the links from the books to Items, for checking them by eye: totals, the write-ups
+ * left unlinked because their printing disagrees with arm5e-compendia's Item, then per book the Item
+ * definitions linked and not, and every mention linked. `tools/build.js` writes it to
  * `build/item-links.md`.
  *
  * @module module/item-link-report
  */
-import { COMPENDIA, moduleOfBook } from "../lib/foundry.js";
+import { compendiaUuid } from "../lib/foundry.js";
 import { markdownCell } from "../lib/text.js";
 
 /**
- * Where a UUID points from a book: "own module", "arm5e-compendia", or another module's id.
+ * The rules a spell, Virtue or Flaw states, as the report compares them: Arts and level, or size and type.
  *
- * @param {string} uuid An Item UUID.
- * @param {Map<string, string>} moduleOf Book id -> module id.
- * @param {string} book Id of the book the link is in.
- * @returns {string} The label.
+ * @param {object} stated Fields to show: `technique`, `form`, `level`, `general` or `impact`, `type`.
+ * @returns {string} E.g. "ReTe 30", "MuVi General", "Minor, hermetic".
  */
-function whereTo(uuid, moduleOf, book) {
-  const mod = uuid.split(".")[1];
-  if (mod === COMPENDIA) return COMPENDIA;
-  return mod === moduleOf.get(book) ? "own module" : mod;
+function rules({ technique, form, level, general, impact, type }) {
+  const art = (a) => (a ? a[0].toUpperCase() + a.slice(1) : "??");
+  if (impact !== undefined) return `${impact}, ${type}`;
+  return `${art(technique)}${art(form)} ${general ? "General" : (level ?? "?")}`;
 }
+
+/**
+ * The section listing the write-ups left without an Item link because they state other rules than the
+ * arm5e-compendia Item of their name: another printing's level, or another size or type of Virtue or Flaw.
+ * arm5e-compendia keeps one Item per name, so these are for someone to settle there; a write-up links by
+ * itself once the Item agrees with it.
+ *
+ * @param {Object<string, import("../types.js").KindPlan>} plans Every kind's plan.
+ * @param {(id: string) => string} title Book id -> title.
+ * @param {Set<string>} books Ids of the books reported.
+ * @returns {string[]} Markdown lines; empty when there are none.
+ */
+function disagreements(plans, title, books) {
+  const rows = [];
+  for (const plan of Object.values(plans)) {
+    for (const [r, d] of plan.disagreeing ?? []) {
+      if (!books.has(r.book)) continue;
+      const s = d.system;
+      const theirs =
+        d.type === "spell"
+          ? rules({
+              technique: s.technique?.value,
+              form: s.form?.value,
+              level: s.level ?? s.baseLevel,
+              general: s.general,
+            })
+          : rules({ impact: s.impact?.value, type: s.type });
+      rows.push(
+        `| ${markdownCell(r.name)} | ${d.type} | ${markdownCell(title(r.book))}${r.page ? ` p. ${r.page}` : ""}` +
+          `${r.reprintOf ? " (reprint)" : ""}: ${rules(r)} | ${s.source}${s.page ? ` p. ${s.page}` : ""}: ${theirs} | \`${compendiaUuid(d)}\` |`,
+      );
+    }
+  }
+  if (!rows.length) return [];
+  return [
+    `## Write-ups without a link: the printings disagree (${rows.length})`,
+    "",
+    "Each states other rules than the arm5e-compendia Item of the same name, which keeps one Item per name. " +
+      "They link by themselves once that Item agrees with them.",
+    "",
+    "| Write-up | Type | Book printing | arm5e-compendia Item | UUID |",
+    "| --- | --- | --- | --- | --- |",
+    ...rows.sort(),
+    "",
+  ];
+}
+
+/**
+ * The pack and id of an Item UUID, as the report shows a link's target.
+ *
+ * @param {string} uuid An arm5e-compendia Item UUID.
+ * @returns {string} "<pack> `<id>`".
+ */
+const whereTo = (uuid) => {
+  const parts = uuid.split(".");
+  return `${parts[2]} \`${parts.at(-1)}\``;
+};
 
 /**
  * Writes the report from the link log the journals left in `targets`. Definitions count as linked when placed
@@ -29,10 +85,11 @@ function whereTo(uuid, moduleOf, book) {
  * @param {import("../kinds/targets.js").ItemTargets} targets Link targets, with the `log` of links made.
  * @param {import("../types.js").BooksConfig} cfg Books config, for titles.
  * @param {import("../types.js").ModuleDef[]} modules The modules built this run; their books are reported.
+ * @param {Object<string, import("../types.js").KindPlan>} [plans] Every kind's plan, for the write-ups
+ *   left unlinked because their printing disagrees.
  * @returns {string} The Markdown.
  */
-export function itemLinkReport(targets, cfg, modules) {
-  const moduleOf = moduleOfBook({ modules });
+export function itemLinkReport(targets, cfg, modules, plans = {}) {
   const books = modules.flatMap((m) => m.books);
   const title = (id) => cfg.books.find((b) => b.id === id)?.title ?? id;
   const log = targets.log ?? [];
@@ -67,21 +124,8 @@ export function itemLinkReport(targets, cfg, modules) {
     `Book links to a write-up that now go to its Item: ${tally["book-link"] ?? 0}.`,
     "",
   );
-  const dest = {};
-  for (const e of log.filter(
-    (x) => x.how.startsWith("mention") || x.how === "book-link",
-  )) {
-    const w = whereTo(e.uuid, moduleOf, e.book);
-    const k =
-      w === "own module" || w === "arm5e-compendia" ? w : "another module";
-    dest[k] = (dest[k] ?? 0) + 1;
-  }
-  lines.push(
-    `Mention and book-link targets: ${Object.entries(dest)
-      .map(([k, n]) => `${k} ${n}`)
-      .join(", ")}`,
-    "",
-  );
+  lines.push("Every link goes to an Item in arm5e-compendia.", "");
+  lines.push(...disagreements(plans, title, new Set(books)));
 
   for (const book of books) {
     const entries = log.filter((e) => e.book === book);
@@ -124,7 +168,7 @@ export function itemLinkReport(targets, cfg, modules) {
       );
       for (const e of mentions)
         lines.push(
-          `| ${markdownCell(e.name)} | ${e.how.replace("mention-", "")} | ${whereTo(e.uuid, moduleOf, book)} \`${e.uuid.split(".").pop()}\` |`,
+          `| ${markdownCell(e.name)} | ${e.how.replace("mention-", "")} | ${whereTo(e.uuid)} |`,
         );
       lines.push("");
     }

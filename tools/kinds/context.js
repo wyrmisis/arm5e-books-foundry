@@ -5,7 +5,7 @@
  * @module kinds/context
  */
 import { parseBook } from "../lib/parse.js";
-import { renderText, unquote } from "../lib/text.js";
+import { unquote } from "../lib/text.js";
 import { indexKey } from "./arm5e.js";
 
 /**
@@ -117,61 +117,4 @@ export function cleanLine(line) {
   return unquote(line)
     .replace(/<!--[\s\S]*?-->|<a id="page-[^"]+"><\/a>/g, "")
     .trim();
-}
-
-/**
- * A span of book text for verbatim comparison: each line unquoted, comments and page markers removed,
- * whitespace collapsed to single spaces. Markup is kept.
- *
- * @param {string} t One or more lines of Markdown.
- * @returns {string} The span on one line.
- */
-export function rawSpan(t) {
-  return t
-    .split("\n")
-    .map(unquote)
-    .join("\n")
-    .replace(/<!--[\s\S]*?-->|<a id="page-[^"]+"><\/a>/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-/**
- * A span of book text as plain words for loose comparison: `rawSpan`, then links reduced to their text,
- * HTML tags, `*`, `_` and backslashes removed, lower case.
- *
- * @param {string} t One or more lines of Markdown.
- * @param {object} [options] Options.
- * @param {boolean} [options.stripHashes=false] Remove `#` too.
- * @returns {string} The plain span.
- */
-export function plainSpan(t, { stripHashes = false } = {}) {
-  return rawSpan(t)
-    .replace(
-      /\[([^\]]*)\]\(<[^>]*>\)|\[([^\]]*)\]\([^)\s]*\)/g,
-      (_, a, b) => a ?? b ?? "",
-    )
-    .replace(/<[^>]+>/g, " ")
-    .replace(stripHashes ? /[*_\\#]/g : /[*_\\]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
-
-/**
- * Book text -> HTML for an Item description: each line unquoted and stripped of a leading list bullet
- * (`-`, `+`) or heading marker, then rendered with links reduced to their text.
- *
- * @param {import("markdown-it").default} md Markdown parser.
- * @param {string} text Lines of Markdown.
- * @returns {string} HTML.
- */
-export function renderDescription(md, text) {
-  return renderText(
-    md,
-    text
-      .split("\n")
-      .map((l) => unquote(l).replace(/^\s*[-+]\s+|^#{1,6}\s+/, ""))
-      .join("\n"),
-  );
 }

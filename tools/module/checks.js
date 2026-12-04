@@ -1,6 +1,6 @@
 /**
  * Build-time sanity checks: the module list against the books config, and the journals' Item links against
- * what was shipped.
+ * arm5e-compendia.
  *
  * @module module/checks
  */
@@ -36,20 +36,18 @@ export function checkModules(modules, cfg) {
 }
 
 /**
- * Checks that every `@UUID` link the journals make names an Item: one arm5e-compendia has, or one this build
- * shipped. Links into modules not built this run can't be checked and pass; a UUID that isn't a compendium
- * Item UUID fails. Only warns, listing the first 20 broken links; logs a count when all are fine.
+ * Checks that every `@UUID` link the journals make names an Item arm5e-compendia has. A link anywhere
+ * else, to one of the book modules included, fails: the books hold journals only. Only warns, listing the
+ * first 20 broken links; logs a count when all are fine.
  *
- * @param {import("./build-module.js").BuildState} state What the build shipped and linked.
- * @param {import("../types.js").ModuleDef[]} selected The modules built this run.
+ * @param {import("./build-module.js").BuildState} state What the build linked.
  * @param {import("../types.js").CompendiaDoc[]} compendiaDocs Every arm5e-compendia document the kinds
  *   loaded.
  */
-export function checkItemLinks(state, selected, compendiaDocs) {
+export function checkItemLinks(state, compendiaDocs) {
   const theirs = new Set(
     compendiaDocs.map((d) => `${COMPENDIA}.${d.pack}.${d._id}`),
   );
-  const built = new Set(selected.map((m) => m.id));
   const broken = [];
   for (const [uuid, book] of state.journalUuids) {
     const m = uuid.match(
@@ -60,13 +58,8 @@ export function checkItemLinks(state, selected, compendiaDocs) {
       continue;
     }
     const [, mod, pack, id] = m;
-    if (
-      mod === COMPENDIA
-        ? !theirs.has(`${mod}.${pack}.${id}`)
-        : built.has(mod) && !state.shippedItems.has(`${mod}.${pack}.${id}`)
-    ) {
+    if (mod !== COMPENDIA || !theirs.has(`${mod}.${pack}.${id}`))
       broken.push(`${book}: ${uuid}`);
-    }
   }
   if (broken.length) {
     console.warn(`! ${broken.length} journal @UUID link(s) without a target:`);

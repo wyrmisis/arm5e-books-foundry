@@ -3,10 +3,9 @@
  *
  * @module kinds/virtues/list-links
  */
-import { compendiaUuid, itemUuid, moduleOfBook } from "../../lib/foundry.js";
+import { compendiaUuid } from "../../lib/foundry.js";
 import { escapeHtml } from "../../lib/text.js";
 import { indexKey, DE_SOURCE } from "../arm5e.js";
-import { virtueItemId } from "./items.js";
 
 /**
  * Makes the linker that turns a Virtue/Flaw list under its heading into a list of `@UUID` links.
@@ -17,39 +16,28 @@ import { virtueItemId } from "./items.js";
  * 2. By name: as written, without a trailing parenthesis ("Puissant Ability (x2)", "Faerie Blood (Bloodcap)"),
  *    and without anything after a colon ("Time of Power: New Moon"), all with trailing asterisks dropped. Under a
  *    heading ending in a size ("Supernatural, Major") those names are then tried with " - Major", for entries
- *    printed in two sizes ("Amorphous - Major"). For each name in turn: the book's own Item, or arm5e-compendia's
- *    copy of the book's entry; then an Item we ship for another book in the same module; then arm5e-compendia's
- *    entry of that name, the Definitive Edition's first.
+ *    printed in two sizes ("Amorphous - Major"). For each name in turn: the Item of the book's own entry; then
+ *    arm5e-compendia's Item of that name, the Definitive Edition's first. A name the book writes up itself
+ *    without an Item (its printing disagrees with the Item of that name) is left as text.
  *
- * It never links to an Item in another of our modules, so the list doesn't depend on a module that may not be
- * installed.
- *
- * @param {import("../../types.js").ModulesConfig} modules Modules config, to find the module of each book.
- * @param {import("../../types.js").KindPlan} plan The virtues plan (`ship`, `records`, `docs`, `matches`).
+ * @param {import("../../types.js").KindPlan} plan The virtues plan (`records`, `docs`, `itemOf`).
  * @returns {(book: import("../../types.js").Book|null, items: Array<{name: string, anchor: string|null}>,
  *   heading?: string) => string|null} Given the book, the list's entries (name, and link `href` if any) and the
  *   heading text: `<div class="ars-vf-list"><ul><li>@UUID[uuid]{Name}</li>...</ul></div>`, with entries that
  *   found no Item as plain escaped text; or null when no entry was found (then it isn't a Virtue/Flaw list after
  *   all) or there is no book.
  */
-export function virtueListLinker(modules, { ship, records, docs, matches }) {
-  const moduleOf = moduleOfBook(modules);
-  const ourUuid = (r) =>
-    itemUuid(moduleOf.get(r.book), "virtues", virtueItemId(r));
-  const ours = new Map(
-    ship.map((r) => [`${r.book}|${r.indexKey}`, ourUuid(r)]),
-  );
-  const docOf = new Map([...matches].map(([d, r]) => [r, d]));
-  const theirs = new Map(
-    records
-      .filter((r) => docOf.has(r))
-      .map((r) => [`${r.book}|${r.indexKey}`, compendiaUuid(docOf.get(r))]),
-  );
+export function virtueListLinker({ records, docs, itemOf }) {
+  const own = new Map();
   const byAnchor = new Map();
   for (const r of records) {
-    const uuid =
-      ours.get(`${r.book}|${r.indexKey}`) ??
-      theirs.get(`${r.book}|${r.indexKey}`);
+    const d = itemOf(r);
+    const k = `${r.book}|${r.indexKey}`;
+    if (!own.has(k) || (d && !own.get(k)))
+      own.set(k, d ? compendiaUuid(d) : null);
+  }
+  for (const r of records) {
+    const uuid = own.get(`${r.book}|${r.indexKey}`);
     const k = `${r.book}|${r.anchor}`;
     if (uuid) byAnchor.set(k, byAnchor.has(k) ? null : uuid);
   }
@@ -74,14 +62,7 @@ export function virtueListLinker(modules, { ship, records, docs, matches }) {
     if (size) names.push(...names.map((n) => `${n} - ${size}`));
     const keys = [...new Set(names.map(indexKey))];
     for (const k of keys) {
-      const own = ours.get(`${book.id}|${k}`) ?? theirs.get(`${book.id}|${k}`);
-      if (own) return own;
-      const mod = moduleOf.get(book.id);
-      const sibling = [...ours].find(
-        ([key, uuid]) =>
-          key.endsWith(`|${k}`) && uuid.startsWith(`Compendium.${mod}.`),
-      );
-      if (sibling) return sibling[1];
+      if (own.has(`${book.id}|${k}`)) return own.get(`${book.id}|${k}`);
       if (byName.has(k)) return byName.get(k);
     }
     return null;

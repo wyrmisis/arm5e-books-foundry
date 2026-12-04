@@ -366,7 +366,7 @@ test("italic book citation before an in-book page link is retargeted, external o
   const ropPage = stableId("book|rop|page|auras");
   assert.ok(
     html.includes(
-      `<em>Magic</em>, @ArsBook[rop.${ropPage}#aura-rules p=41]{page 41}`,
+      `<em>Magic</em>, @ArsBook[rop.${ropPage}#aura-rules p=41 title=&quot;Realms of Power: Magic&quot;]{page 41}`,
     ),
     html,
   );

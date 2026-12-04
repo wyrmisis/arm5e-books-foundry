@@ -57,9 +57,7 @@
  * @typedef {object} Corrections
  * @property {Object<string, string>} [virtueKind] "virtue" or "flaw" where the book doesn't say.
  * @property {Object<string, string>} [abilityCategory] Ability category where the book doesn't say.
- * @property {Object<string, {key: string, option?: string}>} [abilityKey] arm5e ability key/option to use.
  * @property {Object<string, string>} [guidelineTechnique] Technique for a guideline section, keyed `"<book>|<section>"`.
- * @property {Object<string, {art?: string, key?: string, option?: string}>} [librarySubject] Library topic subject -> Art or Ability.
  * @property {Object<string, Array<[number, number]>>} [itemEffects] Book id -> line ranges that hold enchanted-item effects, not spells.
  */
 
@@ -67,7 +65,7 @@
  * Fields every extracted or curated record has.
  *
  * @typedef {object} KindRecord
- * @property {string} kind Record kind, e.g. "spell", "virtue", "flaw", "ability", "baseEffect", "library", "device".
+ * @property {string} kind Record kind, e.g. "spell", "virtue", "flaw", "ability", "baseEffect".
  * @property {string} name Name as printed.
  * @property {string} indexKey Normalised name (see `indexKey` in kinds/arm5e.js), used to match records across books.
  * @property {string} book Id of the book it comes from.
@@ -75,7 +73,7 @@
  * @property {string|null} anchor Slug of the heading it sits under.
  * @property {string|null} page Printed page number, from the nearest page marker above it.
  * @property {number} line 1-based line in the book's Markdown file.
- * @property {string[]} [issues] Problems found while parsing; shipped Items carry them as review flags.
+ * @property {string[]} [issues] Problems found while parsing; the reports list them.
  * @property {string[]} [notes] How a field was decided (corrections, precedence) when not read from the text.
  */
 
@@ -116,26 +114,8 @@
  * @typedef {KindRecord & {
  *   category: string|null, categoryText: string|null, asterisked: boolean, accelerated: boolean,
  *   fromVirtue: boolean, specialties: string, description: string, grantedBy?: object,
- *   keyOverride?: {key: string, option?: string}, revisedBy?: object, printed?: object
+ *   revisedBy?: object, printed?: object
  * }} AbilityRecord
- */
-
-/**
- * A library book (summa or tractatus) from `config/library-books.json`, checked against the text.
- *
- * @typedef {KindRecord & {
- *   chapter: string|null, author: string|null, language: string|null, description: string,
- *   topics: Array<object & {resolved: object|null}>
- * }} LibraryRecord
- */
-
-/**
- * An enchanted device from `config/enchanted-items.json`, checked against the text.
- *
- * @typedef {KindRecord & {
- *   chapter: string|null, description: string, state: string|null, quantity: number|null,
- *   material: string|null, size: string|null, effects: object[], effectText: object[]
- * }} DeviceRecord
  */
 
 /**
@@ -167,44 +147,38 @@
  * @property {BooksConfig} cfg Books config.
  * @property {import("markdown-it").default} md Markdown parser.
  * @property {string} compendiaDir arm5e-compendia checkout; may not exist.
- * @property {string} systemDir arm5e system install; used to check that Ability icon files exist.
  * @property {Object<string, KindPlan>} plans Plans of the kinds planned so far (earlier in `KINDS`).
  */
 
 /**
- * What a kind ships. Every plan has `records`, `ship` and `docs`; kinds add their own fields
- * (spells/virtues/abilities: `matches`; guidelines: `matchOf`; abilities: `resolve`; virtues: `effectsFor`).
+ * What a kind found: the write-ups in the books and the arm5e-compendia Items they are. Every plan has
+ * `records` and `docs`; kinds add their own fields (spells/virtues/abilities: `matches` and `itemOf`;
+ * guidelines: `matchOf`).
  *
  * @typedef {object} KindPlan
- * @property {KindRecord[]} records Every record of the kind.
- * @property {KindRecord[]} ship The records to ship as Items in our packs.
+ * @property {KindRecord[]} records Every record of the kind (none for the kinds read from arm5e-compendia: library, enchanted).
  * @property {CompendiaDoc[]} docs The kind's arm5e-compendia documents (empty without a checkout).
- * @property {Map<CompendiaDoc, KindRecord>} [matches] arm5e-compendia document -> the record it is.
+ * @property {Map<CompendiaDoc, KindRecord>} [matches] arm5e-compendia document -> the record it is, for the
+ *   documents arm5e-compendia had before the books' Items joined it.
+ * @property {(record: KindRecord) => CompendiaDoc|null} [itemOf] Record -> its arm5e-compendia Item (see
+ *   `itemResolver` in kinds/compendia.js).
+ * @property {(doc: CompendiaDoc, strict?: boolean) => string|null} [bookOf] Item -> id of the book it belongs to (see `bookResolver` in
+ *   kinds/compendia.js).
+ * @property {Map<KindRecord, CompendiaDoc>} [disagreeing] Spells, Virtues and Flaws: write-ups left without a link
+ *   because they state other rules than the arm5e-compendia Item of their name -> that Item.
  * @property {Map<KindRecord, {doc: CompendiaDoc, differs?: string}>} [matchOf] Guidelines only: record -> its arm5e-compendia base effect.
- * @property {(record: AbilityRecord) => {key: string, option?: string, how: string, category?: string|null, img?: string}|null} [resolve]
- *   Abilities only: the arm5e ability key/option for a record.
- * @property {(record: VirtueRecord) => object[]} [effectsFor] Virtues only: Active Effects for a Virtue/Flaw Item.
- */
-
-/**
- * Builds the UUID of an Item in the module that ships `book`, in the kind's own pack.
- *
- * @callback OurUuid
- * @param {string} book Book id.
- * @param {string} id Item `_id`.
- * @returns {string|null} The UUID, or null when no module ships the book.
  */
 
 /**
  * One Item kind. Each `kinds/<name>/index.js` default-exports one; `kinds/registry.js` lists them in planning order.
  *
  * @typedef {object} Kind
- * @property {string} name Kind name; also the key of its plan and of its slice of a pack.
- * @property {string} pack Name of the compendium pack its Items go in.
- * @property {KindSource} [source] How it is extracted from the books (absent for curated kinds: library, enchanted).
- * @property {(ctx: PlanContext) => KindPlan} plan Works out what to ship; logs a one-line summary.
- * @property {(targets: import("./kinds/targets.js").ItemTargets, plan: KindPlan, ours: OurUuid) => void} registerTargets
- *   Registers the kind's Items as link targets for the journals.
+ * @property {string} name Kind name; also the key of its plan.
+ * @property {KindSource} [source] How it is extracted from the books (absent for the kinds read from
+ *   arm5e-compendia: library, enchanted).
+ * @property {(ctx: PlanContext) => KindPlan} plan Finds the arm5e-compendia Item of each write-up; logs a one-line summary.
+ * @property {(targets: import("./kinds/targets.js").ItemTargets, plan: KindPlan) => void} registerTargets
+ *   Registers the kind's arm5e-compendia Items as link targets for the journals.
  * @property {(input: {records: KindRecord[], perBook: object[], compendia: string|null, cfg: BooksConfig, resolved: object|null}) => string} [report]
  *   Markdown report for `tools/extract.js`.
  */
@@ -226,14 +200,9 @@
  *
  * @typedef {object} PackDef
  * @property {string} name Pack name (its directory under `packs/`).
- * @property {"JournalEntry"|"Item"} type Document type.
- * @property {string|null} title Label suffix after the module's label, e.g. "Spells"; null for the journals.
- * @property {string} banner Banner colour (`assets/banner-<colour>.png`); also the base of its folder colours.
- * @property {string[]} [kinds] Item packs: the kinds whose records go in it (from each kind's `pack`).
- * @property {(slices: Object<string, KindRecord[]>, books: Book[], plans: Object<string, KindPlan>) => FoundryDoc[]} [docs]
- *   Item packs: the pack's documents (folders and Items) for one module.
- * @property {(slices: Object<string, KindRecord[]>, docs: FoundryDoc[]) => Object<string, number>} [counts]
- *   Item packs: counts for the build log.
+ * @property {"JournalEntry"} type Document type.
+ * @property {string|null} title Label suffix after the module's label; null for the journals.
+ * @property {string} banner Banner colour (`assets/banner-<colour>.png`).
  */
 
 /**
@@ -247,7 +216,7 @@
  * @property {import("./kinds/targets.js").ItemTargets} [items] Link targets for Items.
  * @property {Object<string, KindPlan>} [plans] Build only: every kind's plan.
  * @property {Map<string, string>} [banners] Build only: banner colour -> prepared image file.
- * @property {import("./module/build-module.js").BuildState} [state] Build only: what has been shipped and linked so far.
+ * @property {import("./module/build-module.js").BuildState} [state] Build only: what has been linked so far.
  */
 
 export {};

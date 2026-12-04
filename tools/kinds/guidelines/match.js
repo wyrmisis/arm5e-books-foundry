@@ -1,5 +1,5 @@
 /**
- * Pairs extracted guidelines with arm5e-compendia base effects, to ship only what it lacks.
+ * Pairs extracted guidelines with arm5e-compendia base effects.
  *
  * @module kinds/guidelines/match
  */

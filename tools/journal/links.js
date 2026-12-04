@@ -46,6 +46,7 @@ import { stableId, pageKey } from "../lib/ids.js";
  * @property {ArsBookRef} [ref] The target, when the link can be rewritten.
  * @property {ArsBookRef|null} [alt] The same place in a fallback book, if any.
  * @property {string} [book] Id of the target book.
+ * @property {string} [title] Title of the target book, when it is another book than the one linking.
  */
 
 /**
@@ -306,11 +307,13 @@ export class LinkIndex {
       };
 
     const bookId = target.book.id;
+    const title = kind === "internal" ? {} : { title: target.book.title };
     const whole = () => ({
       kind,
       ref: { book: bookId },
       alt: this.#fallback(bookId, null),
       book: bookId,
+      ...title,
     });
     if (!anchor) return whole();
     const a = target.anchors.get(anchor);
@@ -323,6 +326,7 @@ export class LinkIndex {
       ref: this.#ref(bookId, a),
       alt: this.#fallback(bookId, a.headingSlug ?? a.pageSlug),
       book: bookId,
+      ...title,
     };
   }
 
@@ -366,9 +370,13 @@ export class LinkIndex {
 
 /**
  * Builds the `@ArsBook` enricher text for a resolved link, in the form
- * `@ArsBook[<book>.<pageId>#<anchor> p=<printed> alt=<book>.<pageId>#<anchor>]{label}`, leaving out the parts
- * that are absent. The module holding the book is found when the page is shown, so links don't depend on how
- * books are grouped into modules.
+ * `@ArsBook[<book>.<pageId>#<anchor> p=<printed> alt=<book>.<pageId>#<anchor> title="<Book Title>"]{label}`,
+ * leaving out the parts that are absent. The module holding the book is found when the page is shown, so
+ * links don't depend on how books are grouped into modules.
+ *
+ * A link to another book carries that book's title (without quotes and square brackets, which would end
+ * the option or the enricher): arm5e-compendia's enricher holds no list of books, and cites the title when
+ * the book isn't installed.
  *
  * @param {LinkResolution} res A resolution with `ref` set.
  * @param {string} label Link text; omitted from the output when empty.
@@ -380,6 +388,7 @@ export function arsBookRef(res, label) {
   let inner = target(res.ref);
   if (res.ref.printed) inner += ` p=${res.ref.printed}`;
   if (res.alt) inner += ` alt=${target(res.alt)}`;
+  if (res.title) inner += ` title="${res.title.replace(/["\[\]]/g, "")}"`;
   return label ? `@ArsBook[${inner}]{${label}}` : `@ArsBook[${inner}]`;
 }
 

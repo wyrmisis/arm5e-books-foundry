@@ -12,16 +12,6 @@ a.ars-table-roll {
 a.ars-table-roll:hover { box-shadow: 0 0 4px var(--color-shadow-primary, #f00); }
 a.ars-table-roll.broken { cursor: default; opacity: 0.6; }
 
-/* @ArsBook: link shown through a fallback book (ArM5 <-> Definitive Edition) */
-a.content-link.ars-book-fallback { font-style: italic; }
-
-/* @ArsBook: book not installed; the label stays readable, the tooltip cites the book */
-span.ars-book-ref.unavailable {
-  text-decoration: underline dotted;
-  text-underline-offset: 2px;
-  cursor: help;
-}
-
 /* Virtue/Flaw lists in the books: as many columns as the journal page's width allows. */
 .ars-vf-list {
   container-type: inline-size;

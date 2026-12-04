@@ -1,16 +1,16 @@
 /**
- * The guidelines kind: Hermetic spell guidelines extracted from the 5th edition books, shipped as arm5e
- * baseEffect Items in each module's "spells" pack when arm5e-compendia doesn't already have them.
+ * The guidelines kind: Hermetic spell guidelines extracted from the 5th edition books, and linked to
+ * arm5e-compendia's baseEffect Items.
  *
  * @module kinds/guidelines/index
  */
 import { compendiaUuid } from "../../lib/foundry.js";
+import { stableId } from "../../lib/ids.js";
 import { FIFTH_EDITION } from "../arm5e.js";
-import { hasCompendiaPack, loadCompendia } from "../compendia.js";
+import { bookFlag, hasCompendiaPack, loadCompendia } from "../compendia.js";
 import { matchGuidelines } from "./match.js";
 import { extractRecords } from "../extract.js";
 import { setFirst } from "../targets.js";
-import { baseEffectId } from "./items.js";
 import { extractGuidelines } from "./extract.js";
 import { applyGuidelinePrecedence } from "./precedence.js";
 import { guidelineReport } from "./report.js";
@@ -33,10 +33,21 @@ function correct(records, corrections) {
   }
 }
 
+/**
+ * `_id` of the base effect Item made from a guideline when the books' Items were moved into
+ * arm5e-compendia: one per guideline, by book, heading, position and Arts.
+ *
+ * @param {import("../../types.js").GuidelineRecord} r Guideline record.
+ * @returns {string} The id.
+ */
+const movedItemId = (r) =>
+  stableId(
+    `baseEffect|${r.book}|${r.anchor}|${r.order}|${r.technique}${r.form}`,
+  );
+
 /** @type {import("../../types.js").Kind} */
 const guidelines = {
   name: "guidelines",
-  pack: "spells",
   source: {
     extract: extractGuidelines,
     editions: FIFTH_EDITION,
@@ -46,50 +57,49 @@ const guidelines = {
   report: guidelineReport,
 
   /**
-   * Works out which guidelines to ship: not superseded (Core Rules) or duplicated, not already in
-   * arm5e-compendia, and with a Technique and Form. Superseded Core Rules guidelines are still matched, so
-   * their lists can link to arm5e-compendia's copies.
+   * Finds arm5e-compendia's base effect for every guideline in the books. Base effects have no index key:
+   * one that came from these books is found by its id (`movedItemId`), and the rest are paired by Arts,
+   * level and wording (`matchGuidelines`).
    *
-   * @param {import("../../types.js").PlanContext} ctx Plan inputs.
-   * @returns {import("../../types.js").KindPlan} `ship`, `records`, `docs` and `matchOf` (record ->
-   *   arm5e-compendia base effect).
+   * @param {import("../../types.js").PlanContext} ctx Planning inputs (uses `cfg`, `md`, `compendiaDir`).
+   * @returns {import("../../types.js").KindPlan} The plan, with `matchOf`.
    */
   plan({ cfg, md, compendiaDir }) {
     const { records, resolved } = extractRecords(guidelines, cfg, md);
-    const live = records.filter((r) => !r.supersededBy && !r.duplicate);
-    let matchOf = new Map();
-    let docs = [];
-    if (hasCompendiaPack(compendiaDir, "spells")) {
-      docs = loadCompendia(compendiaDir, "spells", "baseEffect");
-      matchOf = matchGuidelines(
-        records.filter((r) => !r.duplicate),
-        docs,
-      );
+    const docs = hasCompendiaPack(compendiaDir, "spells")
+      ? loadCompendia(compendiaDir, "spells", "baseEffect")
+      : [];
+    const moved = new Map(
+      docs.filter((d) => bookFlag(d)).map((d) => [d._id, d]),
+    );
+    const matchOf = new Map();
+    for (const r of records) {
+      const doc = r.technique && r.form ? moved.get(movedItemId(r)) : null;
+      if (doc) matchOf.set(r, { doc });
     }
-    const ship = live.filter((r) => !matchOf.has(r) && r.technique && r.form);
+    for (const [r, m] of matchGuidelines(
+      records.filter((r) => !r.duplicate && !matchOf.has(r)),
+      docs.filter((d) => !bookFlag(d)),
+    ))
+      matchOf.set(r, m);
     console.log(
       `base effects: ${records.length} extracted, ${resolved.core} Core Rules ones superseded by the DE, ` +
-        `${live.filter((r) => matchOf.has(r)).length} already in arm5e-compendia, ${ship.length} to ship`,
+        `${matchOf.size} with an arm5e-compendia Item`,
     );
-    return { ship, records, docs, matchOf };
+    return { records, docs, matchOf };
   },
 
   /**
-   * Defines each guideline's line in its book as a write-up of its base effect: our Item, else
-   * arm5e-compendia's. Guidelines for every Form ("Intellego (Form)") would be ten Items at once, so they
-   * aren't linked. Guidelines aren't mentioned by name.
+   * Registers link targets: each guideline's line in its book. Guidelines listed for "(Form)" in general
+   * aren't write-ups of one Item and are skipped.
    *
-   * @param {import("../targets.js").ItemTargets} t The targets.
+   * @param {import("../targets.js").ItemTargets} t Link targets being built.
    * @param {import("../../types.js").KindPlan} plan This kind's plan.
-   * @param {import("../../types.js").OurUuid} ours UUID of an Item in our spells pack.
-   * @returns {void}
    */
-  registerTargets(t, { ship, records, matchOf }, ours) {
+  registerTargets(t, { records, matchOf }) {
     const key = (r) =>
       `${r.book}|${r.technique}${r.form}|${r.level}|${r.general}|${r.name}`;
     const baseAt = new Map();
-    for (const r of ship)
-      setFirst(baseAt, key(r), ours(r.book, baseEffectId(r)));
     for (const [r, { doc }] of matchOf)
       setFirst(baseAt, key(r), compendiaUuid(doc));
     for (const r of records) {

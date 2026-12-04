@@ -1,18 +1,22 @@
 /**
- * The Virtues and Flaws kind: extracted from the 5th-edition books, shipped as virtue/flaw Items in the
- * "virtues" pack unless arm5e-compendia already has them, with Active Effects from `config/virtue-effects.json`.
+ * The Virtues and Flaws kind: extracted from the 5th-edition books, and linked to arm5e-compendia's virtue
+ * and flaw Items.
  *
  * @module kinds/virtues/index
  */
 import { FIFTH_EDITION } from "../arm5e.js";
 import { compendiaUuid } from "../../lib/foundry.js";
-import { hasCompendiaPack, loadCompendia } from "../compendia.js";
+import {
+  bookFlag,
+  bookResolver,
+  hasCompendiaPack,
+  itemResolver,
+  loadCompendia,
+} from "../compendia.js";
 import { matchVirtues } from "./match.js";
 import { correctionNote, extractRecords } from "../extract.js";
-import { compendiaName, setFirst } from "../targets.js";
-import { loadVirtueEffects } from "./effects.js";
+import { compendiaName, setFirst, writeUpName } from "../targets.js";
 import { extractVirtues } from "./extract.js";
-import { shippableVirtue, virtueItemId } from "./items.js";
 import { applyVirtuePrecedence } from "./precedence.js";
 import { virtueReport } from "./report.js";
 
@@ -35,10 +39,29 @@ function correct(records, corrections) {
   }
 }
 
+/**
+ * A Virtue/Flaw type for comparison: the social statuses ("socialIslamic", …) count as "social".
+ *
+ * @param {string|null|undefined} type arm5e Virtue/Flaw type.
+ * @returns {string} The type family.
+ */
+const typeFamily = (type) => String(type).replace(/^social.*/, "social");
+
+/**
+ * Whether a Virtue's or Flaw's write-up states the rules of an arm5e-compendia one: the same size (Major,
+ * Minor, Free) and the same type.
+ *
+ * @param {import("../../types.js").VirtueRecord} r The write-up.
+ * @param {import("../../types.js").CompendiaDoc} d The Item.
+ * @returns {boolean} Whether they agree.
+ */
+const sameVirtue = (r, d) =>
+  r.impact === d.system.impact?.value &&
+  typeFamily(r.type) === typeFamily(d.system.type);
+
 /** @type {import("../../types.js").Kind} */
 const virtues = {
   name: "virtues",
-  pack: "virtues",
   source: {
     extract: extractVirtues,
     editions: FIFTH_EDITION,
@@ -48,57 +71,60 @@ const virtues = {
   report: virtueReport,
 
   /**
-   * Works out which Virtues and Flaws to ship: every shippable record arm5e-compendia doesn't have (matched by
-   * book, kind and name), one per book, kind and `indexKey`. Without an arm5e-compendia checkout, all of them.
+   * Finds arm5e-compendia's Item for every Virtue and Flaw written up in the books (see `itemResolver`).
+   * The matcher only sees the Items arm5e-compendia had before the books' Items joined it; those carry
+   * their book and are found by it.
    *
    * @param {import("../../types.js").PlanContext} ctx Planning inputs (uses `cfg`, `md`, `compendiaDir`).
-   * @returns {import("../../types.js").KindPlan} The plan, with `matches` and `effectsFor`.
+   * @returns {import("../../types.js").KindPlan} The plan, with `matches`, `itemOf` and `disagreeing`.
    */
   plan({ cfg, md, compendiaDir }) {
     const { records } = extractRecords(virtues, cfg, md);
-    let have = new Set();
-    let docs = [];
-    let matches = new Map();
-    if (hasCompendiaPack(compendiaDir, "virtues")) {
-      docs = ["virtues", "flaws"].flatMap((p) =>
-        loadCompendia(compendiaDir, p, ["virtue", "flaw"]),
-      );
-      matches = matchVirtues(records, docs, cfg).matches;
-      have = new Set(matches.values());
-    }
-    const seen = new Set();
-    const ship = records
-      .filter((r) => shippableVirtue(r) && !have.has(r))
-      .filter(
-        (r) =>
-          !seen.has(`${r.book}|${r.kind}|${r.indexKey}`) &&
-          seen.add(`${r.book}|${r.kind}|${r.indexKey}`),
-      );
-    console.log(
-      `virtues & flaws: ${records.length} extracted, ${have.size} already in arm5e-compendia, ${ship.length} to ship`,
+    const docs = hasCompendiaPack(compendiaDir, "virtues")
+      ? ["virtues", "flaws"].flatMap((p) =>
+          loadCompendia(compendiaDir, p, ["virtue", "flaw"]),
+        )
+      : [];
+    const { matches } = matchVirtues(
+      records,
+      docs.filter((d) => !bookFlag(d)),
+      cfg,
     );
-    return { ship, records, docs, matches, effectsFor: loadVirtueEffects() };
+    const disagreeing = new Map();
+    const itemOf = itemResolver({
+      docs,
+      matches,
+      typeOf: (r) => r.kind,
+      agrees: sameVirtue,
+      disagreeing,
+    });
+    console.log(
+      `virtues & flaws: ${records.length} extracted, ${records.filter(itemOf).length} with an arm5e-compendia Item`,
+    );
+    return {
+      records,
+      docs,
+      matches,
+      itemOf,
+      disagreeing,
+      bookOf: bookResolver(matches, cfg),
+    };
   },
 
   /**
-   * Registers link targets: each record's definition in its book (our Item, else arm5e-compendia's copy, keyed
-   * by book, kind and `indexKey`), and names for the stat-block "Virtues and Flaws:" lists from our shipped Items
-   * and every arm5e-compendia document.
+   * Registers link targets: each record's write-up in its book, and every arm5e-compendia Virtue and Flaw
+   * by name for the stat-block "Virtues and Flaws:" lists.
    *
    * @param {import("../targets.js").ItemTargets} t Link targets being built.
    * @param {import("../../types.js").KindPlan} plan This kind's plan.
-   * @param {import("../../types.js").OurUuid} ours UUID of an Item in the module that ships a book.
    */
-  registerTargets(t, { ship, records, docs, matches }, ours) {
+  registerTargets(t, { records, docs, itemOf, bookOf }) {
     const vfAt = new Map();
-    for (const r of ship)
-      setFirst(
-        vfAt,
-        `${r.book}|${r.kind}|${r.indexKey}`,
-        ours(r.book, virtueItemId(r)),
-      );
-    for (const [d, r] of matches)
-      setFirst(vfAt, `${r.book}|${r.kind}|${r.indexKey}`, compendiaUuid(d));
+    for (const r of records) {
+      const d = itemOf(r);
+      if (d)
+        setFirst(vfAt, `${r.book}|${r.kind}|${r.indexKey}`, compendiaUuid(d));
+    }
     for (const r of records) {
       t.define(r.book, {
         kind: r.kind,
@@ -108,19 +134,8 @@ const virtues = {
         line: r.line,
       });
     }
-    for (const r of ship)
-      t.name(
-        "vf",
-        r.indexKey,
-        {
-          uuid: vfAt.get(`${r.book}|${r.kind}|${r.indexKey}`),
-          book: r.book,
-          ours: true,
-          item: r.name,
-        },
-        r.name,
-      );
-    for (const d of docs) compendiaName(t, "vf", d, matches.get(d)?.book);
+    for (const d of docs) compendiaName(t, "vf", d, bookOf(d), bookOf(d, true));
+    for (const r of records) writeUpName(t, "vf", r, itemOf(r));
   },
 };
 

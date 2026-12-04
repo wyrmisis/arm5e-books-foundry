@@ -125,7 +125,7 @@ export function virtueReport({ records, perBook, compendia, cfg, resolved }) {
       `- ${compare.docs} compendia Virtues/Flaws; ${compare.matches.size} matched by book, kind and name.`,
       `- ${compare.notFound.length} compendia entries not found in their book by us.`,
       `- ${compare.unmapped.length} compendia entries whose \`source\` names no known book.`,
-      `- ${compare.newOnes.length} extracted entries not in compendia: what the modules would ship.`,
+      `- ${compare.newOnes.length} extracted entries not in compendia.`,
       "",
       "| Field | Disagreements |",
       "| --- | --- |",

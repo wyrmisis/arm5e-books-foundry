@@ -73,26 +73,6 @@ export function folderColour(hex, depth) {
 }
 
 /**
- * Colours a pack's Folder documents in place by their depth, from the pack's banner colour (top-level folders
- * get the colour itself).
- *
- * @param {import("../types.js").FoundryDoc[]} docs The pack's documents; only folders (`_key` "!folders!…")
- *   change.
- * @param {string} name Pack name.
- */
-export function colourFolders(docs, name) {
-  const base = BANNER_HEX[packNamed(name).banner];
-  const folders = new Map(
-    docs.filter((d) => d._key?.startsWith("!folders!")).map((d) => [d._id, d]),
-  );
-  for (const f of folders.values()) {
-    let depth = 0;
-    for (let p = f.folder; p; p = folders.get(p)?.folder) depth++;
-    f.color = folderColour(base, depth);
-  }
-}
-
-/**
  * Prepares one banner file per colour used by `PACKS` in `build/banners`: a WebP (quality 90) converted with
  * ImageMagick's `magick`, or the PNG from `assets/` as it is. After the first failed conversion (`magick`
  * missing or failing) it warns once and ships that banner and the rest as PNG.

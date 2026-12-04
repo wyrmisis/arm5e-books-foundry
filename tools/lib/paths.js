@@ -4,7 +4,6 @@
  *
  * @module lib/paths
  */
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,12 +22,6 @@ export const BOOKS_DIR = path.join(REPO, "books");
 export const CONFIG_DIR = path.join(REPO, "config");
 /** Default arm5e-compendia checkout: `../arm5e-compendia`, next to this repository. */
 export const DEFAULT_COMPENDIA_DIR = path.resolve(REPO, "../arm5e-compendia");
-/** Default arm5e system install: `~/.local/share/FoundryVTT/Data/systems/arm5e`. */
-export const DEFAULT_SYSTEM_DIR = path.join(
-  os.homedir(),
-  ".local/share/FoundryVTT/Data/systems/arm5e",
-);
-
 /**
  * Path of a file in `config/`.
  *

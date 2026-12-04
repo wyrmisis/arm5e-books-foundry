@@ -1,5 +1,5 @@
 /**
- * Pairs arm5e-compendia Abilities with extracted ones, and finds the Abilities its Virtue effects refer to.
+ * Pairs arm5e-compendia Abilities with extracted ones.
  *
  * @module kinds/abilities/match
  */
@@ -12,7 +12,8 @@ import {
 
 /**
  * Pairs arm5e-compendia Ability documents with extracted records: same book (from the document's `source`) and
- * same name, by the document's `indexKey` or its name without trailing asterisks. "&" and "and" count as the same
+ * same name, by the document's name without trailing asterisks, else by its `indexKey`. The name goes first: some
+ * documents carry the `indexKey` of the document they were copied from. "&" and "and" count as the same
  * ("Civil and Canon Law").
  *
  * @param {import("../../types.js").AbilityRecord[]} records Extracted records.
@@ -41,7 +42,7 @@ export function matchAbilities(records, docs, cfg) {
       unmapped.push(d);
       continue;
     }
-    const r = [d.system.indexKey, indexKey(d.name.replace(/\*+$/, ""))]
+    const r = [indexKey(d.name.replace(/\*+$/, "")), d.system.indexKey]
       .filter(Boolean)
       .map((k) => byKey.get(`${book}|${norm(k)}`))
       .find(Boolean);
@@ -49,27 +50,4 @@ export function matchAbilities(records, docs, cfg) {
     else notFound.push({ ...d, book });
   }
   return { matches, notFound, unmapped };
-}
-
-/**
- * Lists the Abilities that arm5e-compendia's Virtue/Flaw effects point at, from change keys like
- * `system.bonuses.skills.arcaneAbility_chthonic-magic.xpMod`. Packs missing from the checkout are skipped.
- *
- * @param {string} dir arm5e-compendia checkout.
- * @returns {Array<{key: string, option: string}>} One entry per change, duplicates included.
- */
-export function compendiaAbilityRefs(dir) {
-  const refs = [];
-  for (const pack of ["virtues", "flaws"]) {
-    if (!hasCompendiaPack(dir, pack)) continue;
-    for (const d of loadCompendia(dir, pack, ["virtue", "flaw"]))
-      for (const e of d.effects ?? [])
-        for (const c of e.system?.changes ?? e.changes ?? []) {
-          const m = String(c.key).match(
-            /^system\.bonuses\.skills\.([A-Za-z]+)_(.+)\.\w+$/,
-          );
-          if (m) refs.push({ key: m[1], option: m[2] });
-        }
-  }
-  return refs;
 }

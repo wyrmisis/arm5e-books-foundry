@@ -250,7 +250,7 @@ export function spellReport({ records, perBook, compendia, cfg, resolved }) {
       `- ${compare.theirsTotal} compendia spells; ${compare.matched} matched by book + indexKey (or a close name with the same Technique and Form).`,
       `- ${compare.notFound.length} compendia spells not found in their book by us.`,
       `- ${compare.unmapped.length} compendia spells whose \`source\` names no known book.`,
-      `- ${compare.newOnes.length} extracted spells (excluding Grand Grimoire reprints) not in compendia: these are what the book modules would ship.`,
+      `- ${compare.newOnes.length} extracted spells (excluding Grand Grimoire reprints) not in compendia.`,
       "",
     );
     out.push(

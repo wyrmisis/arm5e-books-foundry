@@ -1,24 +1,59 @@
 /**
- * The spells kind: Hermetic spells extracted from the 5th edition books, shipped as arm5e spell Items in
- * each module's "spells" pack when arm5e-compendia doesn't already have them.
+ * The spells kind: Hermetic spells extracted from the 5th edition books, and linked to arm5e-compendia's
+ * spell Items.
  *
  * @module kinds/spells/index
  */
 import { compendiaUuid } from "../../lib/foundry.js";
 import { FIFTH_EDITION, indexKey, DE_SOURCE } from "../arm5e.js";
-import { hasCompendiaPack, loadCompendia } from "../compendia.js";
+import {
+  bookFlag,
+  bookResolver,
+  hasCompendiaPack,
+  itemResolver,
+  loadCompendia,
+} from "../compendia.js";
 import { matchSpells } from "./match.js";
 import { extractRecords } from "../extract.js";
 import { setFirst } from "../targets.js";
 import { extractSpells } from "./extract.js";
 import { applyPrecedence } from "./precedence.js";
-import { shippable, spellItemId } from "./items.js";
 import { spellReport } from "./report.js";
+
+/**
+ * Whether a spell's write-up contradicts an arm5e-compendia spell: it states another Technique, Form or
+ * level. Levels aren't compared when either is of General level.
+ *
+ * @param {import("../../types.js").SpellRecord} r The write-up.
+ * @param {import("../../types.js").CompendiaDoc} d The Item.
+ * @returns {boolean} Whether a stated field differs.
+ */
+function contradicts(r, d) {
+  const s = d.system;
+  if (r.technique && r.technique !== s.technique?.value) return true;
+  if (r.form && r.form !== s.form?.value) return true;
+  if (r.general || s.general) return false;
+  return r.level !== null && r.level !== (s.level ?? s.baseLevel);
+}
+
+/**
+ * Whether a spell's write-up states the rules of an arm5e-compendia spell: the same Technique and Form,
+ * and the same level unless either is of General level. A write-up missing any of them can't be compared
+ * and doesn't.
+ *
+ * @param {import("../../types.js").SpellRecord} r The write-up.
+ * @param {import("../../types.js").CompendiaDoc} d The Item.
+ * @returns {boolean} Whether they agree.
+ */
+const sameSpell = (r, d) =>
+  !!r.technique &&
+  !!r.form &&
+  (r.general || !!d.system.general || r.level !== null) &&
+  !contradicts(r, d);
 
 /** @type {import("../../types.js").Kind} */
 const spells = {
   name: "spells",
-  pack: "spells",
   source: {
     extract: extractSpells,
     editions: FIFTH_EDITION,
@@ -27,71 +62,78 @@ const spells = {
   report: spellReport,
 
   /**
-   * Works out which spells to ship: those that can become Items (`shippable`) and that arm5e-compendia
-   * doesn't have (every one when there is no checkout). A book that prints a spell twice ships it once,
-   * its own write-up before one made from a stat-block entry.
+   * Finds arm5e-compendia's Item for every spell written up in the books (see `itemResolver`). A write-up
+   * refused the Item of its name is recorded in `disagreeing` only when it contradicts that Item; one too
+   * incomplete to compare isn't a disagreement.
    *
-   * @param {import("../../types.js").PlanContext} ctx Plan inputs.
-   * @returns {import("../../types.js").KindPlan} `ship`, `records`, `docs` and `matches` (arm5e-compendia
-   *   document -> record).
+   * @param {import("../../types.js").PlanContext} ctx Planning inputs (uses `cfg`, `md`, `compendiaDir`).
+   * @returns {import("../../types.js").KindPlan} The plan, with `matches`, `itemOf` and `disagreeing`.
    */
   plan({ cfg, md, compendiaDir }) {
     const { records } = extractRecords(spells, cfg, md);
-    let have = new Set();
     let docs = [];
-    let matches = new Map();
-    if (hasCompendiaPack(compendiaDir, "spells")) {
+    if (hasCompendiaPack(compendiaDir, "spells"))
       docs = loadCompendia(compendiaDir, "spells", "spell");
-      matches = matchSpells(records, docs, cfg).matches;
-      have = new Set(matches.values());
-    } else {
+    else
       console.warn(
-        `! no arm5e-compendia at ${compendiaDir}: shipping every spell`,
+        `! no arm5e-compendia at ${compendiaDir}: no spell is linked to its Item`,
       );
-    }
-    const seen = new Set();
-    const ship = records
-      .filter((r) => shippable(r) && !have.has(r))
-      .sort((a, b) => Number(!!a.fromStatBlock) - Number(!!b.fromStatBlock))
-      .filter(
-        (r) =>
-          !seen.has(`${r.book}|${r.indexKey}`) &&
-          seen.add(`${r.book}|${r.indexKey}`),
-      );
-    console.log(
-      `spells: ${records.length} extracted, ${have.size} already in arm5e-compendia, ${ship.length} to ship`,
+    const { matches } = matchSpells(
+      records,
+      docs.filter((d) => !bookFlag(d)),
+      cfg,
     );
-    return { ship, records, docs, matches };
+    const disagreeing = new Map();
+    const resolve = itemResolver({
+      docs,
+      matches,
+      typeOf: () => "spell",
+      agrees: sameSpell,
+      disagreeing: {
+        set: (r, d) => contradicts(r, d) && disagreeing.set(r, d),
+      },
+    });
+    const itemOf = (r) => (r.kind === "spell" ? resolve(r) : null);
+    console.log(
+      `spells: ${records.length} extracted, ${records.filter(itemOf).length} with an arm5e-compendia Item`,
+    );
+    return {
+      records,
+      docs,
+      matches,
+      itemOf,
+      disagreeing,
+      bookOf: bookResolver(matches, cfg),
+    };
   },
 
   /**
-   * Registers each spell's write-up and names. A write-up links to the book's shipped Item, else to
-   * arm5e-compendia's copy; a Grand Grimoire reprint links to its original's Item. A spell its book only
-   * gives as a stat-block entry is defined on that line, not under the heading above it. Names are
-   * registered for shipped spells (ours) and for every arm5e-compendia spell.
+   * Registers link targets: each spell's write-up in its book, and every arm5e-compendia spell by name,
+   * with its Arts and level, for mentions. A reprint without an Item of its own gets the Item of the
+   * printing it repeats, unless it states other Arts or another level than that Item (then it is added to
+   * the plan's `disagreeing`).
    *
-   * @param {import("../targets.js").ItemTargets} t The targets.
+   * @param {import("../targets.js").ItemTargets} t Link targets being built.
    * @param {import("../../types.js").KindPlan} plan This kind's plan.
-   * @param {import("../../types.js").OurUuid} ours UUID of an Item in our spells pack.
-   * @returns {void}
    */
-  registerTargets(t, { ship, records, docs, matches }, ours) {
+  registerTargets(t, { records, docs, itemOf, disagreeing, bookOf }) {
     const spellAt = new Map();
-    for (const r of ship)
-      setFirst(
-        spellAt,
-        `${r.book}|${r.indexKey}`,
-        ours(r.book, spellItemId(r)),
-      );
-    for (const [d, r] of matches)
+    const docAt = new Map();
+    for (const r of [...records].sort(
+      (a, b) => Number(!!a.fromStatBlock) - Number(!!b.fromStatBlock),
+    )) {
+      const d = itemOf(r);
+      if (!d) continue;
       setFirst(spellAt, `${r.book}|${r.indexKey}`, compendiaUuid(d));
+      setFirst(docAt, `${r.book}|${r.indexKey}`, d);
+    }
     for (const r of records) {
-      if (r.reprintOf?.book)
-        setFirst(
-          spellAt,
-          `${r.book}|${r.indexKey}`,
-          spellAt.get(`${r.reprintOf.book}|${r.indexKey}`),
-        );
+      const k = `${r.book}|${r.indexKey}`;
+      if (!r.reprintOf?.book || spellAt.has(k)) continue;
+      const d = docAt.get(`${r.reprintOf.book}|${r.indexKey}`);
+      if (!d) continue;
+      if (contradicts(r, d)) disagreeing.set(r, d);
+      else setFirst(spellAt, k, compendiaUuid(d));
     }
     for (const r of records) {
       if (r.kind !== "spell") continue;
@@ -104,22 +146,10 @@ const spells = {
         line: r.line,
       });
     }
-    for (const r of ship) {
-      const uuid = spellAt.get(`${r.book}|${r.indexKey}`);
-      t.name("spell", r.indexKey, {
-        uuid,
-        book: r.book,
-        technique: r.technique,
-        form: r.form,
-        level: r.level,
-        general: r.general,
-        ours: true,
-      });
-    }
     for (const d of docs) {
       t.name("spell", d.system.indexKey || indexKey(d.name), {
         uuid: compendiaUuid(d),
-        book: matches.get(d)?.book ?? null,
+        book: bookOf(d),
         technique: d.system.technique?.value,
         form: d.system.form?.value,
         level: d.system.level ?? null,

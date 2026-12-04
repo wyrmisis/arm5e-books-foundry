@@ -7,11 +7,12 @@ The [Ars Magica Open License books](https://github.com/OriginalMadman/Ars-Magica
 This repository builds many modules: a module per book, or per group of books where
 grouping makes sense (Realms of Power, Houses of Hermes, …). See `config/modules.json`.
 
+
 ```sh
 git submodule update --init      # the books
 npm install
 npm test
-npm run build                                # every module into dist/ (needs ../arm5e-compendia for the best result)
+npm run build                                # every module into dist/ (reads ../arm5e-compendia to link Items)
 npm run build -- --module arm5e-books-core   # just one module
 npm run convert -- --book hooks --report     # one book's journal JSON into build/unpacked/books
 npm run extract -- spells --compendia ../arm5e-compendia   # extract one kind of thing

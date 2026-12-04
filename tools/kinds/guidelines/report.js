@@ -1,6 +1,6 @@
 /**
  * Report for `tools/extract.js guidelines`: what was found, what arm5e-compendia already has (and where it
- * disagrees with the book), and what the modules would ship.
+ * disagrees with the book), and the guidelines arm5e-compendia lacks.
  *
  * @module kinds/guidelines/report
  */
@@ -29,26 +29,26 @@ export function guidelineReport({ records, perBook, compendia, resolved }) {
         loadCompendia(path.resolve(compendia), "spells", "baseEffect"),
       )
     : new Map();
-  const ship = live.filter((r) => !matches.has(r) && r.technique && r.form);
+  const lacking = live.filter((r) => !matches.has(r) && r.technique && r.form);
   const arts = (r) => `${TECHNIQUES[r.technique] ?? "?"} ${FORMS[r.form]}`;
   const lvl = (r) => (r.general ? "General" : `Level ${r.level}`);
   out.push("# Hermetic guidelines (base effects)", "");
   out.push(
     `${records.length} extracted; ${resolved.core} from the Core Rules, superseded by the Definitive Edition; ` +
-      `${resolved.dup} printed twice in a book; ${matches.size} already in arm5e-compendia; ${ship.length} to ship.`,
+      `${resolved.dup} printed twice in a book; ${matches.size} in arm5e-compendia; ${lacking.length} not.`,
     "",
   );
   out.push(
     "## Per book",
     "",
-    "| Book | Extracted | In compendia | To ship |",
+    "| Book | Extracted | In compendia | Not in compendia |",
     "|---|---|---|---|",
   );
   for (const { book, count } of perBook) {
     if (!count) continue;
     const mine = live.filter((r) => r.book === book.id);
     out.push(
-      `| ${book.title} | ${count} | ${mine.filter((r) => matches.has(r)).length} | ${ship.filter((r) => r.book === book.id).length} |`,
+      `| ${book.title} | ${count} | ${mine.filter((r) => matches.has(r)).length} | ${lacking.filter((r) => r.book === book.id).length} |`,
     );
   }
   const differs = [...matches].filter(([, m]) => m.differs);
@@ -56,16 +56,16 @@ export function guidelineReport({ records, perBook, compendia, resolved }) {
     "",
     `## Same text, different Arts or level in arm5e-compendia (${differs.length})`,
     "",
-    "Probably slips upstream; not shipped, since arm5e-compendia has them.",
+    "Probably slips in arm5e-compendia.",
     "",
   );
   for (const [r, m] of differs)
     out.push(
       `- ${r.book} p. ${r.page}: ${arts(r)} ${lvl(r)}: "${r.name}" (${m.differs})`,
     );
-  out.push("", `## To ship (${ship.length})`, "");
+  out.push("", `## Not in arm5e-compendia (${lacking.length})`, "");
   let last = null;
-  for (const r of ship) {
+  for (const r of lacking) {
     if (r.book !== last) out.push("", `### ${r.book}`, "");
     last = r.book;
     out.push(
