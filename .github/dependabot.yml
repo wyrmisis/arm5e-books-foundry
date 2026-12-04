@@ -1,0 +1,8 @@
+# Opens a pull request when the books submodule has new commits upstream. The pull request runs the
+# Build workflow, which shows whether the new text still passes the tests and the link checks.
+version: 2
+updates:
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: daily

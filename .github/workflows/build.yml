@@ -1,30 +1,123 @@
 name: Build
 
-# Tests and builds every module on each push to main and each pull request, and keeps the packaged
-# modules as a workflow artifact. Pushing a tag `v<version>` also publishes them as a GitHub release.
+# Tests and builds every module, and keeps the packaged modules as a workflow artifact. It runs:
+# - on each push to main and each pull request;
+# - daily, when arm5e-compendia has commits main hasn't been built against yet;
+# - on a tag `v<version>`, which also publishes the modules as a GitHub release;
+# - by hand ("Run workflow"), against any arm5e-compendia repository and branch, optionally
+#   publishing the result as a prerelease.
 #
 # To release: set `version` in config/modules.json, commit, then tag that commit `v<version>` and push
 # the tag. The release holds, per module, `<id>.zip` (the module) and `<id>.json` (its manifest).
 # A module's manifest URL, for Foundry's "Install Module" dialog, is
 #   https://github.com/<owner>/<repo>/releases/latest/download/<id>.json
+#
+# A prerelease is versioned and tagged `v<version>-pre.<run number>`, from the commit the workflow was
+# run on. It never becomes the latest release; install a module of it from
+#   https://github.com/<owner>/<repo>/releases/download/<tag>/<id>.json
 
 on:
   push:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  schedule:
+    - cron: "23 6 * * *"
   workflow_dispatch:
+    inputs:
+      compendia_repository:
+        description: "arm5e-compendia repository to build against, as owner/name (empty: the usual one)"
+        type: string
+      compendia_ref:
+        description: "Its branch, tag or commit (empty: main)"
+        type: string
+      prerelease:
+        description: Publish the modules as a prerelease
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 env:
-  COMPENDIA_REPOSITORY: Xzotl42/arm5e-compendia
-  COMPENDIA_REF: main
+  # The arm5e-compendia the journals' Item links are resolved against, unless a manual run names another.
+  COMPENDIA_REPOSITORY: ${{ inputs.compendia_repository || 'Xzotl42/arm5e-compendia' }}
+  COMPENDIA_REF: ${{ inputs.compendia_ref || 'main' }}
 
 jobs:
-  build:
+  # Decides what to build: the arm5e-compendia commit, the version, and whether to build or release.
+  plan:
     runs-on: ubuntu-latest
+    outputs:
+      compendia_sha: ${{ steps.compendia.outputs.sha }}
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
+      # A daily run builds only what hasn't been built yet.
+      build: ${{ !(github.event_name == 'schedule' && steps.marker.outputs.cache-hit == 'true') }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Find the arm5e-compendia commit
+        id: compendia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha="$(gh api "repos/$COMPENDIA_REPOSITORY/commits/$COMPENDIA_REF" --jq .sha)"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "arm5e-compendia: $COMPENDIA_REPOSITORY@$sha ($COMPENDIA_REF)"
+
+      - name: Set the version
+        id: version
+        env:
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          version="$(jq -r .version config/modules.json)"
+          release=false
+          if [ "$PRERELEASE" = true ]; then
+            version="$version-pre.$GITHUB_RUN_NUMBER"
+            release=true
+          elif [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF_TYPE" = tag ]; then
+            if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+              echo "::error::Tag $GITHUB_REF_NAME doesn't match version $version in config/modules.json (expected tag v$version)"
+              exit 1
+            fi
+            release=true
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+
+      # A cache entry marks each pair of commits (main, arm5e-compendia) once a build of it has started,
+      # so that the daily run can skip a pair it has seen, whether its build passed or failed.
+      - name: Look for an earlier build of main against this arm5e-compendia commit
+        id: marker
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@v6
+        with:
+          path: .build-marker
+          key: build-${{ github.sha }}-${{ steps.compendia.outputs.sha }}
+          lookup-only: true
+
+      - name: Write the marker
+        if: github.ref == 'refs/heads/main' && steps.marker.outputs.cache-hit != 'true'
+        run: date > .build-marker
+
+      - name: Mark this build
+        if: github.ref == 'refs/heads/main' && steps.marker.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .build-marker
+          key: build-${{ github.sha }}-${{ steps.compendia.outputs.sha }}
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    env:
+      COMPENDIA_SHA: ${{ needs.plan.outputs.compendia_sha }}
+      VERSION: ${{ needs.plan.outputs.version }}
     steps:
       - name: Check out the code and the books
         uses: actions/checkout@v7
@@ -32,20 +125,11 @@ jobs:
           submodules: true
           persist-credentials: false
 
-      - name: Check the tag against the modules' version
-        if: github.ref_type == 'tag'
-        run: |
-          version="$(jq -r .version config/modules.json)"
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME doesn't match version $version in config/modules.json (expected tag v$version)"
-            exit 1
-          fi
-
       - name: Check out arm5e-compendia
         uses: actions/checkout@v7
         with:
           repository: ${{ env.COMPENDIA_REPOSITORY }}
-          ref: ${{ env.COMPENDIA_REF }}
+          ref: ${{ needs.plan.outputs.compendia_sha }}
           path: arm5e-compendia
           sparse-checkout: unpacked
           persist-credentials: false
@@ -67,7 +151,7 @@ jobs:
         run: npm test
 
       - name: Build the modules
-        run: npm run build -- --compendia arm5e-compendia --repo "$GITHUB_REPOSITORY"
+        run: npm run build -- --compendia arm5e-compendia --repo "$GITHUB_REPOSITORY" --version "$VERSION"
 
       # Per module: <id>.zip with module.json at its root, and module.json again as <id>.json.
       - name: Package the modules
@@ -79,6 +163,7 @@ jobs:
             cp "$dir/module.json" "release/$id.json"
           done
           ls -l release
+          echo "Built v$VERSION against [$COMPENDIA_REPOSITORY@${COMPENDIA_SHA:0:8}](https://github.com/$COMPENDIA_REPOSITORY/tree/$COMPENDIA_SHA)." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the packaged modules
         uses: actions/upload-artifact@v7
@@ -88,8 +173,8 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.ref_type == 'tag'
-    needs: build
+    needs: [plan, build]
+    if: needs.plan.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -100,8 +185,23 @@ jobs:
           name: modules
           path: release
 
+      # A tagged release uses the tag that was pushed; a prerelease makes its own tag on this commit.
       - name: Publish the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
+          TAG: v${{ needs.plan.outputs.version }}
+          PRERELEASE: ${{ inputs.prerelease }}
+          COMPENDIA_SHA: ${{ needs.plan.outputs.compendia_sha }}
+        run: |
+          notes="Built against arm5e-compendia at https://github.com/$COMPENDIA_REPOSITORY/tree/$COMPENDIA_SHA."
+          if [ "$PRERELEASE" = true ]; then
+            notes="$notes
+
+          To install a module of this prerelease in Foundry, use the manifest URL
+          \`https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/<module id>.json\`."
+            args=(--prerelease --target "$GITHUB_SHA")
+          else
+            args=(--verify-tag)
+          fi
+          gh release create "$TAG" release/* --title "$TAG" --generate-notes --notes "$notes" "${args[@]}"

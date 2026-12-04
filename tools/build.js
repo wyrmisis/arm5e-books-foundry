@@ -3,6 +3,7 @@
  * Builds the Foundry modules listed in `config/modules.json`.
  *
  *     node tools/build.js [--module <id>]... [--out <dir>] [--compendia <dir>] [--repo <owner/name>]
+ *                         [--version <version>]
  *
  *     --module     Build only this module (repeatable; default: every module). Links still resolve
  *                  against every enabled book. An unknown id is an error.
@@ -14,6 +15,8 @@
  *                  each manifest the links Foundry installs and updates from: `url`, `manifest` (the
  *                  latest release's `<id>.json`) and `download` (`<id>.zip` of the release tagged
  *                  `v<version>`). Without it the manifests have none, as for a local build.
+ *     --version    Version stamped on every module instead of the one in `config/modules.json`, e.g.
+ *                  "0.1.0-pre.3" for a prerelease.
  *
  * Per module, in <out>/<id>/:
  * - `module.json`: the manifest;
@@ -47,6 +50,7 @@ const OPTIONS = {
   compendia: { type: "path", default: DEFAULT_COMPENDIA_DIR },
   module: { type: "list", key: "modules" },
   repo: {},
+  version: {},
 };
 
 /**
@@ -63,6 +67,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2), OPTIONS);
   const cfg = loadConfig();
   const modules = loadModules();
+  if (args.version) modules.version = args.version;
   checkModules(modules, cfg);
   const selected = args.modules.length
     ? modules.modules.filter((m) => args.modules.includes(m.id))
