@@ -1,6 +1,6 @@
 /**
  * Tests of the book conversion: GitHub-style slugs and stable ids, splitting a book into pages, page rendering
- * (heading levels and ids, page markers, sidebars, initials), book links and their `@ArsBook` text (page
+ * (heading levels and ids, page markers, sidebars, initials, tables, spanning headings), book links and their `@ArsBook` text (page
  * markers, cross-book links, fallbacks, citations of other books), and the roll cells of tools/draft-tables.js.
  * Most tests use small Markdown samples; the conversion tests also read the books/ submodule.
  *
@@ -409,7 +409,10 @@ test("sidebars: a heading-led blockquote becomes an aside, floated only when sho
     html,
     /<aside class="ars-sidebar ars-sidebar-float">\s*<h2 id="short-insert">/,
   );
-  assert.match(html, /<aside class="ars-sidebar">\s*<h2 id="long-insert">/);
+  assert.match(
+    html,
+    /<aside class="ars-sidebar ars-sidebar-wide">\s*<h2 id="long-insert">/,
+  );
   assert.match(html, /<aside class="ars-sidebar">\s*<h2 id="last-insert">/);
   assert.match(html, /<blockquote>\s*<p>Just a quotation/);
 });
@@ -431,5 +434,80 @@ test("initials: the chapter's first prose paragraph, and each sidebar's", () => 
   assert.match(
     html,
     /<p><strong>Label:<\/strong> text<\/p>\s*<p class="ars-initial ars-initial-rubric">Lorem/,
+  );
+});
+
+test("tables: wrapped, wide ones marked, bulleted cells split into entries", () => {
+  const md = createMarkdown();
+  const src =
+    "# Book\n\n# Chapter\n\n" +
+    "| Level | Guideline |\n|---|---|\n| 1 | • One sense<br>• Two senses |\n| 2 | Pick one.<br>• This<br>• That |\n| 3 | Plain<br>lines |\n\n" +
+    "| A | B | C | D |\n|---|---|---|---|\n| 1 | 2 | 3 | 4 |\n";
+  const { tokens, headings, pages } = parseBook(src, settings, md);
+  const html = renderPage(md, tokens, headings, pages[1]);
+  assert.match(
+    html,
+    /<div class="ars-table">\s*<table>[\s\S]*?<\/table>\s*<\/div>/,
+  );
+  assert.match(html, /<div class="ars-table ars-table-wide">\s*<table>/);
+  assert.match(
+    html,
+    /<td><span class="ars-cell-item">One sense<\/span><span class="ars-cell-item">Two senses<\/span><\/td>/,
+  );
+  assert.match(
+    html,
+    /<td>Pick one\.<span class="ars-cell-item">This<\/span><span class="ars-cell-item">That<\/span><\/td>/,
+  );
+  assert.match(html, /<td>Plain<br>lines<\/td>/);
+});
+
+test("headings that group others or head long prose span the columns, with their siblings", () => {
+  const md = createMarkdown();
+  const prose =
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. ".repeat(30);
+  const src =
+    `# Book\n\n# Chapter\n\n## Section\n\n### Guidelines\n\nText.\n\n### Spells\n\n#### Level 10\n\n##### A Spell\n\nText.\n\n` +
+    `> ##### Insert\n>\n> ###### Deeper\n>\n> Text.\n\n#### Level 20\n\nText.\n\n## Entries\n\n### One\n\nText.\n\n### Two\n\nText.\n\n` +
+    `## Prose\n\n### First\n\n${prose}\n\n### Second\n\n${prose}\n`;
+  const { tokens, headings, pages } = parseBook(src, settings, md);
+  const html = renderPage(md, tokens, headings, pages[2]);
+  for (const id of ["guidelines", "spells", "level-10", "level-20"])
+    assert.match(html, new RegExp(`id="${id}" class="ars-heading-span"`));
+  assert.match(html, /<h4 id="a-spell">/);
+  assert.match(html, /id="insert">/);
+  assert.doesNotMatch(
+    renderPage(md, tokens, headings, pages[3]),
+    /ars-heading-span/,
+  );
+  const sections = renderPage(md, tokens, headings, pages[4]);
+  assert.equal(sections.match(/ars-heading-span/g).length, 2);
+});
+
+test("flows: the text between spanning blocks is gathered, cut into parts, and left alone when short", () => {
+  const md = createMarkdown();
+  const para =
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. ".repeat(10);
+  const src =
+    `# Book\n\n# Chapter\n\n## Section\n\n${para}\n\n### Entry\n\n${para}\n\n### Table Follows\n\nA short line.\n\n` +
+    `| A | B |\n|---|---|\n| 1 | 2 |\n\n${`${para}\n\n`.repeat(4)}### Brief\n\nA brief entry.\n\n---\n\nShort.\n\n### Last\n\n` +
+    `## Long\n\n${`${para}\n\n`.repeat(2)}### One\n\n${para}\n\n### Two\n\n${`${para}\n\n`.repeat(4)}`;
+  const { tokens, headings, pages } = parseBook(src, settings, md);
+  const html = renderPage(md, tokens, headings, pages[2]);
+  assert.match(
+    html,
+    /^<div class="ars-page ars-page-section">\s*<div class="ars-flow">\s*<p>Lorem[\s\S]*?<h2 id="entry">Entry<\/h2>\s*<p>Lorem[^<]*<\/p>\s*<\/div>\s*<h2 id="table-follows">/,
+  );
+  assert.match(
+    html,
+    /<\/div>\s*<h2 id="table-follows">Table Follows<\/h2>\s*<p>A short line\.<\/p>\s*<div class="ars-table">/,
+  );
+  assert.match(
+    html,
+    /<\/table>\s*<\/div>\s*<div class="ars-flow">\s*<div class="ars-flow-part">\s*(?:<p>Lorem[^<]*<\/p>\s*){3}<\/div>\s*<div class="ars-flow-part">\s*<p>Lorem[^<]*<\/p>\s*<h2 id="brief">Brief<\/h2>\s*<p>A brief entry\.<\/p>\s*<\/div>\s*<\/div>\s*<hr>\s*<p>Short\.<\/p>\s*<h2 id="last">Last<\/h2>\s*<\/div>$/,
+  );
+  const long = renderPage(md, tokens, headings, pages[3]);
+  assert.match(
+    long,
+    /^<div class="ars-page ars-page-section">\s*<div class="ars-flow">\s*<div class="ars-flow-part">\s*(?:<p>Lorem[^<]*<\/p>\s*){2}<\/div>\s*<div class="ars-flow-part">\s*<h2 id="one">One<\/h2>\s*<p>Lorem[^<]*<\/p>\s*<h2 id="two">Two<\/h2>\s*<p>Lorem[^<]*<\/p>\s*<\/div>\s*<\/div>\s*<div class="ars-flow">\s*(?:<p>Lorem[^<]*<\/p>\s*){3}<\/div>\s*<\/div>$/,
   );
 });

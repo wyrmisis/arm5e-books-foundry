@@ -10,7 +10,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createMarkdown, parseBook } from "../lib/parse.js";
-import { renderPage } from "../journal/render.js";
+import { renderPage, VF_LIST_HEADING } from "../journal/render.js";
+import { virtueListLinker } from "../kinds/virtues/list-links.js";
 import {
   ItemTargets,
   compendiaName,
@@ -230,7 +231,7 @@ test("definitions go under their heading, or on their line; mentions only in rec
   const html = render("a");
   assert.match(
     html,
-    /<h2 id="pilum-of-fire">Pilum of Fire<\/h2>\n<p class="ars-item-link">@UUID\[Compendium\.arm5e-compendia\.spells\.Item\.oursoursoursours\]\{Pilum of Fire\}<\/p>/,
+    /<h2 id="pilum-of-fire"[^>]*>Pilum of Fire<\/h2>\n<p class="ars-item-link">@UUID\[Compendium\.arm5e-compendia\.spells\.Item\.oursoursoursours\]\{Pilum of Fire\}<\/p>/,
   );
   assert.match(
     html,
@@ -446,4 +447,62 @@ test("a book link to the heading an Item is written up under goes to the Item", 
   assert.equal(t.atHeading("a", "pilum-of-fire", "Pilum of Fire"), OURS);
   assert.equal(t.atHeading("a", "pilum-of-fire", "page 41"), null);
   assert.equal(t.atHeading("a", "level-20", "Pilum of Fire"), null);
+});
+
+test("Virtue/Flaw lists: under one size, under a choice of sizes (the sized Items first), and when nothing is found", () => {
+  for (const h of [
+    "Hermetic, Major",
+    "Personality, Major or Minor",
+    "Minor Flaws",
+  ])
+    assert.match(h, VF_LIST_HEADING);
+  for (const h of ["Virtues (Minor)", "Minor Magical Focus"])
+    assert.doesNotMatch(h, VF_LIST_HEADING);
+
+  const doc = (name, _id) => ({
+    name,
+    _id,
+    pack: "flaws",
+    system: { indexKey: indexKey(name), source: "ArM5Def" },
+  });
+  const docs = [
+    doc("Ambitious - Major", "a1"),
+    doc("Ambitious - Minor", "a2"),
+    doc("Driven (Major)", "d1"),
+    doc("Lost Love", "l1"),
+    doc("Weak Magic - Major", "w1"),
+    doc("Obsessed", "o0"),
+    doc("Obsessed - Major", "o1"),
+    doc("Obsessed - Minor", "o2"),
+  ];
+  const list = virtueListLinker({ records: [], docs, itemOf: () => null });
+  const book = { id: "b" };
+  const uuid = (id) => `@UUID\\[Compendium\\.[\\w-]+\\.flaws\\.Item\\.${id}\\]`;
+  const names = (...all) => all.map((name) => ({ name, anchor: null }));
+
+  assert.match(
+    list(book, names("Weak Magic", "Ambitious", "Unknown"), "Hermetic, Major"),
+    new RegExp(
+      `^<div class="ars-vf-list"><ul><li>${uuid("w1")}\\{Weak Magic\\}</li><li>${uuid("a1")}\\{Ambitious\\}</li><li>Unknown</li></ul></div>$`,
+    ),
+  );
+  assert.match(
+    list(
+      book,
+      names("Ambitious", "Driven", "Lost Love", "Obsessed", "Unknown"),
+      "Personality, Major or Minor",
+    ),
+    new RegExp(
+      `^<div class="ars-vf-list ars-vf-list-sized"><ul>` +
+        `<li>Ambitious: <span class="ars-vf-sizes">${uuid("a1")}\\{Major\\} ${uuid("a2")}\\{Minor\\}</span></li>` +
+        `<li>Driven: <span class="ars-vf-sizes">${uuid("d1")}\\{Major\\}</span></li>` +
+        `<li>${uuid("l1")}\\{Lost Love\\}</li>` +
+        `<li>Obsessed: <span class="ars-vf-sizes">${uuid("o1")}\\{Major\\} ${uuid("o2")}\\{Minor\\}</span></li>` +
+        `<li>Unknown</li></ul></div>$`,
+    ),
+  );
+  assert.equal(
+    list(book, names("Unknown", "Another"), "Personality, Major or Minor"),
+    null,
+  );
 });
